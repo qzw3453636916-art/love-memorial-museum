@@ -209,9 +209,13 @@ section{padding:70px 0;}
 }
 .letter-paper .sign{text-align:right;color:var(--pink-deep);font-weight:700;margin-top:8px;}
 
-/* ============ 黑胶唱片播放器 ============ */
+/* ============ 黑胶唱片播放器 + 歌单 ============ */
+.music-widget{
+  position:fixed;top:18px;right:18px;z-index:80;
+  display:flex;align-items:center;gap:10px;
+}
 .vinyl-btn{
-  position:fixed;top:18px;right:18px;z-index:80;width:68px;height:68px;border-radius:50%;
+  position:relative;width:68px;height:68px;border-radius:50%;flex:0 0 auto;
   border:1px solid var(--glass-border);background:rgba(255,255,255,0.55);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   box-shadow:0 8px 22px rgba(120,80,140,0.28);cursor:pointer;
@@ -235,6 +239,52 @@ section{padding:70px 0;}
   background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.18);
   color:var(--pink-deep);font-size:.8rem;
 }
+.now-playing{
+  display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+  max-width:250px;font-size:.78rem;color:var(--ink);white-space:nowrap;
+  background:rgba(255,255,255,0.66);border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:var(--shadow-sm);
+}
+.now-playing .np-label{color:var(--ink-soft);font-size:.7rem;flex:0 0 auto;}
+.now-playing .np-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px;font-weight:700;color:var(--pink-deep);}
+.np-dot{width:7px;height:7px;border-radius:50%;background:var(--pink-deep);opacity:.35;flex:0 0 auto;}
+.music-widget.playing .np-dot{opacity:1;animation:pulse 1.2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(236,111,160,.4);}50%{box-shadow:0 0 0 5px rgba(236,111,160,0);}}
+.playlist-toggle{
+  border:none;background:transparent;color:var(--pink-deep);cursor:pointer;
+  padding:0 1px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.playlist-panel{
+  position:fixed;top:98px;right:18px;z-index:80;width:300px;max-height:60vh;overflow-y:auto;
+  padding:14px;border-radius:20px;
+  opacity:0;pointer-events:none;transform:translateY(-8px) scale(.98);transform-origin:top right;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.playlist-panel.open{opacity:1;pointer-events:auto;transform:translateY(0) scale(1);}
+.playlist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.playlist-head h3{font-size:1rem;font-weight:800;color:var(--ink);}
+.playlist-actions{display:flex;align-items:center;gap:1px;}
+.playlist-actions button{
+  border:none;background:transparent;cursor:pointer;color:var(--ink-soft);
+  width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+}
+.playlist-actions button:hover{background:rgba(236,111,160,.12);color:var(--pink-deep);}
+.playlist-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;}
+.playlist-item{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;
+  cursor:pointer;transition:background .2s ease;
+}
+.playlist-item:hover{background:rgba(236,111,160,.1);}
+.playlist-item.active{background:rgba(236,111,160,.15);}
+.playlist-item.active .playlist-title{color:var(--pink-deep);}
+.playlist-item:focus-visible{outline:2px solid var(--pink);outline-offset:2px;}
+.playlist-index{width:18px;text-align:center;font-size:.72rem;color:var(--ink-soft);flex:0 0 auto;}
+.playlist-item.active .playlist-index{color:var(--pink-deep);font-weight:700;}
+.playlist-meta{min-width:0;display:flex;flex-direction:column;gap:1px;}
+.playlist-title{font-size:.86rem;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.playlist-artist{font-size:.7rem;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.playlist-empty{font-size:.8rem;color:var(--ink-soft);text-align:center;padding:14px 6px;}
 
 /* ============ Toast ============ */
 .toast{
@@ -260,11 +310,27 @@ footer .mini-heart{color:#e0337d;}
 .polaroid:focus-visible{outline:3px solid var(--pink);outline-offset:5px;}
 
 /* ============ 响应式 ============ */
+@media (max-width:1000px){
+  .music-widget{top:12px;right:12px;display:block;}
+  .now-playing{
+    position:fixed;left:12px;right:12px;bottom:12px;max-width:none;
+    justify-content:center;padding:8px 12px;z-index:80;
+  }
+  .now-playing .np-title{max-width:240px;}
+  .playlist-panel{top:auto;bottom:76px;left:12px;right:12px;width:auto;max-height:55vh;transform-origin:bottom center;}
+}
 @media (max-width:760px){
   section{padding:52px 0;}
   .polaroid-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:42px 18px;}
-  .vinyl-btn{top:12px;right:12px;width:56px;height:56px;}
+  .music-widget{top:12px;right:12px;display:block;}
+  .vinyl-btn{width:56px;height:56px;}
   .vinyl-disc{width:44px;height:44px;}
+  .now-playing{
+    position:fixed;left:12px;right:12px;bottom:12px;max-width:none;
+    justify-content:center;padding:8px 12px;z-index:80;
+  }
+  .now-playing .np-title{max-width:180px;}
+  .playlist-panel{top:auto;bottom:76px;left:12px;right:12px;width:auto;max-height:55vh;transform-origin:bottom center;}
   .timeline::before{left:18px;transform:none;}
   .t-event,.t-event.left,.t-event.right{width:100%;left:0;text-align:left;padding:0 0 40px 54px;}
   .t-event.left .t-dot,.t-event.right .t-dot{left:10px;right:auto;}
@@ -278,14 +344,43 @@ footer .mini-heart{color:#e0337d;}
 </style>
 </head>
 <body>
-<audio id="bgm" src="./assets/music/bgm.mp3" loop preload="auto"></audio>
+<audio id="audioPlayer" preload="none"></audio>
 <div class="grain" aria-hidden="true"></div>
 
-<!-- 黑胶唱片播放器（右上角常驻） -->
-<button class="vinyl-btn" id="vinylBtn" title="播放我们的歌" aria-label="播放音乐">
-  <span class="vinyl-disc"><span class="vinyl-label"></span><span class="vinyl-hole"></span></span>
-  <span class="vinyl-note">♪</span>
-</button>
+<!-- 黑胶唱片播放器 + 当前歌曲名 -->
+<div class="music-widget" id="musicWidget">
+  <div class="now-playing" id="nowPlaying">
+    <span class="np-dot" aria-hidden="true"></span>
+    <span class="np-label" id="npLabel">已暂停</span>
+    <span class="np-title" id="npTitle">我们的歌</span>
+    <button class="playlist-toggle" id="playlistToggle" title="打开歌单" aria-label="打开歌单">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <button class="vinyl-btn" id="vinylBtn" title="播放我们的歌" aria-label="播放音乐">
+    <span class="vinyl-disc"><span class="vinyl-label"></span><span class="vinyl-hole"></span></span>
+    <span class="vinyl-note">♪</span>
+  </button>
+</div>
+
+<!-- 歌单面板 -->
+<div class="playlist-panel glass" id="playlistPanel" aria-label="歌曲列表">
+  <div class="playlist-head">
+    <h3>我们的歌单</h3>
+    <div class="playlist-actions">
+      <button id="prevBtn" title="上一首" aria-label="上一首">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg>
+      </button>
+      <button id="nextBtn" title="下一首" aria-label="下一首">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM14.5 12L6 18V6z"/></svg>
+      </button>
+      <button id="playlistClose" title="关闭歌单" aria-label="关闭歌单">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <ul class="playlist-list" id="playlistList"></ul>
+</div>
 
 <!-- 爱心粒子画布 -->
 <canvas id="heartCanvas" aria-hidden="true"></canvas>
@@ -608,44 +703,182 @@ const CONFIG = {
    4. 黑胶唱片播放器 + 音乐
    ============================================================ */
 (function musicPlayer(){
-  var audio = document.getElementById("bgm");
-  var vinylBtn = document.getElementById("vinylBtn");
-  audio.volume = 0.6;
-  var warned = false;
+  /* ============================================================
+     🎵 歌单配置：把歌曲放进 assets/music/，然后在这里添加一条
+     格式：{ title: "歌名", artist: "歌手", src: "./assets/music/文件名.mp3" }
+     ============================================================ */
+  var MUSIC_PLAYLIST = [
+    { title: "我们的歌", artist: "Our Story", src: "./assets/music/bgm.mp3" }
+    // 示例：
+    // { title: "第二首歌", artist: "歌手名", src: "./assets/music/song2.mp3" },
+    // { title: "第三首歌", artist: "歌手名", src: "./assets/music/song3.mp3" }
+  ];
 
-  audio.addEventListener("error", function(){
-    if(!warned){
-      warned = true;
-      showToast("还没有找到我们的歌哦～请把 bgm.mp3 放进 assets/music 文件夹");
+  var audio = document.getElementById("audioPlayer");
+  var vinylBtn = document.getElementById("vinylBtn");
+  var musicWidget = document.getElementById("musicWidget");
+  var npLabel = document.getElementById("npLabel");
+  var npTitle = document.getElementById("npTitle");
+  var playlistToggle = document.getElementById("playlistToggle");
+  var playlistPanel = document.getElementById("playlistPanel");
+  var playlistList = document.getElementById("playlistList");
+  var playlistClose = document.getElementById("playlistClose");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var currentIndex = 0;
+  var warnedTracks = {};
+
+  audio.volume = 0.6;
+
+  function currentTrack(){
+    return MUSIC_PLAYLIST[currentIndex] || null;
+  }
+
+  function renderPlaylist(){
+    playlistList.innerHTML = "";
+    if(!MUSIC_PLAYLIST.length){
+      var empty = document.createElement("li");
+      empty.className = "playlist-empty";
+      empty.textContent = "还没有添加歌曲，请把 mp3 放进 assets/music 文件夹";
+      playlistList.appendChild(empty);
+      return;
     }
-  });
+    MUSIC_PLAYLIST.forEach(function(track, idx){
+      var li = document.createElement("li");
+      li.className = "playlist-item" + (idx === currentIndex ? " active" : "");
+      li.setAttribute("role", "button");
+      li.setAttribute("tabindex", "0");
+      li.dataset.index = idx;
+
+      var num = document.createElement("span");
+      num.className = "playlist-index";
+      num.textContent = String(idx + 1).padStart(2, "0");
+
+      var meta = document.createElement("span");
+      meta.className = "playlist-meta";
+
+      var title = document.createElement("span");
+      title.className = "playlist-title";
+      title.textContent = track.title || ("歌曲 " + (idx + 1));
+
+      var artist = document.createElement("span");
+      artist.className = "playlist-artist";
+      artist.textContent = track.artist || "";
+
+      meta.appendChild(title);
+      meta.appendChild(artist);
+      li.appendChild(num);
+      li.appendChild(meta);
+
+      li.addEventListener("click", function(){ playTrack(idx); });
+      li.addEventListener("keydown", function(e){
+        if(e.key === "Enter" || e.key === " "){
+          e.preventDefault();
+          playTrack(idx);
+        }
+      });
+      playlistList.appendChild(li);
+    });
+  }
+
+  function updatePlayingUI(){
+    var track = currentTrack();
+    if(track){
+      npTitle.textContent = track.title || "我们的歌";
+      npTitle.title = track.artist ? (track.title + " · " + track.artist) : (track.title || "");
+    } else {
+      npTitle.textContent = "暂无歌曲";
+      npTitle.title = "";
+    }
+    var items = playlistList.querySelectorAll(".playlist-item");
+    for(var i = 0; i < items.length; i++){
+      items[i].classList.toggle("active", i === currentIndex);
+    }
+  }
+
+  function warnMissing(track){
+    if(!track) return;
+    var key = track.src;
+    if(warnedTracks[key]) return;
+    warnedTracks[key] = true;
+    showToast("还没有找到 " + track.title + " 的音乐文件，请检查 assets/music/");
+  }
+
+  function safePlay(){
+    var p = audio.play();
+    if(p && p.catch){
+      p.catch(function(){ warnMissing(currentTrack()); });
+    }
+  }
+
+  function loadTrack(index, autoplay){
+    if(!MUSIC_PLAYLIST.length) return;
+    currentIndex = (index + MUSIC_PLAYLIST.length) % MUSIC_PLAYLIST.length;
+    var track = currentTrack();
+    audio.src = track.src;
+    updatePlayingUI();
+    if(autoplay){ safePlay(); }
+  }
+
+  function playTrack(index){
+    loadTrack(index, true);
+  }
+
+  function nextTrack(){
+    loadTrack(currentIndex + 1, true);
+  }
+
+  function prevTrack(){
+    loadTrack(currentIndex - 1, true);
+  }
 
   vinylBtn.addEventListener("click", function(){
-    if(audio.paused){
-      var p = audio.play();
-      if(p && p.then){
-        p.then(function(){
-          vinylBtn.classList.add("playing");
-        }).catch(function(){
-          showToast("还没有找到我们的歌哦～请把 bgm.mp3 放进 assets/music 文件夹");
-        });
-      }
-    }else{
-      audio.pause();
-      vinylBtn.classList.remove("playing");
+    if(!MUSIC_PLAYLIST.length){
+      showToast("请先在 assets/music 添加歌曲");
+      return;
     }
+    if(audio.paused){ safePlay(); }
+    else { audio.pause(); }
   });
 
   audio.addEventListener("play", function(){
     vinylBtn.classList.add("playing");
+    musicWidget.classList.add("playing");
+    npLabel.textContent = "正在播放";
     vinylBtn.setAttribute("aria-label", "暂停音乐");
     vinylBtn.title = "暂停我们的歌";
   });
+
   audio.addEventListener("pause", function(){
     vinylBtn.classList.remove("playing");
+    musicWidget.classList.remove("playing");
+    npLabel.textContent = "已暂停";
     vinylBtn.setAttribute("aria-label", "播放音乐");
     vinylBtn.title = "播放我们的歌";
   });
+
+  audio.addEventListener("ended", nextTrack);
+  audio.addEventListener("error", function(){ warnMissing(currentTrack()); });
+
+  playlistToggle.addEventListener("click", function(){
+    playlistPanel.classList.toggle("open");
+  });
+  playlistClose.addEventListener("click", function(){
+    playlistPanel.classList.remove("open");
+  });
+  prevBtn.addEventListener("click", function(e){ e.stopPropagation(); prevTrack(); });
+  nextBtn.addEventListener("click", function(e){ e.stopPropagation(); nextTrack(); });
+
+  document.addEventListener("click", function(e){
+    if(playlistPanel.classList.contains("open") &&
+       !playlistPanel.contains(e.target) &&
+       !playlistToggle.contains(e.target)){
+      playlistPanel.classList.remove("open");
+    }
+  });
+
+  renderPlaylist();
+  loadTrack(0, false);
 })();
 
 /* ============================================================

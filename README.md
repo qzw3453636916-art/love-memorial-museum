@@ -40,3 +40,20 @@ GitHub Pages 发布的是 `docs/` 目录，编辑源在根目录的 `index.html`
   ```powershell
   git config core.hooksPath .githooks
   ```
+## 添加歌曲
+
+播放器支持多首歌单：
+
+1. 把 mp3 文件放进 `assets/music/`
+2. 在 `docs/index.html` 或根目录 `index.html` 中找到 `MUSIC_PLAYLIST`
+3. 按下面的格式添加歌曲：
+
+```js
+var MUSIC_PLAYLIST = [
+  { title: "我们的歌", artist: "Our Story", src: "./assets/music/bgm.mp3" },
+  { title: "第二首歌", artist: "歌手名", src: "./assets/music/song2.mp3" },
+  { title: "第三首歌", artist: "歌手名", src: "./assets/music/song3.mp3" }
+];
+```
+
+4. 提交并推送后，GitHub Pages 会自动更新。
