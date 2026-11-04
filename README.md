@@ -26,3 +26,17 @@ https://qzw3453636916-art.github.io/love-memorial-museum/
 ## 更新方式
 
 编辑 `docs/index.html` 与 `docs/assets/`，提交并推送到 `main` 分支后，GitHub Pages 会自动重新构建。
+## 根目录与 docs 同步
+
+GitHub Pages 发布的是 `docs/` 目录，编辑源在根目录的 `index.html` 与 `assets/`。
+
+- **自动同步**：已配置 `.githooks/pre-commit`，每次 `git commit` 前会自动把根目录同步到 `docs/`。
+- **手动同步**：
+  ```powershell
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/sync-docs.ps1
+  ```
+- **一键同步并发布**：双击 `同步并发布.bat`。
+- **新机器启用钩子**：
+  ```powershell
+  git config core.hooksPath .githooks
+  ```
