@@ -786,8 +786,7 @@ footer .mini-heart{color:#e0337d;}
 <section id="live">
   <div class="wrap">
     <h2 class="sec-title reveal">✨ 此刻的星光互动</h2>
-    <p class="sec-sub reveal">不用刷新，手机和电脑两端都能实时看见彼此的心动与留言</p>
-    <div class="live-sync-badge" id="liveSyncBadge">⏳ 正在连接星光同步...</div>
+    <p class="sec-sub reveal" style="margin-bottom:32px;">把这一刻的心跳、心情和悄悄话，留给彼此看见</p>
 
     <div class="live-top-grid">
       <div class="live-card glass reveal">
@@ -795,7 +794,7 @@ footer .mini-heart{color:#e0337d;}
         <div class="pulse-center">
           <button class="pulse-btn" id="pulseBtn" type="button" aria-label="发送一次心动信号">💓</button>
           <div class="pulse-count" id="pulseCount">已累计 0 次心动信号</div>
-          <div class="pulse-meta" id="pulseMeta">点一下，让另一端也看见这一刻的心跳</div>
+          <div class="pulse-meta" id="pulseMeta">点一下，把这一刻的心跳传给星河</div>
           <div class="mood-input-row" style="width:100%;max-width:260px;">
             <input id="pulseFromInput" type="text" maxlength="20" placeholder="署名（默认：我）" aria-label="发送心动署名">
           </div>
@@ -840,7 +839,7 @@ footer .mini-heart{color:#e0337d;}
           <option value="🎧">🎧 听歌</option>
         </select>
         <input id="noteAuthorInput" type="text" maxlength="18" style="max-width:130px;flex:0 1 130px;" placeholder="署名（如 我）" aria-label="留言署名">
-        <input id="noteTextInput" type="text" maxlength="140" placeholder="写一条全端都能看到的悄悄话..." aria-label="留言内容">
+        <input id="noteTextInput" type="text" maxlength="140" placeholder="写一句想对彼此说的话..." aria-label="留言内容">
         <button class="btn" type="submit" style="padding:9px 20px;font-size:.86rem;">贴上便签</button>
       </form>
       <div class="notes-grid" id="notesGrid"></div>
@@ -1664,8 +1663,7 @@ var WishController = (function initWishes(){
   function updateProgress(){
     var wishes = CONFIG.wishes || [];
     var doneCount = states.filter(Boolean).length;
-    var suffix = syncMode === "cloud" ? " · ☁️ 全端已同步" : (syncMode === "syncing" ? " · ☁️ 同步中..." : "");
-    progress.textContent = "已点亮 " + doneCount + " / " + wishes.length + " 个小约定" + suffix;
+    progress.textContent = "已点亮 " + doneCount + " / " + wishes.length + " 个小约定";
   }
 
   function syncCardsFromState(){
@@ -2352,7 +2350,7 @@ var LetterController = (function secretLetter(){
                    pad(dt.getHours()) + ":" + pad(dt.getMinutes()) + ":" + pad(dt.getSeconds());
     confessBtn.textContent = "已经记下这一刻啦 ♡";
     confessBtn.disabled = true;
-    confessStamp.textContent = "第 1 秒开启时间：" + isoLocal + "（已同步至全端计时器）";
+    confessStamp.textContent = "第 1 秒开启时间：" + isoLocal;
     if(window.LiveController && LiveController.sendConfess){
       LiveController.sendConfess(isoLocal);
     }
@@ -2401,7 +2399,6 @@ var LetterController = (function secretLetter(){
    7.5 实时全端互动控制器（心动信号 / 心情 / 便签墙 / 第1天同步）
    ============================================================ */
 var LiveController = (function initLive(){
-  var syncBadge = document.getElementById("liveSyncBadge");
   var pulseBtn = document.getElementById("pulseBtn");
   var pulseCountEl = document.getElementById("pulseCount");
   var pulseMetaEl = document.getElementById("pulseMeta");
@@ -2475,13 +2472,10 @@ var LiveController = (function initLive(){
     moodLabelA.textContent = cfg.slotALabel || "我";
     moodLabelB.textContent = cfg.slotBLabel || "TA";
 
-    syncBadge.textContent = syncStatus === "cloud" ? "☁️ 全端实时同步中（手机与电脑互通）" :
-      (syncStatus === "syncing" ? "☁️ 正在同步到云端..." : "📱 本地预览模式（部署到线上即可全端同步）");
-
     pulseCountEl.textContent = "已累计 " + (liveState.pulse.count || 0) + " 次心动信号";
     pulseMetaEl.textContent = liveState.pulse.lastAt ?
       ("最近一次：" + fmtRel(liveState.pulse.lastAt) + " · 来自「" + (liveState.pulse.lastFrom || "匿名") + "」") :
-      "点一下，让另一端也看见这一刻的心跳";
+      "点一下，把这一刻的心跳传给星河";
 
     var mA = (liveState.moods && liveState.moods.A) || {};
     var mB = (liveState.moods && liveState.moods.B) || {};
