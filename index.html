@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="我们的银河 · 恋爱纪念数字博物馆">
+<meta name="description" content="我们的银河 · 恋爱纪念数字博物馆 — 收藏心动、星光、愿望与未来时光">
+<meta name="theme-color" content="#ec6fa0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="我们的银河 · Our Story | 恋爱纪念数字博物馆">
+<meta property="og:description" content="一座只属于我们的温柔星光馆，记录心动时刻与未完待续的未来。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ec6fa0'/%3E%3Cstop offset='1' stop-color='%238b6cf0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23fff6fa'/%3E%3Cpath d='M32 52C32 52 12 39.2 12 24.5 12 17.8 17.2 13 23.4 13c3.6 0 6.8 1.8 8.6 4.7C33.8 14.8 37 13 40.6 13 46.8 13 52 17.8 52 24.5 52 39.2 32 52 32 52Z' fill='url(%23g)'/%3E%3C/svg%3E">
 <title>我们的银河 · Our Story | 恋爱纪念数字博物馆</title>
 <style>
 :root{
@@ -17,10 +22,10 @@
   --violet:#8b6cf0;
   --cream:#fffdf8;
   --gold:#e8b46a;
-  --glass:rgba(255,255,255,0.55);
-  --glass-border:rgba(255,255,255,0.72);
-  --shadow:0 18px 45px rgba(120,80,140,0.18);
-  --shadow-sm:0 8px 22px rgba(120,80,140,0.14);
+  --glass:rgba(255,255,255,0.58);
+  --glass-border:rgba(255,255,255,0.75);
+  --shadow:0 18px 45px rgba(120,80,140,0.16);
+  --shadow-sm:0 8px 22px rgba(120,80,140,0.12);
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
@@ -41,16 +46,17 @@ body{
 ::selection{background:#f6a5c8;color:#fff;}
 img{max-width:100%;display:block;}
 a{color:inherit;text-decoration:none;}
+button{font:inherit;}
 
-/* 胶片颗粒覆盖层 */
+/* 胶片颗粒与星尘画布 */
 .grain{
-  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.05;mix-blend-mode:multiply;
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.045;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+#starCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+#heartCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95;}
 
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px;position:relative;z-index:2;}
-
-/* 磨砂玻璃卡片 */
 .glass{
   background:var(--glass);
   -webkit-backdrop-filter:blur(16px) saturate(150%);
@@ -60,23 +66,39 @@ a{color:inherit;text-decoration:none;}
   border-radius:24px;
 }
 
-/* 区块通用 */
-section{padding:70px 0;}
+section{padding:72px 0;scroll-margin-top:64px;}
 .sec-title{
   text-align:center;font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:.02em;
   margin-bottom:10px;
 }
-.sec-sub{text-align:center;color:var(--ink-soft);margin-bottom:46px;font-size:1rem;}
+.sec-sub{text-align:center;color:var(--ink-soft);margin-bottom:42px;font-size:1rem;}
+
+/* ============ 顶部悬浮导航 ============ */
+.top-nav{
+  position:fixed;top:18px;left:18px;z-index:78;
+  display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:999px;
+  background:rgba(255,255,255,0.68);border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:var(--shadow-sm);max-width:calc(100vw - 380px);overflow-x:auto;
+  scrollbar-width:none;
+}
+.top-nav::-webkit-scrollbar{display:none;}
+.nav-pill{
+  padding:6px 13px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--ink-soft);
+  white-space:nowrap;transition:background .2s ease,color .2s ease;
+}
+.nav-pill:hover{color:var(--pink-deep);background:rgba(236,111,160,0.1);}
+.nav-pill.active{color:#fff;background:linear-gradient(120deg,var(--pink),var(--violet));box-shadow:0 4px 12px rgba(217,79,139,0.26);}
 
 /* ============ Hero ============ */
 .hero{
   min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
-  position:relative;padding:90px 0 60px;
+  position:relative;padding:96px 0 60px;
 }
-.hero-inner{max-width:860px;}
+.hero-inner{max-width:860px;padding:0 18px;}
 .hero-badge{
   display:inline-block;padding:8px 20px;border-radius:999px;font-size:.85rem;letter-spacing:.12em;
-  background:rgba(255,255,255,0.6);border:1px solid var(--glass-border);box-shadow:var(--shadow-sm);
+  background:rgba(255,255,255,0.66);border:1px solid var(--glass-border);box-shadow:var(--shadow-sm);
   color:var(--pink-deep);margin-bottom:26px;
 }
 .hero-title{line-height:1.18;margin-bottom:18px;}
@@ -92,7 +114,7 @@ section{padding:70px 0;}
 .hero-sub{color:var(--ink-soft);font-size:clamp(1rem,2.6vw,1.2rem);margin-bottom:28px;}
 .typewriter-line{
   min-height:2.2em;font-size:clamp(1.05rem,3vw,1.4rem);color:var(--pink-deep);font-weight:500;
-  display:flex;align-items:center;justify-content:center;gap:2px;
+  display:flex;align-items:center;justify-content:center;gap:4px;
 }
 .typewriter-line .heart{color:#e0337d;font-size:1.1em;}
 .cursor{display:inline-block;width:2px;height:1.2em;background:var(--pink-deep);animation:blink .8s steps(1) infinite;vertical-align:-0.2em;}
@@ -104,14 +126,33 @@ section{padding:70px 0;}
 }
 @keyframes floaty{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,9px);}}
 
-/* ============ 计时器 ============ */
+/* ============ 计时器与里程碑 ============ */
+.timer-shell{padding:28px 22px;text-align:center;}
+.timer-status-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;
+  font-size:.8rem;font-weight:700;color:var(--pink-deep);
+  background:rgba(236,111,160,0.12);margin-bottom:18px;
+}
 .timer-card{
   display:flex;flex-wrap:wrap;gap:clamp(10px,2.4vw,22px);justify-content:center;
-  padding:30px 22px;
 }
-.timer-block{text-align:center;min-width:96px;padding:14px 8px;border-radius:18px;background:rgba(255,255,255,0.45);}
+.timer-block{text-align:center;min-width:96px;padding:14px 10px;border-radius:18px;background:rgba(255,255,255,0.52);border:1px solid rgba(255,255,255,0.75);}
 .timer-num{font-size:clamp(2rem,6.5vw,3.1rem);font-weight:800;color:var(--pink-deep);font-variant-numeric:tabular-nums;line-height:1.05;}
 .timer-label{font-size:.82rem;color:var(--ink-soft);letter-spacing:.1em;margin-top:6px;}
+.milestone-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px;
+}
+.milestone-item{
+  padding:14px 16px;border-radius:16px;background:rgba(255,255,255,0.48);
+  border:1px solid rgba(255,255,255,0.72);text-align:left;display:flex;align-items:center;gap:12px;
+}
+.milestone-icon{
+  width:38px;height:38px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(236,111,160,0.18),rgba(139,108,240,0.18));font-size:1.15rem;
+}
+.milestone-name{font-size:.82rem;color:var(--ink-soft);font-weight:600;}
+.milestone-val{font-size:.98rem;font-weight:800;color:var(--ink);}
+.milestone-val em{font-style:normal;color:var(--pink-deep);}
 
 /* ============ 拍立得照片流 ============ */
 .polaroid-grid{
@@ -122,11 +163,12 @@ section{padding:70px 0;}
   width:100%;max-width:340px;background:var(--cream);padding:14px 14px 20px;
   border-radius:6px;box-shadow:0 16px 36px rgba(120,80,140,0.22), 0 2px 6px rgba(0,0,0,0.06);
   transform:rotate(var(--rot));transition:transform .35s ease, box-shadow .35s ease;
-  cursor:pointer;
+  cursor:pointer;scroll-margin-top:84px;
 }
 .polaroid:hover{transform:rotate(var(--rot)) translateY(-12px);box-shadow:0 26px 50px rgba(120,80,140,0.30);}
 .polaroid-inner{position:relative;width:100%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1);}
 .polaroid-inner.flipped{transform:rotateY(180deg);}
+.polaroid-inner.flipped .face-front{pointer-events:none;}
 .face{-webkit-backface-visibility:hidden;backface-visibility:hidden;}
 .face-front{position:relative;transform:rotateY(0deg);}
 .face-back{
@@ -134,26 +176,43 @@ section{padding:70px 0;}
   background-image:repeating-linear-gradient(transparent,transparent 30px, rgba(180,150,180,0.14) 31px);
   border-radius:4px;padding:22px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;
 }
-.photo{aspect-ratio:1/1;overflow:hidden;border-radius:3px;background:#eee;}
+.photo{aspect-ratio:1/1;overflow:hidden;border-radius:3px;background:#f4edf8;position:relative;}
 .photo img{width:100%;height:100%;object-fit:cover;}
 .polaroid:hover .polaroid-inner:not(.flipped) .photo{animation:sway .7s ease;}
 @keyframes sway{0%,100%{transform:rotate(0);}25%{transform:rotate(1.6deg);}75%{transform:rotate(-1.6deg);}}
+.photo-blank{
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;text-align:center;border:2px dashed rgba(217,79,139,0.28);border-radius:4px;
+  background:linear-gradient(145deg,#fff7fb,#f5f0ff);color:var(--ink-soft);gap:10px;
+}
+.photo-blank-icon{font-size:2.2rem;opacity:.85;}
+.photo-blank-badge{
+  font-size:.72rem;font-weight:700;color:var(--pink-deep);background:rgba(236,111,160,0.14);
+  padding:3px 10px;border-radius:999px;letter-spacing:.08em;
+}
+.photo-blank-hint{font-size:.86rem;line-height:1.5;max-width:210px;}
 .caption{
   text-align:center;font-family:"STKaiti","KaiTi","Kaiti SC","楷体","Kaiti",cursive;
   font-size:1.15rem;color:#6b5670;padding-top:14px;letter-spacing:.05em;
 }
 .caption::after{content:" ♡";color:#e0337d;}
 .note-head{
-  font-family:"STKaiti","KaiTi","Kaiti SC","楷体",cursive;font-size:1.3rem;font-weight:700;color:var(--pink-deep);
+  font-family:"STKaiti","KaiTi","Kaiti SC","楷体",cursive;font-size:1.25rem;font-weight:700;color:var(--pink-deep);
   margin-bottom:12px;text-align:center;letter-spacing:.08em;
 }
-.note-meta{font-size:.88rem;color:var(--ink-soft);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.note-meta{font-size:.86rem;color:var(--ink-soft);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
 .note-meta b{color:var(--ink);font-weight:700;}
 .note-text{
   margin-top:10px;font-family:"STKaiti","KaiTi","Kaiti SC","楷体",cursive;font-size:1.02rem;
   color:var(--ink);line-height:1.8;border-top:1px dashed #e4cfe0;padding-top:10px;
 }
-.flip-hint{position:absolute;right:10px;top:10px;font-size:.72rem;color:#fff;background:rgba(90,50,90,0.55);padding:3px 9px;border-radius:999px;opacity:.85;}
+.flip-hint{position:absolute;right:10px;top:10px;z-index:2;font-size:.72rem;color:#fff;background:rgba(90,50,90,0.55);padding:3px 9px;border-radius:999px;opacity:.85;}
+.zoom-btn{
+  position:absolute;left:10px;top:10px;z-index:3;width:30px;height:30px;border-radius:50%;
+  border:none;background:rgba(90,50,90,0.58);color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .2s ease,transform .2s ease;
+}
+.zoom-btn:hover{background:var(--pink-deep);transform:scale(1.08);}
 
 /* ============ 时间轴 ============ */
 .timeline{position:relative;max-width:900px;margin:0 auto;padding:10px 0;}
@@ -161,29 +220,58 @@ section{padding:70px 0;}
   content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%);
   background:linear-gradient(#f6a5c8,#b69df0);border-radius:3px;
 }
-.t-event{position:relative;width:50%;padding:0 44px 52px;box-sizing:border-box;}
+.t-event{position:relative;width:50%;padding:0 44px 48px;box-sizing:border-box;}
 .t-event.left{left:0;text-align:right;}
 .t-event.right{left:50%;text-align:left;}
 .t-dot{
-  position:absolute;top:8px;width:16px;height:16px;border-radius:50%;background:#fff;
+  position:absolute;top:10px;width:16px;height:16px;border-radius:50%;background:#fff;
   border:4px solid var(--pink);box-shadow:0 0 0 4px rgba(236,111,160,0.22);
 }
+.t-event.upcoming .t-dot{border-color:#b69df0;border-style:dashed;box-shadow:0 0 0 4px rgba(139,108,240,0.16);}
 .t-event.left .t-dot{right:-8px;}
 .t-event.right .t-dot{left:-8px;}
 .t-card{
-  display:inline-block;max-width:360px;text-align:left;background:var(--cream);border:1px solid rgba(255,255,255,0.75);
+  display:inline-block;max-width:360px;text-align:left;background:var(--cream);border:1px solid rgba(255,255,255,0.8);
   border-radius:18px;padding:18px 22px;box-shadow:var(--shadow-sm);
 }
+.t-event.upcoming .t-card{
+  background:rgba(255,253,248,0.68);border:1px dashed rgba(177,111,240,0.45);
+}
 .t-date{font-size:.8rem;letter-spacing:.12em;color:var(--pink-deep);font-weight:700;}
-.t-title{font-size:1.2rem;font-weight:800;margin:6px 0 8px;display:flex;align-items:center;gap:8px;}
-.t-desc{font-size:.95rem;color:var(--ink-soft);}
+.t-event.upcoming .t-date{color:var(--violet);}
+.t-title{font-size:1.16rem;font-weight:800;margin:6px 0 8px;display:flex;align-items:center;gap:8px;}
+.t-desc{font-size:.94rem;color:var(--ink-soft);}
+
+/* ============ 愿望清单 ============ */
+.wish-head-meta{text-align:center;margin-top:-26px;margin-bottom:32px;font-size:.88rem;color:var(--pink-deep);font-weight:700;}
+.wish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;}
+.wish-card{
+  position:relative;padding:20px 20px 18px;border-radius:20px;background:rgba(255,255,255,0.64);
+  border:1px solid rgba(255,255,255,0.82);box-shadow:var(--shadow-sm);cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  text-align:left;
+}
+.wish-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.wish-card.done{border-color:rgba(236,111,160,0.55);background:rgba(255,248,252,0.86);}
+.wish-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+.wish-ico{
+  width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;background:linear-gradient(135deg,rgba(236,111,160,0.16),rgba(139,108,240,0.16));
+}
+.wish-stamp{
+  font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;
+  color:var(--ink-soft);background:rgba(139,108,240,0.12);
+}
+.wish-card.done .wish-stamp{color:#fff;background:linear-gradient(120deg,var(--pink),var(--violet));}
+.wish-title{font-size:1.05rem;font-weight:800;margin-bottom:6px;}
+.wish-note{font-size:.9rem;color:var(--ink-soft);}
 
 /* ============ 信件 ============ */
-#letter .letter-card{padding:38px 26px;text-align:center;max-width:720px;margin:0 auto;}
+#letter .letter-card{padding:38px 26px;text-align:center;max-width:740px;margin:0 auto;}
 .secret-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 8px;}
 .secret-row input{
   font:inherit;padding:12px 16px;border-radius:999px;border:1px solid #ecd3e4;outline:none;
-  background:rgba(255,255,255,0.8);color:var(--ink);min-width:240px;text-align:center;
+  background:rgba(255,255,255,0.85);color:var(--ink);min-width:250px;text-align:center;
   transition:.25s;
 }
 .secret-row input:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(236,111,160,0.16);}
@@ -196,27 +284,57 @@ section{padding:70px 0;}
 }
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(216,80,160,0.45);}
 .btn:active{transform:translateY(0);}
+.btn-soft{
+  background:rgba(255,255,255,0.82);color:var(--pink-deep);border:1px solid rgba(236,111,160,0.35);
+  box-shadow:var(--shadow-sm);
+}
+.btn-soft:hover{box-shadow:var(--shadow);}
 .letter-hint{font-size:.82rem;color:var(--ink-soft);min-height:1.4em;}
 .letter-envelope{
-  margin:20px auto 0;max-width:600px;transform-origin:top;overflow:hidden;
+  margin:20px auto 0;max-width:620px;transform-origin:top;overflow:hidden;
   max-height:0;opacity:0;transition:max-height 1s ease, opacity .8s ease, margin .4s ease;
 }
-.letter-envelope.open{max-height:2000px;opacity:1;margin-top:26px;}
+.letter-envelope.open{max-height:2600px;opacity:1;margin-top:26px;}
 .letter-paper{
-  background:#fffdf6;border:1px solid #f0dfe9;border-radius:14px;padding:28px 30px;text-align:left;
-  font-family:"STKaiti","KaiTi","Kaiti SC","楷体",cursive;font-size:1.06rem;line-height:2;color:#4a3a52;
-  box-shadow:var(--shadow-sm);white-space:pre-line;
+  position:relative;background:#fffdf6;border:1px solid #f0dfe9;border-radius:16px;padding:34px 30px 28px;
+  text-align:left;font-family:"STKaiti","KaiTi","Kaiti SC","楷体",cursive;font-size:1.06rem;line-height:2;color:#4a3a52;
+  box-shadow:var(--shadow-sm);
 }
-.letter-paper .sign{text-align:right;color:var(--pink-deep);font-weight:700;margin-top:8px;}
+.wax-seal{
+  width:46px;height:46px;border-radius:50%;margin:0 auto 14px;
+  background:radial-gradient(circle at 35% 30%, #f07aa7, #c93a74);
+  color:#fff;font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(201,58,116,0.35), inset 0 2px 4px rgba(255,255,255,0.35);
+  transform:scale(0.6);opacity:0;transition:transform .6s cubic-bezier(.34,1.56,.64,1) .15s, opacity .4s ease .15s;
+}
+.letter-envelope.open .wax-seal{transform:scale(1);opacity:1;}
+.letter-body{white-space:pre-line;}
+.letter-sign{text-align:right;color:var(--pink-deep);font-weight:700;margin-top:12px;}
+.confess-box{
+  margin-top:22px;padding-top:18px;border-top:1px dashed #ead5e3;text-align:center;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+.confess-stamp{margin-top:10px;font-size:.8rem;color:var(--ink-soft);}
+
+/* 加密小工具（仅 ?encrypt=1 时显示） */
+.encrypt-helper{
+  display:none;margin-top:24px;padding:18px;border-radius:16px;background:rgba(255,255,255,0.75);
+  border:1px dashed var(--violet);text-align:left;font-size:.86rem;
+}
+.encrypt-helper.show{display:block;}
+.encrypt-helper textarea,.encrypt-helper input{
+  width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid #dccfe8;font:inherit;
+}
+.encrypt-helper textarea{min-height:90px;resize:vertical;}
 
 /* ============ 黑胶唱片播放器 + 歌单 ============ */
 .music-widget{
-  position:fixed;top:18px;right:18px;z-index:80;
+  position:fixed;top:18px;right:18px;z-index:82;
   display:flex;align-items:center;gap:10px;
 }
 .vinyl-btn{
   position:relative;width:68px;height:68px;border-radius:50%;flex:0 0 auto;
-  border:1px solid var(--glass-border);background:rgba(255,255,255,0.55);
+  border:1px solid var(--glass-border);background:rgba(255,255,255,0.58);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   box-shadow:0 8px 22px rgba(120,80,140,0.28);cursor:pointer;
   display:flex;align-items:center;justify-content:center;transition:transform .25s ease;
@@ -241,13 +359,13 @@ section{padding:70px 0;}
 }
 .now-playing{
   display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
-  max-width:250px;font-size:.78rem;color:var(--ink);white-space:nowrap;
-  background:rgba(255,255,255,0.66);border:1px solid var(--glass-border);
+  max-width:255px;font-size:.78rem;color:var(--ink);white-space:nowrap;
+  background:rgba(255,255,255,0.68);border:1px solid var(--glass-border);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   box-shadow:var(--shadow-sm);
 }
 .now-playing .np-label{color:var(--ink-soft);font-size:.7rem;flex:0 0 auto;}
-.now-playing .np-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px;font-weight:700;color:var(--pink-deep);}
+.now-playing .np-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:145px;font-weight:700;color:var(--pink-deep);}
 .np-dot{width:7px;height:7px;border-radius:50%;background:var(--pink-deep);opacity:.35;flex:0 0 auto;}
 .music-widget.playing .np-dot{opacity:1;animation:pulse 1.2s infinite;}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(236,111,160,.4);}50%{box-shadow:0 0 0 5px rgba(236,111,160,0);}}
@@ -256,20 +374,30 @@ section{padding:70px 0;}
   padding:0 1px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
 }
 .playlist-panel{
-  position:fixed;top:98px;right:18px;z-index:80;width:300px;max-height:60vh;overflow-y:auto;
+  position:fixed;top:98px;right:18px;z-index:82;width:320px;max-height:66vh;overflow-y:auto;
   padding:14px;border-radius:20px;
   opacity:0;pointer-events:none;transform:translateY(-8px) scale(.98);transform-origin:top right;
   transition:opacity .25s ease, transform .25s ease;
 }
 .playlist-panel.open{opacity:1;pointer-events:auto;transform:translateY(0) scale(1);}
-.playlist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.playlist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
 .playlist-head h3{font-size:1rem;font-weight:800;color:var(--ink);}
-.playlist-actions{display:flex;align-items:center;gap:1px;}
+.playlist-actions{display:flex;align-items:center;gap:2px;}
 .playlist-actions button{
   border:none;background:transparent;cursor:pointer;color:var(--ink-soft);
-  width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;
 }
 .playlist-actions button:hover{background:rgba(236,111,160,.12);color:var(--pink-deep);}
+.player-progress{
+  padding:8px 10px 10px;border-radius:14px;background:rgba(255,255,255,0.55);margin-bottom:8px;
+}
+.player-progress input[type="range"]{
+  width:100%;accent-color:var(--pink-deep);cursor:pointer;height:5px;
+}
+.player-time-row{
+  display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:var(--ink-soft);
+  margin-top:4px;font-variant-numeric:tabular-nums;
+}
 .playlist-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;}
 .playlist-item{
   display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;
@@ -286,18 +414,54 @@ section{padding:70px 0;}
 .playlist-artist{font-size:.7rem;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .playlist-empty{font-size:.8rem;color:var(--ink-soft);text-align:center;padding:14px 6px;}
 
+/* ============ 灯箱 ============ */
+.lightbox{
+  position:fixed;inset:0;z-index:120;background:rgba(36,24,44,0.78);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+.lightbox.open{opacity:1;pointer-events:auto;}
+.lb-card{
+  position:relative;max-width:540px;width:100%;background:var(--cream);border-radius:20px;
+  padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.4);max-height:90vh;overflow-y:auto;
+}
+.lb-img-wrap{border-radius:12px;overflow:hidden;background:#f4edf8;max-height:55vh;display:flex;align-items:center;justify-content:center;}
+.lb-img-wrap img{max-height:55vh;width:auto;max-width:100%;object-fit:contain;}
+.lb-info{padding:14px 6px 4px;}
+.lb-cap{font-size:1.2rem;font-weight:800;color:var(--pink-deep);}
+.lb-meta{font-size:.82rem;color:var(--ink-soft);margin:4px 0 8px;}
+.lb-note{font-size:.95rem;color:var(--ink);line-height:1.75;}
+.lb-nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;}
+.lb-btn{
+  border:none;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.84rem;font-weight:700;
+  background:rgba(236,111,160,0.14);color:var(--pink-deep);
+}
+.lb-btn:hover{background:rgba(236,111,160,0.24);}
+.lb-close{
+  position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:none;
+  background:rgba(50,30,60,0.65);color:#fff;cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ============ 点击小爱心气泡 ============ */
+.tap-heart{
+  position:fixed;z-index:88;pointer-events:none;font-size:1.1rem;color:var(--pink-deep);
+  animation:tapFloat .95s ease-out forwards;transform:translate(-50%,-50%);
+}
+@keyframes tapFloat{
+  0%{opacity:0.95;transform:translate(-50%,-50%) scale(.75);}
+  100%{opacity:0;transform:translate(-50%,-115%) scale(1.35);}
+}
+
 /* ============ Toast ============ */
 .toast{
-  position:fixed;left:50%;bottom:30px;z-index:90;transform:translate(-50%,20px);
+  position:fixed;left:50%;bottom:30px;z-index:130;transform:translate(-50%,20px);
   background:rgba(60,40,60,0.92);color:#fff;padding:12px 22px;border-radius:999px;font-size:.9rem;
   opacity:0;pointer-events:none;transition:.35s ease;max-width:88vw;text-align:center;
 }
 .toast.show{opacity:1;transform:translate(-50%,0);}
 
-/* ============ 爱心粒子画布 ============ */
-#heartCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70;}
-
-/* ============ 页脚 ============ */
 footer{position:relative;z-index:2;text-align:center;color:var(--ink-soft);padding:50px 20px 70px;font-size:.88rem;}
 footer .mini-heart{color:#e0337d;}
 
@@ -311,13 +475,15 @@ footer .mini-heart{color:#e0337d;}
 
 /* ============ 响应式 ============ */
 @media (max-width:1000px){
+  .top-nav{top:12px;left:12px;max-width:calc(100vw - 92px);padding:5px 6px;}
+  .nav-pill{padding:5px 10px;font-size:.78rem;}
   .music-widget{top:12px;right:12px;display:block;}
   .now-playing{
     position:fixed;left:12px;right:12px;bottom:12px;max-width:none;
-    justify-content:center;padding:8px 12px;z-index:80;
+    justify-content:center;padding:8px 12px;z-index:82;
   }
-  .now-playing .np-title{max-width:240px;}
-  .playlist-panel{top:auto;bottom:76px;left:12px;right:12px;width:auto;max-height:55vh;transform-origin:bottom center;}
+  .now-playing .np-title{max-width:220px;}
+  .playlist-panel{top:auto;bottom:76px;left:12px;right:12px;width:auto;max-height:58vh;transform-origin:bottom center;}
   .toast{bottom:64px;}
   footer{padding-bottom:96px;}
 }
@@ -326,7 +492,7 @@ footer .mini-heart{color:#e0337d;}
   .polaroid-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:42px 18px;}
   .vinyl-btn{width:56px;height:56px;}
   .vinyl-disc{width:44px;height:44px;}
-  .now-playing .np-title{max-width:180px;}
+  .now-playing .np-title{max-width:170px;}
   .timeline::before{left:18px;transform:none;}
   .t-event,.t-event.left,.t-event.right{width:100%;left:0;text-align:left;padding:0 0 40px 54px;}
   .t-event.left .t-dot,.t-event.right .t-dot{left:10px;right:auto;}
@@ -341,7 +507,18 @@ footer .mini-heart{color:#e0337d;}
 </head>
 <body>
 <audio id="audioPlayer" preload="metadata"></audio>
+<canvas id="starCanvas" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
+
+<!-- 顶部轻量悬浮导航 -->
+<nav class="top-nav" id="topNav" aria-label="页面导航">
+  <a class="nav-pill active" href="#home">银河</a>
+  <a class="nav-pill" href="#timer">时光</a>
+  <a class="nav-pill" href="#photos">胶片</a>
+  <a class="nav-pill" href="#timeline">序章</a>
+  <a class="nav-pill" href="#wishes">约定</a>
+  <a class="nav-pill" href="#letter">信件</a>
+</nav>
 
 <!-- 黑胶唱片播放器 + 当前歌曲名 -->
 <div class="music-widget" id="musicWidget">
@@ -364,6 +541,7 @@ footer .mini-heart{color:#e0337d;}
   <div class="playlist-head">
     <h3>我们的歌单</h3>
     <div class="playlist-actions">
+      <button id="modeBtn" title="切换播放模式：顺序循环" aria-label="切换播放模式">↻</button>
       <button id="prevBtn" title="上一首" aria-label="上一首">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg>
       </button>
@@ -375,6 +553,13 @@ footer .mini-heart{color:#e0337d;}
       </button>
     </div>
   </div>
+  <div class="player-progress">
+    <input type="range" id="seekBar" min="0" max="1000" value="0" aria-label="播放进度">
+    <div class="player-time-row">
+      <span id="timeCur">00:00</span>
+      <span id="timeDur">--:--</span>
+    </div>
+  </div>
   <ul class="playlist-list" id="playlistList"></ul>
 </div>
 
@@ -384,179 +569,62 @@ footer .mini-heart{color:#e0337d;}
 <!-- ============ Hero ============ -->
 <header class="hero" id="home">
   <div class="hero-inner">
-    <div class="hero-badge">💞 恋爱纪念数字博物馆</div>
+    <div class="hero-badge" id="heroBadge">💞 恋爱纪念数字博物馆</div>
     <h1 class="hero-title">
-      <span class="cn">我们的银河</span>
-      <span class="en">Our Story</span>
+      <span class="cn" id="heroCn">我们的银河</span>
+      <span class="en" id="heroEn">Our Story</span>
     </h1>
-    <p class="hero-sub">一座只属于我们两个人的 · 甜蜜珍藏馆</p>
+    <p class="hero-sub" id="heroSub">一座提前为你点亮的星光小馆 · 等待故事真正开始</p>
     <p class="typewriter-line"><span class="heart">❤</span><span id="typewriter"></span><span class="cursor"></span></p>
   </div>
   <a class="scroll-down" href="#timer" aria-label="向下滑动">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
   </a>
 </header>
 
-<!-- ============ 恋爱计时器 ============ -->
+<!-- ============ 恋爱计时器 & 里程碑 ============ -->
 <section id="timer">
   <div class="wrap">
-    <h2 class="sec-title">我们已经相爱了</h2>
-    <p class="sec-sub">从心动的那一刻起，每一秒都在爱你</p>
-    <div class="timer-card glass">
-      <div class="timer-block"><div class="timer-num" id="tDay">00</div><div class="timer-label">天</div></div>
-      <div class="timer-block"><div class="timer-num" id="tHour">00</div><div class="timer-label">小时</div></div>
-      <div class="timer-block"><div class="timer-num" id="tMin">00</div><div class="timer-label">分</div></div>
-      <div class="timer-block"><div class="timer-num" id="tSec">00</div><div class="timer-label">秒</div></div>
+    <h2 class="sec-title" id="timerTitle">故事正在酝酿中</h2>
+    <p class="sec-sub" id="timerSub">留一盏星光，等待属于我们的第 1 秒开启</p>
+    <div class="timer-shell glass">
+      <div class="timer-status-pill" id="timerBadge">✨ Chapter 00 · 待开启</div>
+      <div class="timer-card">
+        <div class="timer-block"><div class="timer-num" id="tDay">00</div><div class="timer-label">天</div></div>
+        <div class="timer-block"><div class="timer-num" id="tHour">00</div><div class="timer-label">小时</div></div>
+        <div class="timer-block"><div class="timer-num" id="tMin">00</div><div class="timer-label">分</div></div>
+        <div class="timer-block"><div class="timer-num" id="tSec">00</div><div class="timer-label">秒</div></div>
+      </div>
+      <div class="milestone-grid" id="milestoneGrid"></div>
     </div>
   </div>
 </section>
 
-<!-- ============ 拍立得照片流 ============ -->
+<!-- ============ 拍立得胶片流 ============ -->
 <section id="photos">
   <div class="wrap">
-    <h2 class="sec-title">我们的拍立得</h2>
-    <p class="sec-sub">点击照片，翻到背面看看当时写下的手记</p>
-    <div class="polaroid-grid">
-
-      <div class="polaroid reveal" style="--rot:-4deg">
-        <div class="polaroid-inner">
-          <div class="face face-front">
-            <span class="flip-hint">点击翻转</span>
-            <div class="photo"><img src="assets/images/photo1.svg" alt="合照1"></div>
-            <div class="caption">合照 1</div>
-          </div>
-          <div class="face face-back">
-            <div class="note-head">我们的第一张合影</div>
-            <div class="note-meta"><b>📅</b> 2023-02-14</div>
-            <div class="note-meta"><b>📍</b> 街角的咖啡店</div>
-            <p class="note-text">第一次和你合影，快门按下那一刻，我的心跳漏了一拍。原来幸福可以这么具体。</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="polaroid reveal" style="--rot:3deg">
-        <div class="polaroid-inner">
-          <div class="face face-front">
-            <span class="flip-hint">点击翻转</span>
-            <div class="photo"><img src="assets/images/photo2.svg" alt="旅行日记"></div>
-            <div class="caption">旅行日记</div>
-          </div>
-          <div class="face face-back">
-            <div class="note-head">一起去看过的海</div>
-            <div class="note-meta"><b>📅</b> 2023-10-01</div>
-            <div class="note-meta"><b>📍</b> 海边的小镇</div>
-            <p class="note-text">一起看了日出和日落，海风把你的发梢吹起来，特别好看。想和你去更多更远的地方。</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="polaroid reveal" style="--rot:-2deg">
-        <div class="polaroid-inner">
-          <div class="face face-front">
-            <span class="flip-hint">点击翻转</span>
-            <div class="photo"><img src="assets/images/photo3.svg" alt="初遇"></div>
-            <div class="caption">初遇</div>
-          </div>
-          <div class="face face-back">
-            <div class="note-head">故事的开始</div>
-            <div class="note-meta"><b>📅</b> 2023-02-14</div>
-            <div class="note-meta"><b>📍</b> 街角的咖啡店</div>
-            <p class="note-text">那天你推门进来，我第一眼就知道，故事要开始了。原来心动真的不需要理由。</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="polaroid reveal" style="--rot:5deg">
-        <div class="polaroid-inner">
-          <div class="face face-front">
-            <span class="flip-hint">点击翻转</span>
-            <div class="photo"><img src="assets/images/photo4.svg" alt="告白"></div>
-            <div class="caption">告白</div>
-          </div>
-          <div class="face face-back">
-            <div class="note-head">说出口的喜欢</div>
-            <div class="note-meta"><b>📅</b> 2023-05-20</div>
-            <div class="note-meta"><b>📍</b> 城市的天台</div>
-            <p class="note-text">我在满天星光下对你说喜欢，你点头的样子，我记了一辈子。</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="polaroid reveal" style="--rot:-3deg">
-        <div class="polaroid-inner">
-          <div class="face face-front">
-            <span class="flip-hint">点击翻转</span>
-            <div class="photo"><img src="assets/images/photo5.svg" alt="重要节日"></div>
-            <div class="caption">重要节日</div>
-          </div>
-          <div class="face face-back">
-            <div class="note-head">属于我们的纪念日</div>
-            <div class="note-meta"><b>📅</b> 2024-02-14</div>
-            <div class="note-meta"><b>📍</b> 我们的纪念日</div>
-            <p class="note-text">收到你礼物的那一刻，我觉得自己是全世界最幸福的人。谢谢你，把每个日子都变成节日。</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="polaroid reveal" style="--rot:2deg">
-        <div class="polaroid-inner">
-          <div class="face face-front">
-            <span class="flip-hint">点击翻转</span>
-            <div class="photo"><img src="assets/images/photo6.svg" alt="日常点滴"></div>
-            <div class="caption">日常点滴</div>
-          </div>
-          <div class="face face-back">
-            <div class="note-head">平凡日子里的糖</div>
-            <div class="note-meta"><b>📅</b> 2024-06-01</div>
-            <div class="note-meta"><b>📍</b> 我们的小厨房</div>
-            <p class="note-text">一起做了一顿饭，虽然卖相一般，却是我吃过最甜的味道。柴米油盐里，全是爱。</p>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    <h2 class="sec-title">我们的胶片预留区</h2>
+    <p class="sec-sub">点击卡片翻转看背面的心情；点击左上角放大镜可查看高清大图</p>
+    <div class="polaroid-grid" id="polaroidGrid"></div>
   </div>
 </section>
 
-<!-- ============ 甜蜜时间轴 ============ -->
+<!-- ============ 故事序章与时间轴 ============ -->
 <section id="timeline">
   <div class="wrap">
-    <h2 class="sec-title">甜蜜时间轴</h2>
-    <p class="sec-sub">记录我们一起走过的每一个重要瞬间</p>
-    <div class="timeline">
-      <div class="t-event left reveal">
-        <span class="t-dot"></span>
-        <div class="t-card">
-          <div class="t-date">2023-02-14</div>
-          <div class="t-title">🌸 初遇</div>
-          <p class="t-desc">街角的咖啡店，你穿白衬衫，阳光正好落在你肩上。从那一眼开始，我的世界就有了颜色。</p>
-        </div>
-      </div>
-      <div class="t-event right reveal">
-        <span class="t-dot"></span>
-        <div class="t-card">
-          <div class="t-date">2023-05-20</div>
-          <div class="t-title">💌 告白</div>
-          <p class="t-desc">城市天台，满天星光。我鼓起勇气说出那句喜欢，你笑着点头，那是我此生最好的答案。</p>
-        </div>
-      </div>
-      <div class="t-event left reveal">
-        <span class="t-dot"></span>
-        <div class="t-card">
-          <div class="t-date">2023-10-01</div>
-          <div class="t-title">✈️ 第一次旅行</div>
-          <p class="t-desc">海边小镇，日出日落。我们一起踩浪花、捡贝壳，海风把我们的笑声带得好远好远。</p>
-        </div>
-      </div>
-      <div class="t-event right reveal">
-        <span class="t-dot"></span>
-        <div class="t-card">
-          <div class="t-date">2024-02-14</div>
-          <div class="t-title">🎁 重要节日</div>
-          <p class="t-desc">纪念日里，我们交换礼物、互诉心意。每一份惊喜、每一句祝福，都写满了对彼此的爱。</p>
-        </div>
-      </div>
-    </div>
+    <h2 class="sec-title">未完待续的时间轴</h2>
+    <p class="sec-sub">先写好序章，把未来最重要的瞬间留给未来的我们去点亮</p>
+    <div class="timeline" id="timelineList"></div>
+  </div>
+</section>
+
+<!-- ============ 想和你一起做的事 ============ -->
+<section id="wishes">
+  <div class="wrap">
+    <h2 class="sec-title">想和你一起做的事</h2>
+    <p class="sec-sub">点击卡片可以预览点亮这些未来小约定</p>
+    <div class="wish-head-meta" id="wishProgress">已点亮 0 / 6 个小约定</div>
+    <div class="wish-grid" id="wishGrid"></div>
   </div>
 </section>
 
@@ -564,58 +632,324 @@ footer .mini-heart{color:#e0337d;}
 <section id="letter">
   <div class="wrap">
     <h2 class="sec-title">💌 时光密码信件</h2>
-    <p class="sec-sub">输入那个只属于我们的专属日期，打开这封写给你的信</p>
+    <p class="sec-sub">输入那个只属于我们的专属日期或暗号，拆开这封提前写好的信</p>
     <div class="letter-card glass reveal">
       <div class="secret-row">
-        <input id="secretInput" type="text" placeholder="例如 2023-02-14" aria-label="输入专属日期">
+        <input id="secretInput" type="text" placeholder="输入那个专属日期或暗号" aria-label="输入专属日期或暗号">
         <button class="btn" id="unlockBtn">开启信封</button>
       </div>
-      <div class="letter-hint" id="letterHint">支持 2023-02-14 / 2023/02/14 / 2023.02.14 / 2023年02月14日 / 20230214</div>
+      <div class="letter-hint" id="letterHint">提示：支持 YYYY-MM-DD / YYYYMMDD / 中文日期或专属暗号</div>
       <div class="letter-envelope" id="letterEnvelope">
-        <div class="letter-paper" id="letterPaper"></div>
+        <div class="letter-paper" id="letterPaper">
+          <div class="wax-seal" id="waxSeal" aria-hidden="true">❤</div>
+          <div class="letter-body" id="letterBody"></div>
+          <div class="letter-sign" id="letterSign"></div>
+          <div class="confess-box" id="confessAction" style="display:none;">
+            <button class="btn" id="confessBtn">开启我们的第 1 天 ♡</button>
+            <div class="confess-stamp" id="confessStamp"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 仅 URL 带 ?encrypt=1 时显示：纯本地生成 AES-GCM 密文，防网页源码剧透 -->
+      <div class="encrypt-helper" id="encryptHelper">
+        <strong>🔐 隐私暗号加密助手（仅本地运行）</strong>
+        <p style="color:var(--ink-soft);margin-top:4px;">输入暗号与信件正文，生成密文后粘贴到源码 <code>CONFIG.letter.encryptedCipher</code> 与 <code>CONFIG.letter.secretHash</code>，即可在网页源码中隐藏原文。</p>
+        <input id="encPass" type="text" placeholder="设置暗号或日期（如 2026-05-20）">
+        <textarea id="encPlain" placeholder="粘贴信件正文..."></textarea>
+        <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn" id="encGenBtn" type="button">生成加密配置</button>
+        </div>
+        <textarea id="encOut" readonly placeholder="生成后的 encryptedCipher 与 secretHash 会显示在这里..."></textarea>
       </div>
     </div>
   </div>
 </section>
 
+<!-- 照片放大灯箱 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片大图预览" aria-hidden="true">
+  <div class="lb-card">
+    <button class="lb-close" id="lbClose" aria-label="关闭大图">✕</button>
+    <div class="lb-img-wrap"><img id="lbImg" src="" alt=""></div>
+    <div class="lb-info">
+      <div class="lb-cap" id="lbCaption"></div>
+      <div class="lb-meta" id="lbMeta"></div>
+      <div class="lb-note" id="lbNote"></div>
+      <div class="lb-nav">
+        <button class="lb-btn" id="lbPrev" type="button">← 上一张</button>
+        <button class="lb-btn" id="lbNext" type="button">下一张 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ============ 页脚 ============ -->
 <footer>
   <p>我们的银河 <span class="mini-heart">♡</span> Our Story</p>
-  <p style="margin-top:6px;">把每一个平凡的日子，都过成属于我们的纪念日。</p>
+  <p style="margin-top:6px;">把每一个期待的瞬间，留给未来的我们慢慢实现。</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 /* ============================================================
-   ❤️ 恋爱纪念数字博物馆 · 个性化设置
-   请在这里修改属于你们的信息，改完保存即可生效。
+   ❤️ 恋爱纪念数字博物馆 · 统一配置中心
+   以后增删照片、改文案、填正式恋爱日期，只需修改这里即可。
    ============================================================ */
 const CONFIG = {
-  // 你们相恋的起始时间（恋爱计时器的基准时间，请务必改成真实日期）
-  loveStart: "2023-02-14T00:00:00",
+  // 1. 顶部与打字机文案
+  hero: {
+    badge: "💞 恋爱纪念数字博物馆 · 序章",
+    titleCn: "我们的银河",
+    titleEn: "Our Story",
+    subtitle: "一座提前为你准备的星光小馆 · 等待故事真正开始",
+    typewriterLines: [
+      "在故事真正开始前，先悄悄为你搭一座银河。",
+      "有些心动还没说出口，但想先记录下来。",
+      "希望以后所有平淡的日子，都能有你一起。",
+      "世界很大，而我只想把第一页留给你。"
+    ]
+  },
 
-  // 时光密码信件的专属日期（正确输入后才会打开信件）
-  secretDate: "2023-02-14",
+  // 2. 恋爱计时器与纪念日（准备期请把 loveStart 留空 ""；正式在一起后填上日期如 "2026-12-20T20:00:00"）
+  relationship: {
+    loveStart: "",
+    loverBirthday: "", // 选填：对方生日月日如 "05-20"，可在倒数卡片自动显示距离下次生日天数
+    preparingTitle: "故事正在酝酿中",
+    preparingSub: "留一盏星光，等待属于我们的第 1 秒开启",
+    countdownTitle: "距离约定的那一天还有",
+    countdownSub: "每一秒的期待，都在向你靠近",
+    startedTitle: "我们已经相爱了",
+    startedSub: "从心动的那一刻起，每一秒都在爱你",
+    confessionEnabled: true // 准备期解锁信件后，是否显示“开启我们的第 1 天 ♡”互动按钮
+  },
 
-  // 你们的名字（用于信件的称呼与落款）
-  yourName: "你",
-  loverName: "TA"
+  // 3. 歌单配置：把歌曲放进 assets/music/，然后在这里添加一条
+  playlist: [
+    { title: "我们的歌", artist: "Our Story", story: "为你留好的专属背景曲", src: "./assets/music/bgm.mp3" },
+    { title: "发如雪", artist: "周杰伦", story: "循环列表 · 第 1 首", src: "./assets/music/001 - 发如雪.mp3" },
+    { title: "晴天", artist: "周杰伦", story: "希望见到你的那天也是晴天", src: "./assets/music/002 - 晴天.mp3" },
+    { title: "稻香", artist: "周杰伦", story: "简单又温暖的旋律", src: "./assets/music/003 - 稻香.mp3" }
+  ],
+
+  // 4. 拍立得照片流（placeholder: true 表示还未拍的“留白胶片”；有了真实合照后改成 placeholder: false 并填 src）
+  polaroids: [
+    {
+      rot: "-4deg",
+      placeholder: false,
+      src: "assets/images/photo3.svg",
+      caption: "心动的序章",
+      date: "故事开始前",
+      location: "第一次记住你的那一天",
+      noteHead: "悄悄记下的心动",
+      noteText: "还没来得及拥有正式的合照，但那天看到你的时候，心里已经悄悄多了一束光。"
+    },
+    {
+      rot: "3deg",
+      placeholder: true,
+      badge: "留白胶片 · 01",
+      hint: "这一格，留给我们的第一张合照",
+      caption: "第一张合照（待拍）",
+      date: "等待那个晴天",
+      location: "有你在的地方",
+      noteHead: "留给我们的第一张合影",
+      noteText: "等正式在一起的那天，我们拍第一张合照放进这里，记录心跳漏掉一拍的瞬间。"
+    },
+    {
+      rot: "-2deg",
+      placeholder: false,
+      src: "assets/images/photo2.svg",
+      caption: "想看的海",
+      date: "未来的某一天",
+      location: "海边小镇",
+      noteHead: "一起去吹一次海风",
+      noteText: "提前存好这格底片，以后想和你一起去海边看日出日落，把快乐交给海风。"
+    },
+    {
+      rot: "4deg",
+      placeholder: true,
+      badge: "留白胶片 · 02",
+      hint: "留给第一次一起吃的晚餐或电影票根",
+      caption: "第一次约会（待拍）",
+      date: "待约定",
+      location: "街角喜欢的店",
+      noteHead: "我们的第一次正式约会",
+      noteText: "想一起逛一条安静的小街，吃一顿热气腾腾的晚饭，慢慢聊很多小事。"
+    },
+    {
+      rot: "-3deg",
+      placeholder: false,
+      src: "assets/images/photo4.svg",
+      caption: "没说出口的话",
+      date: "准备阶段",
+      location: "夜空下的微风里",
+      noteHead: "先藏在这里的喜欢",
+      noteText: "所有不好意思当面说的话，先偷偷写进这座小馆里，等你亲手拆开。"
+    },
+    {
+      rot: "2deg",
+      placeholder: true,
+      badge: "留白胶片 · 03",
+      hint: "留给以后每一个平凡却闪闪发光的日常",
+      caption: "未来的日常（待拍）",
+      date: "未完待续",
+      location: "四季之间",
+      noteHead: "未完待续的胶片",
+      noteText: "希望未来的春夏秋冬，这面拍立得墙会被我们的真实合照一张张填满。"
+    }
+  ],
+
+  // 5. 时间轴（status: "done" 表示已发生的序章，"upcoming" 表示待解锁的未来瞬间）
+  timeline: [
+    {
+      status: "done",
+      date: "序章 · 准备中",
+      title: "✨ 悄悄搭好这座小馆",
+      desc: "在真正牵手之前，先把喜欢的歌、想写的信和期待的画面整理好，等你出现并点亮它。"
+    },
+    {
+      status: "upcoming",
+      date: "待解锁 · Chapter 01",
+      title: "🌸 正式说出喜欢的那一天",
+      desc: "鼓起勇气把这页链接或那句话交给你，如果刚好你也点头，这就是我们第 1 秒的起点。"
+    },
+    {
+      status: "upcoming",
+      date: "待解锁 · Chapter 02",
+      title: "🎬 第一次正式约会",
+      desc: "一起看一场电影，或者找一家暖暖的小店，聊到忘记看时间。"
+    },
+    {
+      status: "upcoming",
+      date: "待解锁 · Chapter 03",
+      title: "🌊 第一次一起去旅行",
+      desc: "挑一个有海或者有风的城市，留下只属于我们的第一套旅行照片。"
+    }
+  ],
+
+  // 6. 想和你一起做的事（愿望清单）
+  wishes: [
+    { icon: "🌅", title: "一起看一次日落", note: "找一个视野开阔的地方，看天空一点点变成橘粉色。", done: false },
+    { icon: "🍲", title: "一起吃热气腾腾的火锅", note: "点各自最喜欢的菜，慢悠悠地聊天到打烊。", done: false },
+    { icon: "🎬", title: "看一场晚场电影", note: "散场后沿着路灯慢慢走一段路。", done: false },
+    { icon: "🌊", title: "去一次海边吹海风", note: "在沙滩上踩踩浪花，把这一天拍进拍立得第 2 格。", done: false },
+    { icon: "📸", title: "拍一张大头贴合照", note: "不需要多完美，只要两个人都笑得很开心。", done: false },
+    { icon: "🎆", title: "跨年一起倒数", note: "在零点钟声响起的时候，成为彼此新一年第一个拥抱的人。", done: false }
+  ],
+
+  // 7. 时光密码信件配置（支持日期格式或任意暗号；可选填写 secretHash / encryptedCipher 隐藏源码）
+  letter: {
+    secretCode: "2023-02-14", // 正式使用前请改成你们的专属暗号或日期
+    secretHash: "",           // 可选：通过 ?encrypt=1 生成的 SHA-256，填写后将优先按哈希校验
+    encryptedCipher: "",      // 可选：通过 ?encrypt=1 生成的密文，填写后未输对密码前源码无原文
+    yourName: "正在认真准备的人",
+    loverName: "你",
+    paragraphs: [
+      "见字如面。",
+      "写下这封信的时候，我们的故事其实才刚刚处于序章。但每次想到你，还是忍不住想把很多零碎的温柔和期待，提前存进这座小小的数字博物馆里。",
+      "我希望见到你的时候，音乐刚好放到你喜欢的旋律，晚风也刚好温柔。如果以后真的有机会并肩走很长一段路，那些现在还空着的拍立得和愿望清单，我都想和你一件一件慢慢填满。",
+      "不着急，也不慌张——只要终点是你，等多久、准备多久都觉得很值得。"
+    ]
+  }
 };
 
 var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 /* ============================================================
-   1. 打字机逐字情话
+   0. 通用 Toast 与点击爱心彩蛋
    ============================================================ */
-(function typewriter(){
-  var lines = [
-    "你是我银河里最亮的那一颗星。",
-    "遇见你之后，四季都变得温柔。",
-    "想和你一起，把日子过成诗。",
-    "我的宇宙很小，装你刚刚好。",
-    "世界很大，而我只想绕着你转。"
-  ];
+var toastTimer = null;
+function showToast(msg){
+  var toast = document.getElementById("toast");
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3600);
+}
+
+(function tapHeartEgg(){
+  if(prefersReducedMotion) return;
+  var lastTap = 0;
+  document.addEventListener("click", function(e){
+    if(e.target.closest("a,button,input,textarea,.polaroid,.playlist-panel,.wish-card,.lb-card")) return;
+    var now = Date.now();
+    if(now - lastTap < 160) return;
+    lastTap = now;
+    var el = document.createElement("span");
+    el.className = "tap-heart";
+    el.textContent = ["❤","♡","✨","💞"][Math.floor(Math.random() * 4)];
+    el.style.left = e.clientX + "px";
+    el.style.top = e.clientY + "px";
+    document.body.appendChild(el);
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 950);
+  });
+})();
+
+/* ============================================================
+   1. 银河微光星空背景
+   ============================================================ */
+(function starfield(){
+  var canvas = document.getElementById("starCanvas");
+  if(!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var stars = [];
+  var rafId = 0;
+
+  function initStars(){
+    var w = canvas.width = window.innerWidth;
+    var h = canvas.height = window.innerHeight;
+    var count = Math.min(85, Math.max(30, Math.floor((w * h) / 22000)));
+    stars = [];
+    for(var i = 0; i < count; i++){
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 0.7 + Math.random() * 1.6,
+        alpha: 0.15 + Math.random() * 0.55,
+        speed: 0.008 + Math.random() * 0.02,
+        phase: Math.random() * Math.PI * 2,
+        hue: Math.random() > 0.5 ? "236,111,160" : "139,108,240"
+      });
+    }
+  }
+
+  function renderFrame(){
+    var w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    for(var i = 0; i < stars.length; i++){
+      var s = stars[i];
+      s.phase += s.speed;
+      var a = s.alpha * (0.45 + 0.55 * Math.sin(s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(" + s.hue + "," + a.toFixed(3) + ")";
+      ctx.fill();
+    }
+    if(!prefersReducedMotion){
+      rafId = requestAnimationFrame(renderFrame);
+    }
+  }
+
+  initStars();
+  renderFrame();
+  window.addEventListener("resize", function(){
+    if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+    initStars();
+    renderFrame();
+  });
+})();
+
+/* ============================================================
+   2. Hero 初始化与打字机
+   ============================================================ */
+(function initHero(){
+  document.getElementById("heroBadge").textContent = CONFIG.hero.badge;
+  document.getElementById("heroCn").textContent = CONFIG.hero.titleCn;
+  document.getElementById("heroEn").textContent = CONFIG.hero.titleEn;
+  document.getElementById("heroSub").textContent = CONFIG.hero.subtitle;
+
+  var lines = CONFIG.hero.typewriterLines;
   var el = document.getElementById("typewriter");
+  if(!lines || !lines.length) return;
   if(prefersReducedMotion){
     el.textContent = lines[0];
     return;
@@ -631,39 +965,128 @@ var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-r
         setTimeout(step, 2400);
         return;
       }
-      setTimeout(step, 90 + Math.random() * 80);
-    }else{
+      setTimeout(step, 85 + Math.random() * 75);
+    } else {
       ci--;
       el.textContent = cur.slice(0, ci);
       if(ci === 0){
         deleting = false;
         li = (li + 1) % lines.length;
       }
-      setTimeout(step, 40);
+      setTimeout(step, 38);
     }
   }
   step();
 })();
 
 /* ============================================================
-   2. 实时恋爱计时器
+   3. 智能计时器（准备中 / 倒计时 / 相爱正计时 + 里程碑）
    ============================================================ */
-(function loveTimer(){
-  var loveStartMs = new Date(CONFIG.loveStart).getTime();
-  if(isNaN(loveStartMs)){
-    document.getElementById("tDay").textContent = "--";
-    document.getElementById("tHour").textContent = "--";
-    document.getElementById("tMin").textContent = "--";
-    document.getElementById("tSec").textContent = "--";
-    return;
-  }
+var TimerController = (function loveTimer(){
+  var cfg = CONFIG.relationship;
+  var elTitle = document.getElementById("timerTitle");
+  var elSub = document.getElementById("timerSub");
+  var elBadge = document.getElementById("timerBadge");
   var elDay = document.getElementById("tDay");
   var elHour = document.getElementById("tHour");
   var elMin = document.getElementById("tMin");
   var elSec = document.getElementById("tSec");
+  var milestoneGrid = document.getElementById("milestoneGrid");
+
+  var activeStartMs = cfg.loveStart ? new Date(cfg.loveStart).getTime() : NaN;
+
   function pad(n){ return String(n).padStart(2, "0"); }
+
+  function nextMonthDayDays(mmdd){
+    var m = /^(\d{1,2})-(\d{1,2})$/.exec(String(mmdd || "").trim());
+    if(!m) return null;
+    var month = parseInt(m[1], 10) - 1;
+    var day = parseInt(m[2], 10);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var target = new Date(now.getFullYear(), month, day);
+    if(target < today){ target = new Date(now.getFullYear() + 1, month, day); }
+    return Math.round((target.getTime() - today.getTime()) / 86400000);
+  }
+
+  function renderMilestones(nowMs){
+    var items = [];
+    if(isNaN(activeStartMs) || nowMs < activeStartMs){
+      items.push({ icon: "💯", name: "第 100 天纪念", val: "待开启后自动计算" });
+      items.push({ icon: "🎂", name: "第 1 周年纪念", val: "待开启后自动计算" });
+    } else {
+      var days = Math.floor((nowMs - activeStartMs) / 86400000);
+      var nextHundred = (Math.floor(days / 100) + 1) * 100;
+      var hundredMs = activeStartMs + nextHundred * 86400000;
+      var hundredLeft = Math.max(0, Math.ceil((hundredMs - nowMs) / 86400000));
+      items.push({ icon: "💯", name: "距离第 " + nextHundred + " 天", val: "还有 <em>" + hundredLeft + "</em> 天" });
+
+      var startDate = new Date(activeStartMs);
+      var nowDate = new Date(nowMs);
+      var yearCount = Math.max(1, nowDate.getFullYear() - startDate.getFullYear());
+      var anniv = new Date(startDate.getFullYear() + yearCount, startDate.getMonth(), startDate.getDate(), startDate.getHours(), startDate.getMinutes(), startDate.getSeconds());
+      if(anniv.getTime() <= nowMs){
+        yearCount++;
+        anniv = new Date(startDate.getFullYear() + yearCount, startDate.getMonth(), startDate.getDate(), startDate.getHours(), startDate.getMinutes(), startDate.getSeconds());
+      }
+      var annivLeft = Math.max(0, Math.ceil((anniv.getTime() - nowMs) / 86400000));
+      items.push({ icon: "💍", name: "距离 " + yearCount + " 周年纪念", val: "还有 <em>" + annivLeft + "</em> 天" });
+    }
+
+    var bdayDays = nextMonthDayDays(cfg.loverBirthday);
+    if(bdayDays !== null){
+      items.push({
+        icon: "🎁",
+        name: "TA 的生日倒数",
+        val: bdayDays === 0 ? "<em>就是今天！生日快乐</em>" : ("还有 <em>" + bdayDays + "</em> 天")
+      });
+    } else {
+      items.push({ icon: "✨", name: "日常约定", val: "留待我们一起填写" });
+    }
+
+    milestoneGrid.innerHTML = "";
+    items.forEach(function(it){
+      var div = document.createElement("div");
+      div.className = "milestone-item";
+      div.innerHTML = '<div class="milestone-icon" aria-hidden="true">' + it.icon + '</div>' +
+        '<div><div class="milestone-name"></div><div class="milestone-val">' + it.val + '</div></div>';
+      div.querySelector(".milestone-name").textContent = it.name;
+      milestoneGrid.appendChild(div);
+    });
+  }
+
+  var lastDayKey = "";
   function update(){
-    var diff = Math.max(0, Date.now() - loveStartMs);
+    var now = Date.now();
+    var dayKey = new Date(now).toDateString() + "|" + String(activeStartMs);
+    if(dayKey !== lastDayKey){
+      lastDayKey = dayKey;
+      renderMilestones(now);
+    }
+
+    if(isNaN(activeStartMs)){
+      elTitle.textContent = cfg.preparingTitle;
+      elSub.textContent = cfg.preparingSub;
+      elBadge.textContent = "✨ Chapter 00 · 待开启";
+      elDay.textContent = "00";
+      elHour.textContent = "00";
+      elMin.textContent = "00";
+      elSec.textContent = "00";
+      return;
+    }
+
+    var diff;
+    if(now < activeStartMs){
+      elTitle.textContent = cfg.countdownTitle;
+      elSub.textContent = cfg.countdownSub;
+      elBadge.textContent = "⏳ 即将开启";
+      diff = activeStartMs - now;
+    } else {
+      elTitle.textContent = cfg.startedTitle;
+      elSub.textContent = cfg.startedSub;
+      elBadge.textContent = "💞 相爱进行时";
+      diff = now - activeStartMs;
+    }
     var d = Math.floor(diff / 86400000); diff = diff % 86400000;
     var h = Math.floor(diff / 3600000);  diff = diff % 3600000;
     var m = Math.floor(diff / 60000);    diff = diff % 60000;
@@ -673,15 +1096,58 @@ var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-r
     elMin.textContent = pad(m);
     elSec.textContent = pad(s);
   }
+
   update();
   setInterval(update, 1000);
+
+  return {
+    startNow: function(){
+      activeStartMs = Date.now();
+      lastDayKey = "";
+      update();
+      return new Date(activeStartMs);
+    },
+    isPreparing: function(){
+      return isNaN(activeStartMs);
+    }
+  };
 })();
 
 /* ============================================================
-   3. 拍立得 3D 翻转
+   4. 拍立得渲染 + 3D 翻转 + 放大灯箱
    ============================================================ */
-(function polaroidFlip(){
-  var cards = document.querySelectorAll(".polaroid");
+(function initPolaroidsAndLightbox(){
+  var grid = document.getElementById("polaroidGrid");
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCaption");
+  var lbMeta = document.getElementById("lbMeta");
+  var lbNote = document.getElementById("lbNote");
+  var lbPrev = document.getElementById("lbPrev");
+  var lbNext = document.getElementById("lbNext");
+  var lbClose = document.getElementById("lbClose");
+
+  var viewableList = [];
+  var currentLbIdx = 0;
+
+  function openLightbox(viewIdx){
+    if(!viewableList.length) return;
+    currentLbIdx = (viewIdx + viewableList.length) % viewableList.length;
+    var item = viewableList[currentLbIdx];
+    lbImg.src = item.src;
+    lbImg.alt = item.caption || "照片预览";
+    lbCap.textContent = item.caption || "";
+    lbMeta.textContent = "📅 " + (item.date || "") + "   📍 " + (item.location || "");
+    lbNote.textContent = item.noteText || "";
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLightbox(){
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+  }
+
   function toggleCard(card){
     var inner = card.querySelector(".polaroid-inner");
     if(inner){
@@ -689,37 +1155,183 @@ var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-r
       card.setAttribute("aria-pressed", flipped ? "true" : "false");
     }
   }
-  for(var i = 0; i < cards.length; i++){
-    var card = cards[i];
+
+  CONFIG.polaroids.forEach(function(item){
+    var card = document.createElement("div");
+    card.className = "polaroid reveal";
+    card.style.setProperty("--rot", item.rot || "0deg");
     card.setAttribute("tabindex", "0");
     card.setAttribute("role", "button");
     card.setAttribute("aria-pressed", "false");
-    card.setAttribute("aria-label", "查看这张照片背面的手记");
-    card.addEventListener("click", function(){ toggleCard(this); });
+    card.setAttribute("aria-label", "查看「" + item.caption + "」背面的手记");
+
+    var inner = document.createElement("div");
+    inner.className = "polaroid-inner";
+
+    var front = document.createElement("div");
+    front.className = "face face-front";
+
+    var hint = document.createElement("span");
+    hint.className = "flip-hint";
+    hint.textContent = "点击翻转";
+    front.appendChild(hint);
+
+    var photo = document.createElement("div");
+    photo.className = "photo";
+
+    if(!item.placeholder && item.src){
+      var viewIdx = viewableList.length;
+      viewableList.push(item);
+
+      var zoomBtn = document.createElement("button");
+      zoomBtn.className = "zoom-btn";
+      zoomBtn.type = "button";
+      zoomBtn.title = "查看大图";
+      zoomBtn.setAttribute("aria-label", "放大查看「" + item.caption + "」");
+      zoomBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>';
+      zoomBtn.addEventListener("click", function(e){
+        e.stopPropagation();
+        openLightbox(viewIdx);
+      });
+      front.appendChild(zoomBtn);
+
+      var img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.caption || "纪念照片";
+      img.loading = "lazy";
+      photo.appendChild(img);
+    } else {
+      var blank = document.createElement("div");
+      blank.className = "photo-blank";
+      blank.innerHTML = '<div class="photo-blank-icon" aria-hidden="true">📷</div>' +
+        '<span class="photo-blank-badge"></span>' +
+        '<p class="photo-blank-hint"></p>';
+      blank.querySelector(".photo-blank-badge").textContent = item.badge || "留白胶片";
+      blank.querySelector(".photo-blank-hint").textContent = item.hint || "等待放入我们的合照";
+      photo.appendChild(blank);
+    }
+
+    var cap = document.createElement("div");
+    cap.className = "caption";
+    cap.textContent = item.caption || "";
+
+    front.appendChild(photo);
+    front.appendChild(cap);
+
+    var back = document.createElement("div");
+    back.className = "face face-back";
+    back.innerHTML = '<div class="note-head"></div>' +
+      '<div class="note-meta"><b>📅</b> <span></span></div>' +
+      '<div class="note-meta"><b>📍</b> <span></span></div>' +
+      '<p class="note-text"></p>';
+    back.querySelector(".note-head").textContent = item.noteHead || item.caption;
+    var metas = back.querySelectorAll(".note-meta span");
+    metas[0].textContent = item.date || "";
+    metas[1].textContent = item.location || "";
+    back.querySelector(".note-text").textContent = item.noteText || "";
+
+    inner.appendChild(front);
+    inner.appendChild(back);
+    card.appendChild(inner);
+
+    card.addEventListener("click", function(e){
+      if(e.target.closest(".zoom-btn")) return;
+      toggleCard(card);
+    });
     card.addEventListener("keydown", function(e){
       if(e.key === "Enter" || e.key === " "){
         e.preventDefault();
-        toggleCard(this);
+        toggleCard(card);
       }
     });
-  }
+
+    grid.appendChild(card);
+  });
+
+  lbPrev.addEventListener("click", function(){ openLightbox(currentLbIdx - 1); });
+  lbNext.addEventListener("click", function(){ openLightbox(currentLbIdx + 1); });
+  lbClose.addEventListener("click", closeLightbox);
+  lb.addEventListener("click", function(e){
+    if(e.target === lb) closeLightbox();
+  });
+  document.addEventListener("keydown", function(e){
+    if(!lb.classList.contains("open")) return;
+    if(e.key === "Escape") closeLightbox();
+    else if(e.key === "ArrowLeft") openLightbox(currentLbIdx - 1);
+    else if(e.key === "ArrowRight") openLightbox(currentLbIdx + 1);
+  });
 })();
 
 /* ============================================================
-   4. 黑胶唱片播放器 + 音乐
+   5. 时间轴与愿望清单渲染
+   ============================================================ */
+(function initTimeline(){
+  var container = document.getElementById("timelineList");
+  CONFIG.timeline.forEach(function(ev, idx){
+    var side = idx % 2 === 0 ? "left" : "right";
+    var cls = "t-event " + side + " reveal" + (ev.status === "upcoming" ? " upcoming" : "");
+    var el = document.createElement("div");
+    el.className = cls;
+    el.innerHTML = '<span class="t-dot"></span><div class="t-card"><div class="t-date"></div><div class="t-title"></div><p class="t-desc"></p></div>';
+    el.querySelector(".t-date").textContent = ev.date;
+    el.querySelector(".t-title").textContent = ev.title;
+    el.querySelector(".t-desc").textContent = ev.desc;
+    container.appendChild(el);
+  });
+})();
+
+(function initWishes(){
+  var grid = document.getElementById("wishGrid");
+  var progress = document.getElementById("wishProgress");
+  var storageKey = "our_story_wishes_v1";
+  var savedMap = {};
+  try { savedMap = JSON.parse(localStorage.getItem(storageKey) || "{}") || {}; } catch(_){}
+
+  var states = CONFIG.wishes.map(function(w, idx){
+    return (typeof savedMap[idx] === "boolean") ? savedMap[idx] : !!w.done;
+  });
+
+  function updateProgress(){
+    var doneCount = states.filter(Boolean).length;
+    progress.textContent = "已点亮 " + doneCount + " / " + CONFIG.wishes.length + " 个小约定";
+  }
+
+  CONFIG.wishes.forEach(function(w, idx){
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "wish-card reveal" + (states[idx] ? " done" : "");
+    card.setAttribute("aria-pressed", states[idx] ? "true" : "false");
+    card.innerHTML = '<div class="wish-top"><span class="wish-ico" aria-hidden="true"></span><span class="wish-stamp"></span></div>' +
+      '<div class="wish-title"></div><div class="wish-note"></div>';
+    card.querySelector(".wish-ico").textContent = w.icon || "✨";
+    card.querySelector(".wish-title").textContent = w.title;
+    card.querySelector(".wish-note").textContent = w.note;
+
+    function syncCardUI(){
+      var isDone = states[idx];
+      card.classList.toggle("done", isDone);
+      card.setAttribute("aria-pressed", isDone ? "true" : "false");
+      card.querySelector(".wish-stamp").textContent = isDone ? "已点亮 ✓" : "待点亮 ☆";
+    }
+    syncCardUI();
+
+    card.addEventListener("click", function(){
+      states[idx] = !states[idx];
+      syncCardUI();
+      updateProgress();
+      try { localStorage.setItem(storageKey, JSON.stringify(states)); } catch(_){}
+      if(states[idx]){ showToast("✨ 点亮愿望：「" + w.title + "」"); }
+    });
+    grid.appendChild(card);
+  });
+  updateProgress();
+})();
+
+/* ============================================================
+   6. 黑胶唱片播放器（断点续播 + 进度条 + 播放模式）
    ============================================================ */
 (function musicPlayer(){
-  /* ============================================================
-     🎵 歌单配置：把歌曲放进 assets/music/，然后在这里添加一条
-     格式：{ title: "歌名", artist: "歌手", src: "./assets/music/文件名.mp3" }
-     ============================================================ */
-  var MUSIC_PLAYLIST = [
-    { title: "我们的歌", artist: "Our Story", src: "./assets/music/bgm.mp3" },
-    { title: "发如雪", artist: "周杰伦", src: "./assets/music/001 - 发如雪.mp3" },
-    { title: "晴天", artist: "周杰伦", src: "./assets/music/002 - 晴天.mp3" },
-    { title: "稻香", artist: "周杰伦", src: "./assets/music/003 - 稻香.mp3" }
-  ];
-
+  var playlist = CONFIG.playlist || [];
   var audio = document.getElementById("audioPlayer");
   var vinylBtn = document.getElementById("vinylBtn");
   var musicWidget = document.getElementById("musicWidget");
@@ -731,16 +1343,34 @@ var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-r
   var playlistClose = document.getElementById("playlistClose");
   var prevBtn = document.getElementById("prevBtn");
   var nextBtn = document.getElementById("nextBtn");
+  var modeBtn = document.getElementById("modeBtn");
+  var seekBar = document.getElementById("seekBar");
+  var timeCur = document.getElementById("timeCur");
+  var timeDur = document.getElementById("timeDur");
+
   var currentIndex = 0;
   var warnedTracks = {};
   var savedPosition = { index: -1, time: 0 };
   var pendingSeekTime = null;
   var playToken = 0;
+  var isDraggingSeek = false;
+  var modes = [
+    { key: "list", icon: "↻", label: "顺序循环" },
+    { key: "single", icon: "🔂", label: "单曲循环" },
+    { key: "shuffle", icon: "🔀", label: "随机播放" }
+  ];
+  var modeIdx = 0;
 
   audio.volume = 0.6;
 
-  function currentTrack(){
-    return MUSIC_PLAYLIST[currentIndex] || null;
+  function currentTrack(){ return playlist[currentIndex] || null; }
+
+  function fmtTime(sec){
+    if(!isFinite(sec) || sec < 0) return "--:--";
+    var s = Math.floor(sec);
+    var m = Math.floor(s / 60);
+    s = s % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
   }
 
   function setPlaylistOpen(isOpen){
@@ -751,19 +1381,18 @@ var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-r
 
   function renderPlaylist(){
     playlistList.innerHTML = "";
-    if(!MUSIC_PLAYLIST.length){
+    if(!playlist.length){
       var empty = document.createElement("li");
       empty.className = "playlist-empty";
       empty.textContent = "还没有添加歌曲，请把 mp3 放进 assets/music 文件夹";
       playlistList.appendChild(empty);
       return;
     }
-    MUSIC_PLAYLIST.forEach(function(track, idx){
+    playlist.forEach(function(track, idx){
       var li = document.createElement("li");
       li.className = "playlist-item" + (idx === currentIndex ? " active" : "");
       li.setAttribute("role", "button");
       li.setAttribute("tabindex", "0");
-      li.dataset.index = idx;
 
       var num = document.createElement("span");
       num.className = "playlist-index";
@@ -778,31 +1407,24 @@ var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-r
 
       var artist = document.createElement("span");
       artist.className = "playlist-artist";
-      artist.textContent = track.artist || "";
+      artist.textContent = track.story ? ((track.artist ? track.artist + " · " : "") + track.story) : (track.artist || "");
 
       meta.appendChild(title);
       meta.appendChild(artist);
       li.appendChild(num);
       li.appendChild(meta);
 
-      li.addEventListener("click", function(){
+      function activate(){
         if(idx === currentIndex){
           if(audio.paused){ resumeOrPlayCurrent(); }
           else { pauseCurrent(); }
         } else {
           playTrack(idx);
         }
-      });
+      }
+      li.addEventListener("click", activate);
       li.addEventListener("keydown", function(e){
-        if(e.key === "Enter" || e.key === " "){
-          e.preventDefault();
-          if(idx === currentIndex){
-            if(audio.paused){ resumeOrPlayCurrent(); }
-            else { pauseCurrent(); }
-          } else {
-            playTrack(idx);
-          }
-        }
+        if(e.key === "Enter" || e.key === " "){ e.preventDefault(); activate(); }
       });
       playlistList.appendChild(li);
     });
@@ -825,9 +1447,8 @@ var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-r
 
   function warnMissing(track){
     if(!track) return;
-    var key = track.src;
-    if(warnedTracks[key]) return;
-    warnedTracks[key] = true;
+    if(warnedTracks[track.src]) return;
+    warnedTracks[track.src] = true;
     showToast("还没有找到 " + track.title + " 的音乐文件，请检查 assets/music/");
   }
 
@@ -839,11 +1460,20 @@ var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-r
   }
 
   function applyPendingSeek(){
-    if(pendingSeekTime === null) return;
-    if(audio.readyState < 1) return;
+    if(pendingSeekTime === null || audio.readyState < 1) return;
     var t = clampSeekTime(pendingSeekTime);
     pendingSeekTime = null;
     try { audio.currentTime = t; } catch(_){}
+  }
+
+  function syncProgressUI(){
+    var dur = audio.duration;
+    var cur = audio.currentTime || 0;
+    timeCur.textContent = fmtTime(cur);
+    timeDur.textContent = isFinite(dur) && dur > 0 ? fmtTime(dur) : "--:--";
+    if(!isDraggingSeek && isFinite(dur) && dur > 0){
+      seekBar.value = Math.round((cur / dur) * 1000);
+    }
   }
 
   function safePlay(){
@@ -880,58 +1510,80 @@ var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-r
       loadTrack(currentIndex, true);
       return;
     }
-    if(savedPosition.index === currentIndex && savedPosition.time > 0){
-      if(Math.abs(audio.currentTime - savedPosition.time) > 0.5){
-        if(audio.readyState >= 1){
-          try { audio.currentTime = clampSeekTime(savedPosition.time); } catch(_){}
-        } else {
-          pendingSeekTime = savedPosition.time;
-        }
+    if(savedPosition.index === currentIndex && savedPosition.time > 0 && Math.abs(audio.currentTime - savedPosition.time) > 0.5){
+      if(audio.readyState >= 1){
+        try { audio.currentTime = clampSeekTime(savedPosition.time); } catch(_){}
+      } else {
+        pendingSeekTime = savedPosition.time;
       }
     }
     safePlay();
   }
 
   function loadTrack(index, autoplay){
-    if(!MUSIC_PLAYLIST.length) return;
+    if(!playlist.length) return;
     playToken++;
     savedPosition = { index: -1, time: 0 };
     pendingSeekTime = null;
-    currentIndex = (index + MUSIC_PLAYLIST.length) % MUSIC_PLAYLIST.length;
+    currentIndex = (index + playlist.length) % playlist.length;
     var track = currentTrack();
     audio.src = track.src;
+    seekBar.value = 0;
+    timeCur.textContent = "00:00";
+    timeDur.textContent = "--:--";
     updatePlayingUI();
     if(autoplay){ safePlay(); }
   }
 
-  function playTrack(index){
-    loadTrack(index, true);
-  }
-
+  function playTrack(index){ loadTrack(index, true); }
   function nextTrack(){
-    loadTrack(currentIndex + 1, true);
-  }
-
-  function prevTrack(){
-    loadTrack(currentIndex - 1, true);
-  }
-
-  vinylBtn.addEventListener("click", function(){
-    if(!MUSIC_PLAYLIST.length){
-      showToast("请先在 assets/music 添加歌曲");
+    if(modes[modeIdx].key === "shuffle" && playlist.length > 1){
+      var next = currentIndex;
+      while(next === currentIndex){ next = Math.floor(Math.random() * playlist.length); }
+      loadTrack(next, true);
       return;
     }
+    loadTrack(currentIndex + 1, true);
+  }
+  function prevTrack(){ loadTrack(currentIndex - 1, true); }
+
+  vinylBtn.addEventListener("click", function(){
+    if(!playlist.length){ showToast("请先在 assets/music 添加歌曲"); return; }
     if(audio.paused){ resumeOrPlayCurrent(); }
     else { pauseCurrent(); }
   });
 
-  audio.addEventListener("loadedmetadata", applyPendingSeek);
-  audio.addEventListener("canplay", applyPendingSeek);
+  modeBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    modeIdx = (modeIdx + 1) % modes.length;
+    var m = modes[modeIdx];
+    modeBtn.textContent = m.icon;
+    modeBtn.title = "切换播放模式：" + m.label;
+    showToast("播放模式：" + m.label);
+  });
 
+  seekBar.addEventListener("input", function(){
+    isDraggingSeek = true;
+    if(isFinite(audio.duration) && audio.duration > 0){
+      timeCur.textContent = fmtTime((Number(seekBar.value) / 1000) * audio.duration);
+    }
+  });
+  seekBar.addEventListener("change", function(){
+    isDraggingSeek = false;
+    if(isFinite(audio.duration) && audio.duration > 0){
+      var t = clampSeekTime((Number(seekBar.value) / 1000) * audio.duration);
+      try { audio.currentTime = t; } catch(_){}
+      savedPosition = { index: currentIndex, time: t };
+    }
+  });
+
+  audio.addEventListener("loadedmetadata", function(){ applyPendingSeek(); syncProgressUI(); });
+  audio.addEventListener("canplay", applyPendingSeek);
   audio.addEventListener("timeupdate", function(){
     if(!audio.paused && !audio.ended && isFinite(audio.currentTime) && audio.currentTime > 0){
       savedPosition = { index: currentIndex, time: audio.currentTime };
     }
+    syncProgressUI();
   });
 
   audio.addEventListener("play", function(){
@@ -956,16 +1608,17 @@ var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-r
   audio.addEventListener("ended", function(){
     savedPosition = { index: -1, time: 0 };
     pendingSeekTime = null;
-    nextTrack();
+    if(modes[modeIdx].key === "single"){
+      audio.currentTime = 0;
+      safePlay();
+    } else {
+      nextTrack();
+    }
   });
   audio.addEventListener("error", function(){ warnMissing(currentTrack()); });
 
-  playlistToggle.addEventListener("click", function(){
-    setPlaylistOpen(!playlistPanel.classList.contains("open"));
-  });
-  playlistClose.addEventListener("click", function(){
-    setPlaylistOpen(false);
-  });
+  playlistToggle.addEventListener("click", function(){ setPlaylistOpen(!playlistPanel.classList.contains("open")); });
+  playlistClose.addEventListener("click", function(){ setPlaylistOpen(false); });
   prevBtn.addEventListener("click", function(e){ e.stopPropagation(); prevTrack(); });
   nextBtn.addEventListener("click", function(e){ e.stopPropagation(); nextTrack(); });
 
@@ -987,80 +1640,180 @@ var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-r
 })();
 
 /* ============================================================
-   5. 提示 Toast
-   ============================================================ */
-var toastTimer = null;
-function showToast(msg){
-  var toast = document.getElementById("toast");
-  toast.textContent = msg;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3600);
-}
-
-/* ============================================================
-   6. 时光密码信件
+   7. 时光密码信件（支持日期/暗号、可选 AES-GCM 加密与第 1 天彩蛋）
    ============================================================ */
 (function secretLetter(){
+  var cfg = CONFIG.letter;
   var input = document.getElementById("secretInput");
   var btn = document.getElementById("unlockBtn");
   var hint = document.getElementById("letterHint");
   var envelope = document.getElementById("letterEnvelope");
-  var paper = document.getElementById("letterPaper");
+  var bodyEl = document.getElementById("letterBody");
+  var signEl = document.getElementById("letterSign");
+  var confessAction = document.getElementById("confessAction");
+  var confessBtn = document.getElementById("confessBtn");
+  var confessStamp = document.getElementById("confessStamp");
+  var encryptHelper = document.getElementById("encryptHelper");
   var opened = false;
 
-  var letterText =
-    "亲爱的 " + CONFIG.loverName + "：\n\n" +
-    "见字如面。\n\n" +
-    "写下这些字的时候，我脑海里浮现的全是你的样子——你笑起来弯弯的眼睛，你认真时微微皱起的眉头，还有你轻轻喊我名字时温柔的声音。原来喜欢一个人，就是把这些细小的瞬间，一遍又一遍地在心里放映。\n\n" +
-    "我一直觉得，遇见你是我这辈子最幸运的事。世界那么大，人海那么汹涌，而我们偏偏在茫茫人海中找到了彼此。从那以后，平凡的日子开始有了光，每一个清晨和黄昏，都因为有你而变得值得期待。\n\n" +
-    "谢谢你包容我的小脾气，谢谢你在每一个疲惫的时刻给我拥抱。我想和你一起看更多的风景，一起经历四季的流转，一起把柴米油盐过成浪漫的诗歌。\n\n" +
-    "未来的路还很长，但只要有你在我身边，我就不怕任何风雨。愿我们岁岁年年，都如今日一般，相爱如初。\n\n" +
-    "—— 永远爱你的 " + CONFIG.yourName;
-
-  function normalizeDate(s){
+  function normalizeSecret(s){
     s = String(s).trim();
     if(/^\d{8}$/.test(s)){ return s.slice(0,4) + "-" + s.slice(4,6) + "-" + s.slice(6,8); }
-    s = s.replace(/[年月.\/]/g, "-").replace(/日/g, "").replace(/\s+/g, "");
-    var parts = s.split("-").filter(function(x){ return x.length > 0; });
-    if(parts.length !== 3) return s;
-    var y = parts[0].padStart(4, "0");
-    var m = parts[1].padStart(2, "0");
-    var d = parts[2].padStart(2, "0");
-    return y + "-" + m + "-" + d;
+    if(/^\d{4}[年月.\/-]\d{1,2}[月.\/-]\d{1,2}日?$/.test(s.replace(/\s+/g, ""))){
+      var clean = s.replace(/[年月.\/]/g, "-").replace(/日/g, "").replace(/\s+/g, "");
+      var parts = clean.split("-").filter(Boolean);
+      if(parts.length === 3){
+        return parts[0].padStart(4, "0") + "-" + parts[1].padStart(2, "0") + "-" + parts[2].padStart(2, "0");
+      }
+    }
+    return s;
   }
 
-  function tryUnlock(){
+  function bufToHex(buf){
+    return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+  }
+  function bufToB64(buf){
+    var bin = "";
+    var bytes = new Uint8Array(buf);
+    for(var i = 0; i < bytes.length; i++){ bin += String.fromCharCode(bytes[i]); }
+    return btoa(bin);
+  }
+  function b64ToBuf(str){
+    var bin = atob(str);
+    var arr = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++){ arr[i] = bin.charCodeAt(i); }
+    return arr.buffer;
+  }
+  async function sha256Hex(text){
+    var enc = new TextEncoder().encode(text);
+    var hash = await crypto.subtle.digest("SHA-256", enc);
+    return bufToHex(hash);
+  }
+  async function deriveAesKey(pass, salt){
+    var keyMat = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: salt, iterations: 100000, hash: "SHA-256" },
+      keyMat,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["encrypt", "decrypt"]
+    );
+  }
+  async function encryptText(pass, plain){
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var key = await deriveAesKey(pass, salt);
+    var ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(plain));
+    return bufToB64(salt) + "." + bufToB64(iv) + "." + bufToB64(ct);
+  }
+  async function decryptText(pass, payload){
+    var segs = String(payload).split(".");
+    if(segs.length !== 3) throw new Error("bad cipher");
+    var salt = new Uint8Array(b64ToBuf(segs[0]));
+    var iv = new Uint8Array(b64ToBuf(segs[1]));
+    var ct = b64ToBuf(segs[2]);
+    var key = await deriveAesKey(pass, salt);
+    var pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct);
+    return new TextDecoder().decode(pt);
+  }
+
+  function buildPlainLetter(){
+    return "亲爱的 " + cfg.loverName + "：\n\n" + (cfg.paragraphs || []).join("\n\n");
+  }
+
+  function revealLetter(text){
+    opened = true;
+    bodyEl.textContent = text;
+    signEl.textContent = "—— 期待与你同行的 " + cfg.yourName;
+    envelope.classList.add("open");
+    hint.textContent = "❤️ 暗号正确！这是写给你的信。";
+    hint.style.color = "#d94f8b";
+    btn.textContent = "已开启";
+
+    if(CONFIG.relationship.confessionEnabled && TimerController.isPreparing()){
+      confessAction.style.display = "block";
+    }
+    launchHearts(90);
+  }
+
+  function failUnlock(){
+    input.classList.remove("shake");
+    void input.offsetWidth;
+    input.classList.add("shake");
+    hint.textContent = "还差一点点～再想想那个特别的日期或暗号吧。";
+    hint.style.color = "#e8743b";
+  }
+
+  async function tryUnlock(){
     if(opened){
       launchHearts(90);
       return;
     }
-    var val = normalizeDate(input.value.trim());
-    if(val === normalizeDate(CONFIG.secretDate)){
-      opened = true;
-      paper.textContent = letterText;
-      envelope.classList.add("open");
-      hint.textContent = "❤️ 密码正确！这是写给你的信。";
-      hint.style.color = "#d94f8b";
-      btn.textContent = "已开启";
-      launchHearts(90);
-    }else{
-      input.classList.remove("shake");
-      void input.offsetWidth;
-      input.classList.add("shake");
-      hint.textContent = "还差一点点～再想想那个属于我们的特别日子吧。";
-      hint.style.color = "#e8743b";
+    var val = normalizeSecret(input.value);
+    if(!val){ failUnlock(); return; }
+
+    if(cfg.encryptedCipher || cfg.secretHash){
+      if(!window.crypto || !window.crypto.subtle){
+        showToast("加密校验需要在 HTTPS 或本地服务器下打开");
+        return;
+      }
+      try {
+        if(cfg.secretHash){
+          var h = await sha256Hex(val);
+          if(h !== cfg.secretHash.toLowerCase()){ failUnlock(); return; }
+        }
+        var text = cfg.encryptedCipher ? await decryptText(val, cfg.encryptedCipher) : buildPlainLetter();
+        revealLetter(text);
+      } catch(_){
+        failUnlock();
+      }
+      return;
+    }
+
+    if(val === normalizeSecret(cfg.secretCode)){
+      revealLetter(buildPlainLetter());
+    } else {
+      failUnlock();
     }
   }
 
-  btn.addEventListener("click", tryUnlock);
-  input.addEventListener("keydown", function(e){
-    if(e.key === "Enter"){ tryUnlock(); }
+  confessBtn.addEventListener("click", function(){
+    var dt = TimerController.startNow();
+    var pad = function(n){ return String(n).padStart(2, "0"); };
+    var isoLocal = dt.getFullYear() + "-" + pad(dt.getMonth() + 1) + "-" + pad(dt.getDate()) + "T" +
+                   pad(dt.getHours()) + ":" + pad(dt.getMinutes()) + ":" + pad(dt.getSeconds());
+    confessBtn.textContent = "已经记下这一刻啦 ♡";
+    confessBtn.disabled = true;
+    confessStamp.textContent = "第 1 秒开启时间：" + isoLocal + "（页面上方计时器已开始跳动）";
+    launchHearts(110);
+    showToast("🎉 第 1 天正式开启！计时器已同步开始");
+    document.getElementById("timer").scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
   });
+
+  if(location.search.indexOf("encrypt=1") !== -1){
+    encryptHelper.classList.add("show");
+    document.getElementById("encGenBtn").addEventListener("click", async function(){
+      if(!window.crypto || !window.crypto.subtle){
+        showToast("请在 https:// 或 http://127.0.0.1 下使用加密工具");
+        return;
+      }
+      var pass = normalizeSecret(document.getElementById("encPass").value);
+      var plain = document.getElementById("encPlain").value;
+      if(!pass || !plain.trim()){ showToast("请填写暗号和正文"); return; }
+      var hash = await sha256Hex(pass);
+      var cipher = await encryptText(pass, plain);
+      document.getElementById("encOut").value =
+        'secretHash: "' + hash + '",\nencryptedCipher: "' + cipher + '"';
+      showToast("已生成密文与哈希，可复制到 CONFIG.letter 中");
+    });
+  }
+
+  btn.addEventListener("click", tryUnlock);
+  input.addEventListener("keydown", function(e){ if(e.key === "Enter"){ tryUnlock(); } });
 })();
 
 /* ============================================================
-   7. 全屏爱心粒子飘落特效
+   8. 全屏爱心粒子飘落特效
    ============================================================ */
 var heartPath = new Path2D("M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z");
 var heartRafId = 0;
@@ -1088,8 +1841,7 @@ function launchHearts(count){
     });
   }
   function draw(){
-    var w = canvas.width;
-    var h = canvas.height;
+    var w = canvas.width, h = canvas.height;
     ctx.clearRect(0, 0, w, h);
     var alive = false;
     for(var i = 0; i < hearts.length; i++){
@@ -1114,27 +1866,41 @@ function launchHearts(count){
 }
 
 /* ============================================================
-   8. 滚动显现动画
+   9. 滚动显现动画与顶部导航高亮
    ============================================================ */
-(function revealOnScroll(){
+(function scrollEffects(){
+  var reveals = document.querySelectorAll(".reveal");
   if(!("IntersectionObserver" in window)){
-    var els = document.querySelectorAll(".reveal");
-    for(var i = 0; i < els.length; i++){ els[i].classList.add("visible"); }
-    return;
+    for(var i = 0; i < reveals.length; i++){ reveals[i].classList.add("visible"); }
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    for(var j = 0; j < reveals.length; j++){ io.observe(reveals[j]); }
   }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){
-        entry.target.classList.add("visible");
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  var targets = document.querySelectorAll(".reveal");
-  for(var j = 0; j < targets.length; j++){ io.observe(targets[j]); }
+
+  var navLinks = document.querySelectorAll(".nav-pill");
+  var sections = ["home","timer","photos","timeline","wishes","letter"].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  if("IntersectionObserver" in window && sections.length){
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var id = entry.target.id;
+          navLinks.forEach(function(a){
+            a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+          });
+        }
+      });
+    }, { rootMargin: "-40% 0px -50% 0px" });
+    sections.forEach(function(sec){ navIo.observe(sec); });
+  }
 })();
 
-/* 窗口尺寸变化时，画布自适应 */
 window.addEventListener("resize", function(){
   var canvas = document.getElementById("heartCanvas");
   canvas.width = window.innerWidth;
