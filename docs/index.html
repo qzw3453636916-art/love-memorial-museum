@@ -454,6 +454,80 @@ section{padding:72px 0;scroll-margin-top:64px;}
   100%{opacity:0;transform:translate(-50%,-115%) scale(1.35);}
 }
 
+/* ============ 自定义工作室抽屉（仅 ?edit=1 时可见） ============ */
+.studio-fab{
+  display:none;position:fixed;left:18px;bottom:18px;z-index:112;
+  padding:11px 18px;border-radius:999px;border:none;cursor:pointer;
+  color:#fff;font-weight:700;font-size:.88rem;
+  background:linear-gradient(120deg,var(--pink),var(--violet));
+  box-shadow:0 12px 28px rgba(120,60,160,0.34);
+}
+.studio-fab.show{display:inline-flex;align-items:center;gap:6px;}
+.studio-drawer{
+  display:none;position:fixed;top:0;left:0;bottom:0;z-index:115;
+  width:min(450px,96vw);background:rgba(255,253,250,0.96);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-right:1px solid rgba(220,200,230,0.9);
+  box-shadow:18px 0 50px rgba(70,40,100,0.24);
+  flex-direction:column;transform:translateX(-104%);transition:transform .28s ease;
+}
+.studio-drawer.show{display:flex;}
+.studio-drawer.open{transform:translateX(0);}
+.studio-head{
+  padding:14px 16px;border-bottom:1px solid #efe4f2;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.studio-head h2{font-size:1rem;font-weight:800;color:var(--ink);}
+.studio-close{
+  border:none;background:rgba(236,111,160,0.12);color:var(--pink-deep);width:30px;height:30px;
+  border-radius:50%;cursor:pointer;font-weight:700;
+}
+.studio-note{
+  padding:8px 16px;font-size:.76rem;color:var(--ink-soft);background:#fbf4fc;border-bottom:1px solid #f0e3f4;
+}
+.studio-tabs{
+  display:flex;gap:6px;padding:10px 14px;overflow-x:auto;border-bottom:1px solid #efe4f2;flex:0 0 auto;
+}
+.studio-tab{
+  border:none;background:#f4ecf8;color:var(--ink-soft);padding:6px 11px;border-radius:999px;
+  font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.studio-tab.active{background:linear-gradient(120deg,var(--pink),var(--violet));color:#fff;}
+.studio-body{flex:1 1 auto;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;}
+.st-field{display:flex;flex-direction:column;gap:5px;}
+.st-field label{font-size:.78rem;font-weight:700;color:var(--ink-soft);}
+.st-field input[type="text"],.st-field input[type="datetime-local"],.st-field input[type="color"],.st-field select,.st-field textarea{
+  width:100%;padding:8px 10px;border-radius:10px;border:1px solid #e4d4ea;background:#fff;color:var(--ink);font:inherit;font-size:.86rem;
+}
+.st-field textarea{min-height:82px;resize:vertical;line-height:1.5;}
+.st-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.st-card{
+  padding:12px;border-radius:14px;background:#fff;border:1px solid #ecdfef;box-shadow:0 4px 12px rgba(120,80,140,0.06);
+  display:flex;flex-direction:column;gap:8px;
+}
+.st-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.st-card-title{font-size:.84rem;font-weight:800;color:var(--pink-deep);}
+.st-mini-btns{display:flex;gap:4px;}
+.st-mini-btn{
+  border:none;background:#f4ecf8;color:var(--ink);padding:4px 8px;border-radius:8px;font-size:.74rem;cursor:pointer;font-weight:700;
+}
+.st-mini-btn:hover{background:#eadcf4;}
+.st-mini-btn.danger{background:#ffe9ef;color:#c93a64;}
+.st-presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.st-preset-btn{
+  border:1px solid #e6d7ec;background:#fff;border-radius:12px;padding:9px 10px;cursor:pointer;
+  display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:var(--ink);
+}
+.st-preset-btn.active{border-color:var(--pink-deep);background:#fff5fa;}
+.st-swatch{width:16px;height:16px;border-radius:50%;flex:0 0 auto;}
+.studio-foot{
+  padding:12px 14px;border-top:1px solid #efe4f2;background:#fff;display:flex;flex-wrap:wrap;gap:8px;
+}
+.studio-foot button{
+  flex:1 1 auto;padding:9px 12px;border-radius:999px;border:none;cursor:pointer;font-size:.82rem;font-weight:700;
+}
+.st-btn-primary{color:#fff;background:linear-gradient(120deg,var(--pink),var(--violet));box-shadow:0 6px 16px rgba(216,80,160,0.28);}
+.st-btn-sec{background:#f4ecf8;color:var(--ink);}
+
 /* ============ Toast ============ */
 .toast{
   position:fixed;left:50%;bottom:30px;z-index:130;transform:translate(-50%,20px);
@@ -690,12 +764,41 @@ footer .mini-heart{color:#e0337d;}
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 自定义工作室（仅 ?edit=1 或 ?admin=1 时启用） -->
+<button class="studio-fab" id="studioFab" type="button">🛠️ 自定义面板</button>
+<aside class="studio-drawer" id="studioDrawer" aria-label="博物馆自定义工作室" aria-hidden="true">
+  <div class="studio-head">
+    <h2>🛠️ 博物馆自定义工作室</h2>
+    <button class="studio-close" id="studioClose" type="button" aria-label="收起面板">✕</button>
+  </div>
+  <div class="studio-note">修改会实时预览在右侧；完成后点底部「下载新版 index.html」替换本地文件再运行同步发布，即可全网生效。</div>
+  <div class="studio-tabs" id="studioTabs"></div>
+  <div class="studio-body" id="studioBody"></div>
+  <div class="studio-foot">
+    <button class="st-btn-primary" id="stDownloadBtn" type="button">⬇️ 下载新版 index.html</button>
+    <button class="st-btn-sec" id="stCopyBtn" type="button">📋 复制 CONFIG</button>
+    <button class="st-btn-sec" id="stResetBtn" type="button">↺ 恢复默认</button>
+  </div>
+</aside>
 <script>
 /* ============================================================
    ❤️ 恋爱纪念数字博物馆 · 统一配置中心
    以后增删照片、改文案、填正式恋爱日期，只需修改这里即可。
    ============================================================ */
+/* __CONFIG_START__ */
 const CONFIG = {
+  // 0. 主题配色（可在 ?edit=1 自定义面板中一键切换）
+  theme: {
+    preset: "galaxy-pink",
+    pink: "#ec6fa0",
+    pinkDeep: "#d94f8b",
+    violet: "#8b6cf0",
+    bg1: "#fdf3f8",
+    bg2: "#efeaff",
+    bg3: "#fdf7ef"
+  },
+
   // 1. 顶部与打字机文案
   hero: {
     badge: "💞 恋爱纪念数字博物馆 · 序章",
@@ -851,6 +954,45 @@ const CONFIG = {
     ]
   }
 };
+/* __CONFIG_END__ */
+
+var DEFAULT_CONFIG_SNAPSHOT = JSON.parse(JSON.stringify(CONFIG));
+var DRAFT_STORAGE_KEY = "our_story_custom_draft_v1";
+var isEditMode = /[?&](edit|admin)=1(?:&|$)/.test(location.search);
+var previewBlobMap = {};
+
+if(isEditMode){
+  try {
+    var savedDraft = localStorage.getItem(DRAFT_STORAGE_KEY);
+    if(savedDraft){
+      var parsedDraft = JSON.parse(savedDraft);
+      if(parsedDraft && typeof parsedDraft === "object"){
+        Object.keys(parsedDraft).forEach(function(k){
+          if(k in CONFIG){ CONFIG[k] = parsedDraft[k]; }
+        });
+      }
+    }
+  } catch(_){}
+}
+
+var THEME_PRESETS = {
+  "galaxy-pink":     { name: "🌸 樱粉星河", pink: "#ec6fa0", pinkDeep: "#d94f8b", violet: "#8b6cf0", bg1: "#fdf3f8", bg2: "#efeaff", bg3: "#fdf7ef" },
+  "midnight-violet": { name: "🌙 紫罗兰星夜", pink: "#9b72f2", pinkDeep: "#7b52d9", violet: "#5f8bf0", bg1: "#f3f0ff", bg2: "#e8f0ff", bg3: "#fdf5fb" },
+  "peach-sunset":    { name: "🍑 落日蜜桃", pink: "#f07c6e", pinkDeep: "#d95757", violet: "#e89a5c", bg1: "#fff2ee", bg2: "#ffeadf", bg3: "#fff8eb" },
+  "mint-forest":     { name: "🍵 清新薄荷", pink: "#4db89c", pinkDeep: "#2f947a", violet: "#6b8fe6", bg1: "#eefbf6", bg2: "#eef4ff", bg3: "#faf9ef" }
+};
+
+function applyTheme(t){
+  var th = t || CONFIG.theme || THEME_PRESETS["galaxy-pink"];
+  var rootStyle = document.documentElement.style;
+  if(th.pink) rootStyle.setProperty("--pink", th.pink);
+  if(th.pinkDeep) rootStyle.setProperty("--pink-deep", th.pinkDeep);
+  if(th.violet) rootStyle.setProperty("--violet", th.violet);
+  if(th.bg1) rootStyle.setProperty("--bg1", th.bg1);
+  if(th.bg2) rootStyle.setProperty("--bg2", th.bg2);
+  if(th.bg3) rootStyle.setProperty("--bg3", th.bg3);
+}
+applyTheme(CONFIG.theme);
 
 var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -941,42 +1083,50 @@ function showToast(msg){
 /* ============================================================
    2. Hero 初始化与打字机
    ============================================================ */
-(function initHero(){
-  document.getElementById("heroBadge").textContent = CONFIG.hero.badge;
-  document.getElementById("heroCn").textContent = CONFIG.hero.titleCn;
-  document.getElementById("heroEn").textContent = CONFIG.hero.titleEn;
-  document.getElementById("heroSub").textContent = CONFIG.hero.subtitle;
-
-  var lines = CONFIG.hero.typewriterLines;
+var HeroController = (function initHero(){
+  var timerId = 0;
   var el = document.getElementById("typewriter");
-  if(!lines || !lines.length) return;
-  if(prefersReducedMotion){
-    el.textContent = lines[0];
-    return;
-  }
-  var li = 0, ci = 0, deleting = false;
-  function step(){
-    var cur = lines[li];
-    if(!deleting){
-      ci++;
-      el.textContent = cur.slice(0, ci);
-      if(ci === cur.length){
-        deleting = true;
-        setTimeout(step, 2400);
-        return;
-      }
-      setTimeout(step, 85 + Math.random() * 75);
-    } else {
-      ci--;
-      el.textContent = cur.slice(0, ci);
-      if(ci === 0){
-        deleting = false;
-        li = (li + 1) % lines.length;
-      }
-      setTimeout(step, 38);
+
+  function startTyping(){
+    if(timerId){ clearTimeout(timerId); timerId = 0; }
+    document.getElementById("heroBadge").textContent = CONFIG.hero.badge;
+    document.getElementById("heroCn").textContent = CONFIG.hero.titleCn;
+    document.getElementById("heroEn").textContent = CONFIG.hero.titleEn;
+    document.getElementById("heroSub").textContent = CONFIG.hero.subtitle;
+
+    var lines = CONFIG.hero.typewriterLines;
+    if(!lines || !lines.length){ el.textContent = ""; return; }
+    if(prefersReducedMotion){
+      el.textContent = lines[0];
+      return;
     }
+    var li = 0, ci = 0, deleting = false;
+    function step(){
+      var cur = lines[li] || "";
+      if(!deleting){
+        ci++;
+        el.textContent = cur.slice(0, ci);
+        if(ci >= cur.length){
+          deleting = true;
+          timerId = setTimeout(step, 2400);
+          return;
+        }
+        timerId = setTimeout(step, 85 + Math.random() * 75);
+      } else {
+        ci--;
+        el.textContent = cur.slice(0, ci);
+        if(ci <= 0){
+          deleting = false;
+          li = (li + 1) % lines.length;
+        }
+        timerId = setTimeout(step, 38);
+      }
+    }
+    step();
   }
-  step();
+
+  startTyping();
+  return { refresh: startTyping };
 })();
 
 /* ============================================================
@@ -1033,7 +1183,7 @@ var TimerController = (function loveTimer(){
       items.push({ icon: "💍", name: "距离 " + yearCount + " 周年纪念", val: "还有 <em>" + annivLeft + "</em> 天" });
     }
 
-    var bdayDays = nextMonthDayDays(cfg.loverBirthday);
+    var bdayDays = nextMonthDayDays(CONFIG.relationship.loverBirthday);
     if(bdayDays !== null){
       items.push({
         icon: "🎁",
@@ -1057,16 +1207,17 @@ var TimerController = (function loveTimer(){
 
   var lastDayKey = "";
   function update(){
+    var rel = CONFIG.relationship;
     var now = Date.now();
-    var dayKey = new Date(now).toDateString() + "|" + String(activeStartMs);
+    var dayKey = new Date(now).toDateString() + "|" + String(activeStartMs) + "|" + String(rel.loverBirthday || "");
     if(dayKey !== lastDayKey){
       lastDayKey = dayKey;
       renderMilestones(now);
     }
 
     if(isNaN(activeStartMs)){
-      elTitle.textContent = cfg.preparingTitle;
-      elSub.textContent = cfg.preparingSub;
+      elTitle.textContent = rel.preparingTitle;
+      elSub.textContent = rel.preparingSub;
       elBadge.textContent = "✨ Chapter 00 · 待开启";
       elDay.textContent = "00";
       elHour.textContent = "00";
@@ -1077,13 +1228,13 @@ var TimerController = (function loveTimer(){
 
     var diff;
     if(now < activeStartMs){
-      elTitle.textContent = cfg.countdownTitle;
-      elSub.textContent = cfg.countdownSub;
+      elTitle.textContent = rel.countdownTitle;
+      elSub.textContent = rel.countdownSub;
       elBadge.textContent = "⏳ 即将开启";
       diff = activeStartMs - now;
     } else {
-      elTitle.textContent = cfg.startedTitle;
-      elSub.textContent = cfg.startedSub;
+      elTitle.textContent = rel.startedTitle;
+      elSub.textContent = rel.startedSub;
       elBadge.textContent = "💞 相爱进行时";
       diff = now - activeStartMs;
     }
@@ -1109,6 +1260,11 @@ var TimerController = (function loveTimer(){
     },
     isPreparing: function(){
       return isNaN(activeStartMs);
+    },
+    refresh: function(){
+      activeStartMs = CONFIG.relationship.loveStart ? new Date(CONFIG.relationship.loveStart).getTime() : NaN;
+      lastDayKey = "";
+      update();
     }
   };
 })();
@@ -1116,7 +1272,7 @@ var TimerController = (function loveTimer(){
 /* ============================================================
    4. 拍立得渲染 + 3D 翻转 + 放大灯箱
    ============================================================ */
-(function initPolaroidsAndLightbox(){
+var PolaroidController = (function initPolaroidsAndLightbox(){
   var grid = document.getElementById("polaroidGrid");
   var lb = document.getElementById("lightbox");
   var lbImg = document.getElementById("lbImg");
@@ -1130,11 +1286,15 @@ var TimerController = (function loveTimer(){
   var viewableList = [];
   var currentLbIdx = 0;
 
+  function resolvePhotoSrc(src){
+    return previewBlobMap[src] || src;
+  }
+
   function openLightbox(viewIdx){
     if(!viewableList.length) return;
     currentLbIdx = (viewIdx + viewableList.length) % viewableList.length;
     var item = viewableList[currentLbIdx];
-    lbImg.src = item.src;
+    lbImg.src = resolvePhotoSrc(item.src);
     lbImg.alt = item.caption || "照片预览";
     lbCap.textContent = item.caption || "";
     lbMeta.textContent = "📅 " + (item.date || "") + "   📍 " + (item.location || "");
@@ -1156,97 +1316,104 @@ var TimerController = (function loveTimer(){
     }
   }
 
-  CONFIG.polaroids.forEach(function(item){
-    var card = document.createElement("div");
-    card.className = "polaroid reveal";
-    card.style.setProperty("--rot", item.rot || "0deg");
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-pressed", "false");
-    card.setAttribute("aria-label", "查看「" + item.caption + "」背面的手记");
+  function render(makeVisible){
+    grid.innerHTML = "";
+    viewableList = [];
 
-    var inner = document.createElement("div");
-    inner.className = "polaroid-inner";
+    (CONFIG.polaroids || []).forEach(function(item){
+      var card = document.createElement("div");
+      card.className = "polaroid reveal" + (makeVisible ? " visible" : "");
+      card.style.setProperty("--rot", item.rot || "0deg");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-pressed", "false");
+      card.setAttribute("aria-label", "查看「" + (item.caption || "") + "」背面的手记");
 
-    var front = document.createElement("div");
-    front.className = "face face-front";
+      var inner = document.createElement("div");
+      inner.className = "polaroid-inner";
 
-    var hint = document.createElement("span");
-    hint.className = "flip-hint";
-    hint.textContent = "点击翻转";
-    front.appendChild(hint);
+      var front = document.createElement("div");
+      front.className = "face face-front";
 
-    var photo = document.createElement("div");
-    photo.className = "photo";
+      var hint = document.createElement("span");
+      hint.className = "flip-hint";
+      hint.textContent = "点击翻转";
+      front.appendChild(hint);
 
-    if(!item.placeholder && item.src){
-      var viewIdx = viewableList.length;
-      viewableList.push(item);
+      var photo = document.createElement("div");
+      photo.className = "photo";
 
-      var zoomBtn = document.createElement("button");
-      zoomBtn.className = "zoom-btn";
-      zoomBtn.type = "button";
-      zoomBtn.title = "查看大图";
-      zoomBtn.setAttribute("aria-label", "放大查看「" + item.caption + "」");
-      zoomBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>';
-      zoomBtn.addEventListener("click", function(e){
-        e.stopPropagation();
-        openLightbox(viewIdx);
-      });
-      front.appendChild(zoomBtn);
+      if(!item.placeholder && item.src){
+        var viewIdx = viewableList.length;
+        viewableList.push(item);
 
-      var img = document.createElement("img");
-      img.src = item.src;
-      img.alt = item.caption || "纪念照片";
-      img.loading = "lazy";
-      photo.appendChild(img);
-    } else {
-      var blank = document.createElement("div");
-      blank.className = "photo-blank";
-      blank.innerHTML = '<div class="photo-blank-icon" aria-hidden="true">📷</div>' +
-        '<span class="photo-blank-badge"></span>' +
-        '<p class="photo-blank-hint"></p>';
-      blank.querySelector(".photo-blank-badge").textContent = item.badge || "留白胶片";
-      blank.querySelector(".photo-blank-hint").textContent = item.hint || "等待放入我们的合照";
-      photo.appendChild(blank);
-    }
+        var zoomBtn = document.createElement("button");
+        zoomBtn.className = "zoom-btn";
+        zoomBtn.type = "button";
+        zoomBtn.title = "查看大图";
+        zoomBtn.setAttribute("aria-label", "放大查看「" + (item.caption || "") + "」");
+        zoomBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>';
+        zoomBtn.addEventListener("click", function(e){
+          e.stopPropagation();
+          openLightbox(viewIdx);
+        });
+        front.appendChild(zoomBtn);
 
-    var cap = document.createElement("div");
-    cap.className = "caption";
-    cap.textContent = item.caption || "";
-
-    front.appendChild(photo);
-    front.appendChild(cap);
-
-    var back = document.createElement("div");
-    back.className = "face face-back";
-    back.innerHTML = '<div class="note-head"></div>' +
-      '<div class="note-meta"><b>📅</b> <span></span></div>' +
-      '<div class="note-meta"><b>📍</b> <span></span></div>' +
-      '<p class="note-text"></p>';
-    back.querySelector(".note-head").textContent = item.noteHead || item.caption;
-    var metas = back.querySelectorAll(".note-meta span");
-    metas[0].textContent = item.date || "";
-    metas[1].textContent = item.location || "";
-    back.querySelector(".note-text").textContent = item.noteText || "";
-
-    inner.appendChild(front);
-    inner.appendChild(back);
-    card.appendChild(inner);
-
-    card.addEventListener("click", function(e){
-      if(e.target.closest(".zoom-btn")) return;
-      toggleCard(card);
-    });
-    card.addEventListener("keydown", function(e){
-      if(e.key === "Enter" || e.key === " "){
-        e.preventDefault();
-        toggleCard(card);
+        var img = document.createElement("img");
+        img.src = resolvePhotoSrc(item.src);
+        img.alt = item.caption || "纪念照片";
+        img.loading = "lazy";
+        photo.appendChild(img);
+      } else {
+        var blank = document.createElement("div");
+        blank.className = "photo-blank";
+        blank.innerHTML = '<div class="photo-blank-icon" aria-hidden="true">📷</div>' +
+          '<span class="photo-blank-badge"></span>' +
+          '<p class="photo-blank-hint"></p>';
+        blank.querySelector(".photo-blank-badge").textContent = item.badge || "留白胶片";
+        blank.querySelector(".photo-blank-hint").textContent = item.hint || "等待放入我们的合照";
+        photo.appendChild(blank);
       }
-    });
 
-    grid.appendChild(card);
-  });
+      var cap = document.createElement("div");
+      cap.className = "caption";
+      cap.textContent = item.caption || "";
+
+      front.appendChild(photo);
+      front.appendChild(cap);
+
+      var back = document.createElement("div");
+      back.className = "face face-back";
+      back.innerHTML = '<div class="note-head"></div>' +
+        '<div class="note-meta"><b>📅</b> <span></span></div>' +
+        '<div class="note-meta"><b>📍</b> <span></span></div>' +
+        '<p class="note-text"></p>';
+      back.querySelector(".note-head").textContent = item.noteHead || item.caption || "";
+      var metas = back.querySelectorAll(".note-meta span");
+      metas[0].textContent = item.date || "";
+      metas[1].textContent = item.location || "";
+      back.querySelector(".note-text").textContent = item.noteText || "";
+
+      inner.appendChild(front);
+      inner.appendChild(back);
+      card.appendChild(inner);
+
+      card.addEventListener("click", function(e){
+        if(e.target.closest(".zoom-btn")) return;
+        toggleCard(card);
+      });
+      card.addEventListener("keydown", function(e){
+        if(e.key === "Enter" || e.key === " "){
+          e.preventDefault();
+          toggleCard(card);
+        }
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  render(false);
 
   lbPrev.addEventListener("click", function(){ openLightbox(currentLbIdx - 1); });
   lbNext.addEventListener("click", function(){ openLightbox(currentLbIdx + 1); });
@@ -1260,78 +1427,190 @@ var TimerController = (function loveTimer(){
     else if(e.key === "ArrowLeft") openLightbox(currentLbIdx - 1);
     else if(e.key === "ArrowRight") openLightbox(currentLbIdx + 1);
   });
+
+  return { refresh: function(){ render(true); } };
 })();
 
 /* ============================================================
    5. 时间轴与愿望清单渲染
    ============================================================ */
-(function initTimeline(){
+var TimelineController = (function initTimeline(){
   var container = document.getElementById("timelineList");
-  CONFIG.timeline.forEach(function(ev, idx){
-    var side = idx % 2 === 0 ? "left" : "right";
-    var cls = "t-event " + side + " reveal" + (ev.status === "upcoming" ? " upcoming" : "");
-    var el = document.createElement("div");
-    el.className = cls;
-    el.innerHTML = '<span class="t-dot"></span><div class="t-card"><div class="t-date"></div><div class="t-title"></div><p class="t-desc"></p></div>';
-    el.querySelector(".t-date").textContent = ev.date;
-    el.querySelector(".t-title").textContent = ev.title;
-    el.querySelector(".t-desc").textContent = ev.desc;
-    container.appendChild(el);
-  });
+  function render(makeVisible){
+    container.innerHTML = "";
+    (CONFIG.timeline || []).forEach(function(ev, idx){
+      var side = idx % 2 === 0 ? "left" : "right";
+      var cls = "t-event " + side + " reveal" + (ev.status === "upcoming" ? " upcoming" : "") + (makeVisible ? " visible" : "");
+      var el = document.createElement("div");
+      el.className = cls;
+      el.innerHTML = '<span class="t-dot"></span><div class="t-card"><div class="t-date"></div><div class="t-title"></div><p class="t-desc"></p></div>';
+      el.querySelector(".t-date").textContent = ev.date || "";
+      el.querySelector(".t-title").textContent = ev.title || "";
+      el.querySelector(".t-desc").textContent = ev.desc || "";
+      container.appendChild(el);
+    });
+  }
+  render(false);
+  return { refresh: function(){ render(true); } };
 })();
 
-(function initWishes(){
+var WishController = (function initWishes(){
   var grid = document.getElementById("wishGrid");
   var progress = document.getElementById("wishProgress");
   var storageKey = "our_story_wishes_v1";
-  var savedMap = {};
-  try { savedMap = JSON.parse(localStorage.getItem(storageKey) || "{}") || {}; } catch(_){}
+  var remoteMap = {};
+  var syncMode = "local"; // "local" | "cloud" | "syncing"
+  var states = [];
+  var cardButtons = [];
+  var isRenderingEditPreview = false;
 
-  var states = CONFIG.wishes.map(function(w, idx){
-    return (typeof savedMap[idx] === "boolean") ? savedMap[idx] : !!w.done;
-  });
-
-  function updateProgress(){
-    var doneCount = states.filter(Boolean).length;
-    progress.textContent = "已点亮 " + doneCount + " / " + CONFIG.wishes.length + " 个小约定";
+  function getApiUrl(){
+    if(location.hostname.endsWith(".pages.dev")) return "/api/wishes";
+    if(location.protocol === "https:") return "https://our-galaxy-story.pages.dev/api/wishes";
+    return "";
   }
 
-  CONFIG.wishes.forEach(function(w, idx){
-    var card = document.createElement("button");
-    card.type = "button";
-    card.className = "wish-card reveal" + (states[idx] ? " done" : "");
-    card.setAttribute("aria-pressed", states[idx] ? "true" : "false");
-    card.innerHTML = '<div class="wish-top"><span class="wish-ico" aria-hidden="true"></span><span class="wish-stamp"></span></div>' +
-      '<div class="wish-title"></div><div class="wish-note"></div>';
-    card.querySelector(".wish-ico").textContent = w.icon || "✨";
-    card.querySelector(".wish-title").textContent = w.title;
-    card.querySelector(".wish-note").textContent = w.note;
+  function wishKey(w, idx){
+    return (w && (w.id || w.title)) ? String(w.id || w.title) : ("wish_" + idx);
+  }
 
-    function syncCardUI(){
-      var isDone = states[idx];
+  function readLocalMap(){
+    try {
+      var parsed = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      if(Array.isArray(parsed)){
+        var obj = {};
+        (CONFIG.wishes || []).forEach(function(w, i){
+          if(typeof parsed[i] === "boolean") obj[wishKey(w, i)] = parsed[i];
+        });
+        return obj;
+      }
+      return (parsed && typeof parsed === "object") ? parsed : {};
+    } catch(_){ return {}; }
+  }
+
+  function writeLocalMap(map){
+    try { localStorage.setItem(storageKey, JSON.stringify(map)); } catch(_){}
+  }
+
+  function updateProgress(){
+    var wishes = CONFIG.wishes || [];
+    var doneCount = states.filter(Boolean).length;
+    var suffix = syncMode === "cloud" ? " · ☁️ 全端已同步" : (syncMode === "syncing" ? " · ☁️ 同步中..." : "");
+    progress.textContent = "已点亮 " + doneCount + " / " + wishes.length + " 个小约定" + suffix;
+  }
+
+  function syncCardsFromState(){
+    var wishes = CONFIG.wishes || [];
+    var localMap = readLocalMap();
+    states = wishes.map(function(w, idx){
+      var k = wishKey(w, idx);
+      if(!isRenderingEditPreview && typeof remoteMap[k] === "boolean") return remoteMap[k];
+      if(!isRenderingEditPreview && typeof localMap[k] === "boolean") return localMap[k];
+      return !!w.done;
+    });
+    cardButtons.forEach(function(card, idx){
+      var isDone = !!states[idx];
       card.classList.toggle("done", isDone);
       card.setAttribute("aria-pressed", isDone ? "true" : "false");
       card.querySelector(".wish-stamp").textContent = isDone ? "已点亮 ✓" : "待点亮 ☆";
-    }
-    syncCardUI();
-
-    card.addEventListener("click", function(){
-      states[idx] = !states[idx];
-      syncCardUI();
-      updateProgress();
-      try { localStorage.setItem(storageKey, JSON.stringify(states)); } catch(_){}
-      if(states[idx]){ showToast("✨ 点亮愿望：「" + w.title + "」"); }
     });
-    grid.appendChild(card);
+    updateProgress();
+  }
+
+  function pushWishToCloud(key, done){
+    var url = getApiUrl();
+    if(!url || isRenderingEditPreview) return;
+    syncMode = "syncing";
+    updateProgress();
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: key, done: !!done })
+    }).then(function(res){
+      if(!res.ok) throw new Error("http " + res.status);
+      return res.json();
+    }).then(function(data){
+      if(data && data.ok && data.wishes){
+        remoteMap = data.wishes;
+        writeLocalMap(Object.assign(readLocalMap(), remoteMap));
+        syncMode = "cloud";
+        syncCardsFromState();
+      }
+    }).catch(function(){
+      syncMode = "local";
+      updateProgress();
+    });
+  }
+
+  function pullFromCloud(){
+    var url = getApiUrl();
+    if(!url || isRenderingEditPreview) return;
+    fetch(url, { cache: "no-store" }).then(function(res){
+      if(!res.ok) throw new Error("http " + res.status);
+      return res.json();
+    }).then(function(data){
+      if(data && data.ok && data.wishes){
+        remoteMap = data.wishes;
+        writeLocalMap(Object.assign(readLocalMap(), remoteMap));
+        syncMode = "cloud";
+        syncCardsFromState();
+      }
+    }).catch(function(){
+      if(syncMode === "syncing"){ syncMode = "local"; updateProgress(); }
+    });
+  }
+
+  function render(makeVisible, ignoreStorage){
+    isRenderingEditPreview = !!ignoreStorage;
+    grid.innerHTML = "";
+    cardButtons = [];
+    var wishes = CONFIG.wishes || [];
+
+    wishes.forEach(function(w, idx){
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "wish-card reveal" + (makeVisible ? " visible" : "");
+      card.innerHTML = '<div class="wish-top"><span class="wish-ico" aria-hidden="true"></span><span class="wish-stamp"></span></div>' +
+        '<div class="wish-title"></div><div class="wish-note"></div>';
+      card.querySelector(".wish-ico").textContent = w.icon || "✨";
+      card.querySelector(".wish-title").textContent = w.title || "";
+      card.querySelector(".wish-note").textContent = w.note || "";
+
+      card.addEventListener("click", function(){
+        var k = wishKey(w, idx);
+        var nextDone = !states[idx];
+        states[idx] = nextDone;
+        remoteMap[k] = nextDone;
+        var map = readLocalMap();
+        map[k] = nextDone;
+        writeLocalMap(map);
+        syncCardsFromState();
+        if(nextDone){ showToast("✨ 点亮愿望：「" + w.title + "」"); }
+        pushWishToCloud(k, nextDone);
+      });
+      cardButtons.push(card);
+      grid.appendChild(card);
+    });
+    syncCardsFromState();
+  }
+
+  render(false, false);
+  pullFromCloud();
+
+  setInterval(function(){
+    if(document.visibilityState === "visible"){ pullFromCloud(); }
+  }, 15000);
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible"){ pullFromCloud(); }
   });
-  updateProgress();
+
+  return { refresh: function(){ render(true, true); } };
 })();
 
 /* ============================================================
    6. 黑胶唱片播放器（断点续播 + 进度条 + 播放模式）
    ============================================================ */
-(function musicPlayer(){
-  var playlist = CONFIG.playlist || [];
+var MusicController = (function musicPlayer(){
   var audio = document.getElementById("audioPlayer");
   var vinylBtn = document.getElementById("vinylBtn");
   var musicWidget = document.getElementById("musicWidget");
@@ -1352,8 +1631,11 @@ var TimerController = (function loveTimer(){
   var warnedTracks = {};
   var savedPosition = { index: -1, time: 0 };
   var pendingSeekTime = null;
+  var pendingAutoplayOnSeek = false;
   var playToken = 0;
+  var seekToken = 0;
   var isDraggingSeek = false;
+  var blobCache = {};
   var modes = [
     { key: "list", icon: "↻", label: "顺序循环" },
     { key: "single", icon: "🔂", label: "单曲循环" },
@@ -1363,7 +1645,37 @@ var TimerController = (function loveTimer(){
 
   audio.volume = 0.6;
 
-  function currentTrack(){ return playlist[currentIndex] || null; }
+  function currentTrack(){ return (CONFIG.playlist || [])[currentIndex] || null; }
+  function isUsingBlob(){ return (audio.currentSrc || audio.src || "").indexOf("blob:") === 0; }
+  function isRangeCovered(ranges, t){
+    if(!ranges) return false;
+    for(var i = 0; i < ranges.length; i++){
+      if(t >= ranges.start(i) && t <= ranges.end(i) + 0.25) return true;
+    }
+    return false;
+  }
+  function getTrackSrc(track){
+    if(!track) return "";
+    return (blobCache[track.src] && blobCache[track.src].url) ? blobCache[track.src].url : track.src;
+  }
+  function ensureBlob(track){
+    var key = track.src;
+    if(!blobCache[key]){ blobCache[key] = { url: null, promise: null }; }
+    if(blobCache[key].url) return Promise.resolve(blobCache[key].url);
+    if(blobCache[key].promise) return blobCache[key].promise;
+    blobCache[key].promise = fetch(key).then(function(res){
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      return res.blob();
+    }).then(function(blob){
+      var u = URL.createObjectURL(blob);
+      blobCache[key].url = u;
+      return u;
+    }).catch(function(err){
+      blobCache[key].promise = null;
+      throw err;
+    });
+    return blobCache[key].promise;
+  }
 
   function fmtTime(sec){
     if(!isFinite(sec) || sec < 0) return "--:--";
@@ -1380,6 +1692,7 @@ var TimerController = (function loveTimer(){
   }
 
   function renderPlaylist(){
+    var playlist = CONFIG.playlist || [];
     playlistList.innerHTML = "";
     if(!playlist.length){
       var empty = document.createElement("li");
@@ -1462,17 +1775,80 @@ var TimerController = (function loveTimer(){
   function applyPendingSeek(){
     if(pendingSeekTime === null || audio.readyState < 1) return;
     var t = clampSeekTime(pendingSeekTime);
+    var playNow = pendingAutoplayOnSeek;
     pendingSeekTime = null;
+    pendingAutoplayOnSeek = false;
     try { audio.currentTime = t; } catch(_){}
+    savedPosition = { index: currentIndex, time: t };
+    syncProgressUI();
+    if(playNow){ safePlay(); }
   }
 
   function syncProgressUI(){
     var dur = audio.duration;
-    var cur = audio.currentTime || 0;
-    timeCur.textContent = fmtTime(cur);
+    var cur = (pendingSeekTime !== null) ? pendingSeekTime : (audio.currentTime || 0);
+    if(!isDraggingSeek){
+      timeCur.textContent = fmtTime(cur);
+      if(isFinite(dur) && dur > 0){
+        seekBar.value = Math.round((cur / dur) * 1000);
+      }
+    }
     timeDur.textContent = isFinite(dur) && dur > 0 ? fmtTime(dur) : "--:--";
-    if(!isDraggingSeek && isFinite(dur) && dur > 0){
-      seekBar.value = Math.round((cur / dur) * 1000);
+  }
+
+  function upgradeToBlobAndSeek(track, targetTime, shouldPlay){
+    if(!track) return;
+    var mySeek = ++seekToken;
+    var myIndex = currentIndex;
+    pendingSeekTime = targetTime;
+    savedPosition = { index: currentIndex, time: targetTime };
+    if(!blobCache[track.src] || !blobCache[track.src].url){
+      showToast("正在缓冲音频以支持进度跳转，请稍候...");
+    }
+    ensureBlob(track).then(function(blobUrl){
+      if(mySeek !== seekToken || currentIndex !== myIndex) return;
+      pendingSeekTime = targetTime;
+      savedPosition = { index: currentIndex, time: targetTime };
+      if(!isUsingBlob()){
+        pendingAutoplayOnSeek = !!shouldPlay;
+        audio.src = blobUrl;
+        audio.load();
+      } else {
+        pendingAutoplayOnSeek = !!shouldPlay;
+        applyPendingSeek();
+      }
+    }).catch(function(){
+      if(mySeek !== seekToken) return;
+      pendingSeekTime = null;
+      showToast("当前网络暂不支持直接跳转该位置");
+    });
+  }
+
+  function seekToTarget(t){
+    var track = currentTrack();
+    if(!track || !isFinite(audio.duration) || audio.duration <= 0) return;
+    t = clampSeekTime(t);
+    var mySeek = ++seekToken;
+    var shouldPlay = !audio.paused;
+    savedPosition = { index: currentIndex, time: t };
+
+    var canDirectSeek = isUsingBlob() ||
+      (isRangeCovered(audio.seekable, t) && (!location.hostname.endsWith(".pages.dev") || isRangeCovered(audio.buffered, t)));
+
+    if(!canDirectSeek && (location.protocol === "http:" || location.protocol === "https:")){
+      upgradeToBlobAndSeek(track, t, shouldPlay);
+      return;
+    }
+
+    pendingSeekTime = null;
+    try { audio.currentTime = t; } catch(_){}
+    if(t > 5 && !isUsingBlob() && (location.protocol === "http:" || location.protocol === "https:")){
+      setTimeout(function(){
+        if(mySeek !== seekToken) return;
+        if(audio.currentTime < 2 && t > 5){
+          upgradeToBlobAndSeek(track, t, shouldPlay);
+        }
+      }, 350);
     }
   }
 
@@ -1521,13 +1897,16 @@ var TimerController = (function loveTimer(){
   }
 
   function loadTrack(index, autoplay){
+    var playlist = CONFIG.playlist || [];
     if(!playlist.length) return;
     playToken++;
+    seekToken++;
     savedPosition = { index: -1, time: 0 };
     pendingSeekTime = null;
+    pendingAutoplayOnSeek = false;
     currentIndex = (index + playlist.length) % playlist.length;
     var track = currentTrack();
-    audio.src = track.src;
+    audio.src = getTrackSrc(track);
     seekBar.value = 0;
     timeCur.textContent = "00:00";
     timeDur.textContent = "--:--";
@@ -1537,6 +1916,7 @@ var TimerController = (function loveTimer(){
 
   function playTrack(index){ loadTrack(index, true); }
   function nextTrack(){
+    var playlist = CONFIG.playlist || [];
     if(modes[modeIdx].key === "shuffle" && playlist.length > 1){
       var next = currentIndex;
       while(next === currentIndex){ next = Math.floor(Math.random() * playlist.length); }
@@ -1548,6 +1928,7 @@ var TimerController = (function loveTimer(){
   function prevTrack(){ loadTrack(currentIndex - 1, true); }
 
   vinylBtn.addEventListener("click", function(){
+    var playlist = CONFIG.playlist || [];
     if(!playlist.length){ showToast("请先在 assets/music 添加歌曲"); return; }
     if(audio.paused){ resumeOrPlayCurrent(); }
     else { pauseCurrent(); }
@@ -1562,25 +1943,29 @@ var TimerController = (function loveTimer(){
     showToast("播放模式：" + m.label);
   });
 
+  function commitSeek(){
+    isDraggingSeek = false;
+    if(isFinite(audio.duration) && audio.duration > 0){
+      seekToTarget((Number(seekBar.value) / 1000) * audio.duration);
+    }
+  }
+  seekBar.addEventListener("pointerdown", function(){ isDraggingSeek = true; });
+  seekBar.addEventListener("mousedown", function(){ isDraggingSeek = true; });
+  seekBar.addEventListener("touchstart", function(){ isDraggingSeek = true; }, { passive: true });
+  seekBar.addEventListener("pointercancel", function(){ isDraggingSeek = false; });
+  seekBar.addEventListener("blur", function(){ isDraggingSeek = false; });
   seekBar.addEventListener("input", function(){
     isDraggingSeek = true;
     if(isFinite(audio.duration) && audio.duration > 0){
       timeCur.textContent = fmtTime((Number(seekBar.value) / 1000) * audio.duration);
     }
   });
-  seekBar.addEventListener("change", function(){
-    isDraggingSeek = false;
-    if(isFinite(audio.duration) && audio.duration > 0){
-      var t = clampSeekTime((Number(seekBar.value) / 1000) * audio.duration);
-      try { audio.currentTime = t; } catch(_){}
-      savedPosition = { index: currentIndex, time: t };
-    }
-  });
+  seekBar.addEventListener("change", commitSeek);
 
   audio.addEventListener("loadedmetadata", function(){ applyPendingSeek(); syncProgressUI(); });
   audio.addEventListener("canplay", applyPendingSeek);
   audio.addEventListener("timeupdate", function(){
-    if(!audio.paused && !audio.ended && isFinite(audio.currentTime) && audio.currentTime > 0){
+    if(!audio.paused && !audio.ended && pendingSeekTime === null && !isDraggingSeek && isFinite(audio.currentTime) && audio.currentTime > 0){
       savedPosition = { index: currentIndex, time: audio.currentTime };
     }
     syncProgressUI();
@@ -1608,6 +1993,7 @@ var TimerController = (function loveTimer(){
   audio.addEventListener("ended", function(){
     savedPosition = { index: -1, time: 0 };
     pendingSeekTime = null;
+    pendingAutoplayOnSeek = false;
     if(modes[modeIdx].key === "single"){
       audio.currentTime = 0;
       safePlay();
@@ -1637,13 +2023,24 @@ var TimerController = (function loveTimer(){
 
   renderPlaylist();
   loadTrack(0, false);
+  return {
+    refresh: function(){
+      renderPlaylist();
+      var playlist = CONFIG.playlist || [];
+      if(!playlist.length){ audio.pause(); audio.removeAttribute("src"); updatePlayingUI(); return; }
+      if(currentIndex >= playlist.length){ currentIndex = 0; }
+      updatePlayingUI();
+      if(audio.paused && audio.getAttribute("src") !== getTrackSrc(playlist[currentIndex])){
+        loadTrack(currentIndex, false);
+      }
+    }
+  };
 })();
 
 /* ============================================================
    7. 时光密码信件（支持日期/暗号、可选 AES-GCM 加密与第 1 天彩蛋）
    ============================================================ */
-(function secretLetter(){
-  var cfg = CONFIG.letter;
+var LetterController = (function secretLetter(){
   var input = document.getElementById("secretInput");
   var btn = document.getElementById("unlockBtn");
   var hint = document.getElementById("letterHint");
@@ -1718,10 +2115,12 @@ var TimerController = (function loveTimer(){
   }
 
   function buildPlainLetter(){
+    var cfg = CONFIG.letter;
     return "亲爱的 " + cfg.loverName + "：\n\n" + (cfg.paragraphs || []).join("\n\n");
   }
 
   function revealLetter(text){
+    var cfg = CONFIG.letter;
     opened = true;
     bodyEl.textContent = text;
     signEl.textContent = "—— 期待与你同行的 " + cfg.yourName;
@@ -1730,9 +2129,7 @@ var TimerController = (function loveTimer(){
     hint.style.color = "#d94f8b";
     btn.textContent = "已开启";
 
-    if(CONFIG.relationship.confessionEnabled && TimerController.isPreparing()){
-      confessAction.style.display = "block";
-    }
+    confessAction.style.display = (CONFIG.relationship.confessionEnabled && TimerController.isPreparing()) ? "block" : "none";
     launchHearts(90);
   }
 
@@ -1745,6 +2142,7 @@ var TimerController = (function loveTimer(){
   }
 
   async function tryUnlock(){
+    var cfg = CONFIG.letter;
     if(opened){
       launchHearts(90);
       return;
@@ -1810,6 +2208,20 @@ var TimerController = (function loveTimer(){
 
   btn.addEventListener("click", tryUnlock);
   input.addEventListener("keydown", function(e){ if(e.key === "Enter"){ tryUnlock(); } });
+
+  return {
+    normalizeSecret: normalizeSecret,
+    sha256Hex: sha256Hex,
+    encryptText: encryptText,
+    refresh: function(){
+      if(opened){
+        var cfg = CONFIG.letter;
+        if(!cfg.encryptedCipher){ bodyEl.textContent = buildPlainLetter(); }
+        signEl.textContent = "—— 期待与你同行的 " + cfg.yourName;
+        confessAction.style.display = (CONFIG.relationship.confessionEnabled && TimerController.isPreparing()) ? "block" : "none";
+      }
+    }
+  };
 })();
 
 /* ============================================================
@@ -1906,6 +2318,533 @@ window.addEventListener("resize", function(){
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 });
+
+/* ============================================================
+   10. 自定义可视化工作室（仅 ?edit=1 或 ?admin=1 时启用）
+   ============================================================ */
+(function initStudio(){
+  if(!isEditMode) return;
+
+  var fab = document.getElementById("studioFab");
+  var drawer = document.getElementById("studioDrawer");
+  var closeBtn = document.getElementById("studioClose");
+  var tabsEl = document.getElementById("studioTabs");
+  var bodyEl = document.getElementById("studioBody");
+  var downloadBtn = document.getElementById("stDownloadBtn");
+  var copyBtn = document.getElementById("stCopyBtn");
+  var resetBtn = document.getElementById("stResetBtn");
+
+  fab.classList.add("show");
+  drawer.classList.add("show");
+
+  function setDrawerOpen(open){
+    drawer.classList.toggle("open", open);
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+  }
+  setDrawerOpen(true);
+  fab.addEventListener("click", function(){ setDrawerOpen(true); });
+  closeBtn.addEventListener("click", function(){ setDrawerOpen(false); });
+
+  var tabs = [
+    { id: "theme", label: "🎨 外观文案" },
+    { id: "timer", label: "⏱️ 计时生日" },
+    { id: "polaroids", label: "📷 拍立得" },
+    { id: "timeline", label: "🕰️ 时间轴" },
+    { id: "wishes", label: "✨ 愿望" },
+    { id: "playlist", label: "🎵 歌单" },
+    { id: "letter", label: "💌 信件加密" }
+  ];
+  var activeTab = "theme";
+
+  function saveDraft(){
+    try { localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(CONFIG)); } catch(_){}
+  }
+
+  function applyAll(){
+    saveDraft();
+    applyTheme(CONFIG.theme);
+    HeroController.refresh();
+    TimerController.refresh();
+    PolaroidController.refresh();
+    TimelineController.refresh();
+    WishController.refresh();
+    MusicController.refresh();
+    LetterController.refresh();
+  }
+
+  function makeField(labelText, type, val, placeholder, onInput){
+    var wrap = document.createElement("div");
+    wrap.className = "st-field";
+    var lb = document.createElement("label");
+    lb.textContent = labelText;
+    wrap.appendChild(lb);
+
+    var inp;
+    if(type === "textarea"){
+      inp = document.createElement("textarea");
+    } else if(type === "select"){
+      inp = document.createElement("select");
+    } else {
+      inp = document.createElement("input");
+      inp.type = type || "text";
+    }
+    if(type !== "select"){
+      inp.value = val || "";
+      if(placeholder) inp.placeholder = placeholder;
+      inp.addEventListener("input", function(){ onInput(inp.value); });
+    }
+    wrap.appendChild(inp);
+    return { wrap: wrap, input: inp };
+  }
+
+  function moveArrItem(arr, idx, dir){
+    var target = idx + dir;
+    if(target < 0 || target >= arr.length) return;
+    var tmp = arr[idx];
+    arr[idx] = arr[target];
+    arr[target] = tmp;
+    applyAll();
+    renderBody();
+  }
+
+  function makeCard(titleText, arr, idx, onDelete){
+    var card = document.createElement("div");
+    card.className = "st-card";
+    var head = document.createElement("div");
+    head.className = "st-card-head";
+    var title = document.createElement("span");
+    title.className = "st-card-title";
+    title.textContent = titleText;
+    var btns = document.createElement("div");
+    btns.className = "st-mini-btns";
+
+    if(arr){
+      var up = document.createElement("button");
+      up.type = "button"; up.className = "st-mini-btn"; up.textContent = "↑";
+      up.addEventListener("click", function(){ moveArrItem(arr, idx, -1); });
+      var dn = document.createElement("button");
+      dn.type = "button"; dn.className = "st-mini-btn"; dn.textContent = "↓";
+      dn.addEventListener("click", function(){ moveArrItem(arr, idx, 1); });
+      btns.appendChild(up);
+      btns.appendChild(dn);
+    }
+    if(onDelete){
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "st-mini-btn danger"; del.textContent = "删除";
+      del.addEventListener("click", onDelete);
+      btns.appendChild(del);
+    }
+    head.appendChild(title);
+    head.appendChild(btns);
+    card.appendChild(head);
+    return card;
+  }
+
+  function renderTabs(){
+    tabsEl.innerHTML = "";
+    tabs.forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "studio-tab" + (t.id === activeTab ? " active" : "");
+      b.textContent = t.label;
+      b.addEventListener("click", function(){
+        activeTab = t.id;
+        renderTabs();
+        renderBody();
+      });
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function renderBody(){
+    bodyEl.innerHTML = "";
+
+    if(activeTab === "theme"){
+      var pLabel = document.createElement("div");
+      pLabel.className = "st-field";
+      pLabel.innerHTML = "<label>主题配色（点击即时预览）</label>";
+      var pGrid = document.createElement("div");
+      pGrid.className = "st-presets";
+      Object.keys(THEME_PRESETS).forEach(function(key){
+        var p = THEME_PRESETS[key];
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "st-preset-btn" + (CONFIG.theme.preset === key ? " active" : "");
+        btn.innerHTML = '<span class="st-swatch" style="background:linear-gradient(135deg,' + p.pink + ',' + p.violet + ')"></span><span>' + p.name + '</span>';
+        btn.addEventListener("click", function(){
+          CONFIG.theme = Object.assign({ preset: key }, p);
+          delete CONFIG.theme.name;
+          applyAll();
+          renderBody();
+        });
+        pGrid.appendChild(btn);
+      });
+      pLabel.appendChild(pGrid);
+      bodyEl.appendChild(pLabel);
+
+      bodyEl.appendChild(makeField("顶部徽章", "text", CONFIG.hero.badge, "", function(v){ CONFIG.hero.badge = v; applyAll(); }).wrap);
+      var row = document.createElement("div");
+      row.className = "st-row";
+      row.appendChild(makeField("主标题（中文）", "text", CONFIG.hero.titleCn, "", function(v){ CONFIG.hero.titleCn = v; applyAll(); }).wrap);
+      row.appendChild(makeField("副标题（英文）", "text", CONFIG.hero.titleEn, "", function(v){ CONFIG.hero.titleEn = v; applyAll(); }).wrap);
+      bodyEl.appendChild(row);
+      bodyEl.appendChild(makeField("开屏引导语", "text", CONFIG.hero.subtitle, "", function(v){ CONFIG.hero.subtitle = v; applyAll(); }).wrap);
+      bodyEl.appendChild(makeField("打字机情话（每行一句）", "textarea", (CONFIG.hero.typewriterLines || []).join("\n"), "", function(v){
+        CONFIG.hero.typewriterLines = v.split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean);
+        applyAll();
+      }).wrap);
+      return;
+    }
+
+    if(activeTab === "timer"){
+      var rel = CONFIG.relationship;
+      var dtVal = (rel.loveStart || "").slice(0, 16);
+      bodyEl.appendChild(makeField("相恋/开启时间（留空则为准备期模式）", "datetime-local", dtVal, "", function(v){
+        rel.loveStart = v ? (v.length === 16 ? v + ":00" : v) : "";
+        applyAll();
+      }).wrap);
+
+      var clearBtn = document.createElement("button");
+      clearBtn.type = "button"; clearBtn.className = "st-mini-btn"; clearBtn.textContent = "设为准备期（清空日期）";
+      clearBtn.addEventListener("click", function(){ rel.loveStart = ""; applyAll(); renderBody(); });
+      bodyEl.appendChild(clearBtn);
+
+      bodyEl.appendChild(makeField("TA 的生日月-日（如 05-20，留空不显示）", "text", rel.loverBirthday, "05-20", function(v){
+        rel.loverBirthday = v.trim();
+        applyAll();
+      }).wrap);
+      bodyEl.appendChild(makeField("准备期主标题", "text", rel.preparingTitle, "", function(v){ rel.preparingTitle = v; applyAll(); }).wrap);
+      bodyEl.appendChild(makeField("准备期副标题", "text", rel.preparingSub, "", function(v){ rel.preparingSub = v; applyAll(); }).wrap);
+      bodyEl.appendChild(makeField("相爱后主标题", "text", rel.startedTitle, "", function(v){ rel.startedTitle = v; applyAll(); }).wrap);
+
+      var chkWrap = document.createElement("label");
+      chkWrap.style.cssText = "display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:700;";
+      var chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.checked = !!rel.confessionEnabled;
+      chk.addEventListener("change", function(){ rel.confessionEnabled = chk.checked; applyAll(); });
+      chkWrap.appendChild(chk);
+      chkWrap.appendChild(document.createTextNode("解锁信件后显示「开启我们的第 1 天 ♡」按钮"));
+      bodyEl.appendChild(chkWrap);
+      return;
+    }
+
+    if(activeTab === "polaroids"){
+      var addP = document.createElement("button");
+      addP.type = "button"; addP.className = "st-btn-primary"; addP.style.padding = "9px 14px"; addP.style.borderRadius = "12px"; addP.style.border = "none"; addP.style.cursor = "pointer"; addP.style.fontWeight = "700";
+      addP.textContent = "+ 添加一张拍立得";
+      addP.addEventListener("click", function(){
+        CONFIG.polaroids.push({
+          rot: (Math.random() > 0.5 ? "" : "-") + (1 + Math.floor(Math.random() * 4)) + "deg",
+          placeholder: true,
+          badge: "新胶片",
+          hint: "这一格，留给未来的合照",
+          caption: "新回忆",
+          date: "待定",
+          location: "某处",
+          noteHead: "写给这张照片",
+          noteText: "在这里写下背后的小故事。"
+        });
+        applyAll();
+        renderBody();
+      });
+      bodyEl.appendChild(addP);
+
+      CONFIG.polaroids.forEach(function(item, idx){
+        var card = makeCard("拍立得 #" + (idx + 1) + " · " + (item.caption || ""), CONFIG.polaroids, idx, function(){
+          CONFIG.polaroids.splice(idx, 1);
+          applyAll();
+          renderBody();
+        });
+
+        var modeSel = makeField("显示模式", "select");
+        modeSel.input.innerHTML = '<option value="photo">显示图片</option><option value="blank">留白胶片（未拍占位）</option>';
+        modeSel.input.value = item.placeholder ? "blank" : "photo";
+        modeSel.input.addEventListener("change", function(){
+          item.placeholder = (modeSel.input.value === "blank");
+          applyAll();
+          renderBody();
+        });
+        card.appendChild(modeSel.wrap);
+
+        if(item.placeholder){
+          card.appendChild(makeField("留白徽章", "text", item.badge, "", function(v){ item.badge = v; applyAll(); }).wrap);
+          card.appendChild(makeField("留白提示语", "text", item.hint, "", function(v){ item.hint = v; applyAll(); }).wrap);
+        } else {
+          card.appendChild(makeField("图片路径（建议放入 assets/images/）", "text", item.src, "assets/images/photo1.jpg", function(v){ item.src = v; applyAll(); }).wrap);
+          var pickWrap = document.createElement("div");
+          pickWrap.className = "st-field";
+          pickWrap.innerHTML = '<label>选本地照片即时预览（导出前请将图片复制到 assets/images/）</label>';
+          var fileInp = document.createElement("input");
+          fileInp.type = "file"; fileInp.accept = "image/*";
+          fileInp.addEventListener("change", function(){
+            var f = fileInp.files && fileInp.files[0];
+            if(!f) return;
+            var targetPath = "assets/images/" + f.name;
+            previewBlobMap[targetPath] = URL.createObjectURL(f);
+            item.src = targetPath;
+            applyAll();
+            renderBody();
+            showToast("已预览「" + f.name + "」，发布前请把它放入 assets/images/");
+          });
+          pickWrap.appendChild(fileInp);
+          card.appendChild(pickWrap);
+        }
+
+        var row = document.createElement("div"); row.className = "st-row";
+        row.appendChild(makeField("正面标题", "text", item.caption, "", function(v){ item.caption = v; applyAll(); }).wrap);
+        row.appendChild(makeField("倾斜角", "text", item.rot, "-3deg", function(v){ item.rot = v; applyAll(); }).wrap);
+        card.appendChild(row);
+
+        var row2 = document.createElement("div"); row2.className = "st-row";
+        row2.appendChild(makeField("背面日期", "text", item.date, "", function(v){ item.date = v; applyAll(); }).wrap);
+        row2.appendChild(makeField("背面地点", "text", item.location, "", function(v){ item.location = v; applyAll(); }).wrap);
+        card.appendChild(row2);
+
+        card.appendChild(makeField("背面标题", "text", item.noteHead, "", function(v){ item.noteHead = v; applyAll(); }).wrap);
+        card.appendChild(makeField("背面手记", "textarea", item.noteText, "", function(v){ item.noteText = v; applyAll(); }).wrap);
+        bodyEl.appendChild(card);
+      });
+      return;
+    }
+
+    if(activeTab === "timeline"){
+      var addT = document.createElement("button");
+      addT.type = "button"; addT.className = "st-btn-primary"; addT.style.padding = "9px 14px"; addT.style.borderRadius = "12px"; addT.style.border = "none"; addT.style.cursor = "pointer"; addT.style.fontWeight = "700";
+      addT.textContent = "+ 添加时间轴节点";
+      addT.addEventListener("click", function(){
+        CONFIG.timeline.push({ status: "upcoming", date: "待解锁", title: "🌟 新的重要时刻", desc: "把这一天的感动记在这里。" });
+        applyAll(); renderBody();
+      });
+      bodyEl.appendChild(addT);
+
+      CONFIG.timeline.forEach(function(ev, idx){
+        var card = makeCard("节点 #" + (idx + 1) + " · " + (ev.title || ""), CONFIG.timeline, idx, function(){
+          CONFIG.timeline.splice(idx, 1); applyAll(); renderBody();
+        });
+        var stSel = makeField("状态", "select");
+        stSel.input.innerHTML = '<option value="done">已发生</option><option value="upcoming">待解锁</option>';
+        stSel.input.value = ev.status === "upcoming" ? "upcoming" : "done";
+        stSel.input.addEventListener("change", function(){ ev.status = stSel.input.value; applyAll(); });
+        card.appendChild(stSel.wrap);
+        card.appendChild(makeField("日期标签", "text", ev.date, "", function(v){ ev.date = v; applyAll(); }).wrap);
+        card.appendChild(makeField("标题", "text", ev.title, "", function(v){ ev.title = v; applyAll(); }).wrap);
+        card.appendChild(makeField("描述", "textarea", ev.desc, "", function(v){ ev.desc = v; applyAll(); }).wrap);
+        bodyEl.appendChild(card);
+      });
+      return;
+    }
+
+    if(activeTab === "wishes"){
+      var addW = document.createElement("button");
+      addW.type = "button"; addW.className = "st-btn-primary"; addW.style.padding = "9px 14px"; addW.style.borderRadius = "12px"; addW.style.border = "none"; addW.style.cursor = "pointer"; addW.style.fontWeight = "700";
+      addW.textContent = "+ 添加一个愿望";
+      addW.addEventListener("click", function(){
+        CONFIG.wishes.push({ icon: "✨", title: "新的小约定", note: "想和你一起完成的小事。", done: false });
+        applyAll(); renderBody();
+      });
+      bodyEl.appendChild(addW);
+
+      CONFIG.wishes.forEach(function(w, idx){
+        var card = makeCard("愿望 #" + (idx + 1) + " · " + (w.title || ""), CONFIG.wishes, idx, function(){
+          CONFIG.wishes.splice(idx, 1); applyAll(); renderBody();
+        });
+        var row = document.createElement("div"); row.className = "st-row";
+        row.appendChild(makeField("图标 Emoji", "text", w.icon, "✨", function(v){ w.icon = v; applyAll(); }).wrap);
+        row.appendChild(makeField("标题", "text", w.title, "", function(v){ w.title = v; applyAll(); }).wrap);
+        card.appendChild(row);
+        card.appendChild(makeField("说明", "text", w.note, "", function(v){ w.note = v; applyAll(); }).wrap);
+        var chkWrap = document.createElement("label");
+        chkWrap.style.cssText = "display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;";
+        var chk = document.createElement("input"); chk.type = "checkbox"; chk.checked = !!w.done;
+        chk.addEventListener("change", function(){ w.done = chk.checked; applyAll(); });
+        chkWrap.appendChild(chk);
+        chkWrap.appendChild(document.createTextNode("默认标记为「已点亮」"));
+        card.appendChild(chkWrap);
+        bodyEl.appendChild(card);
+      });
+      return;
+    }
+
+    if(activeTab === "playlist"){
+      var addM = document.createElement("button");
+      addM.type = "button"; addM.className = "st-btn-primary"; addM.style.padding = "9px 14px"; addM.style.borderRadius = "12px"; addM.style.border = "none"; addM.style.cursor = "pointer"; addM.style.fontWeight = "700";
+      addM.textContent = "+ 添加一首歌曲";
+      addM.addEventListener("click", function(){
+        CONFIG.playlist.push({ title: "新歌曲", artist: "歌手名", story: "关于这首歌的故事", src: "./assets/music/song.mp3" });
+        applyAll(); renderBody();
+      });
+      bodyEl.appendChild(addM);
+
+      CONFIG.playlist.forEach(function(tr, idx){
+        var card = makeCard("曲目 #" + (idx + 1) + " · " + (tr.title || ""), CONFIG.playlist, idx, function(){
+          CONFIG.playlist.splice(idx, 1); applyAll(); renderBody();
+        });
+        var row = document.createElement("div"); row.className = "st-row";
+        row.appendChild(makeField("歌名", "text", tr.title, "", function(v){ tr.title = v; applyAll(); }).wrap);
+        row.appendChild(makeField("歌手", "text", tr.artist, "", function(v){ tr.artist = v; applyAll(); }).wrap);
+        card.appendChild(row);
+        card.appendChild(makeField("故事副标题", "text", tr.story, "", function(v){ tr.story = v; applyAll(); }).wrap);
+        card.appendChild(makeField("音频路径（放入 assets/music/，单文件 <= 25MB）", "text", tr.src, "./assets/music/bgm.mp3", function(v){ tr.src = v; applyAll(); }).wrap);
+        bodyEl.appendChild(card);
+      });
+      return;
+    }
+
+    if(activeTab === "letter"){
+      var lt = CONFIG.letter;
+      var row = document.createElement("div"); row.className = "st-row";
+      row.appendChild(makeField("对方称呼", "text", lt.loverName, "", function(v){ lt.loverName = v; applyAll(); }).wrap);
+      row.appendChild(makeField("你的落款", "text", lt.yourName, "", function(v){ lt.yourName = v; applyAll(); }).wrap);
+      bodyEl.appendChild(row);
+
+      bodyEl.appendChild(makeField("解锁暗号或日期（如 2026-05-20）", "text", lt.secretCode, "2026-05-20", function(v){
+        lt.secretCode = v;
+        applyAll();
+      }).wrap);
+
+      bodyEl.appendChild(makeField("信件正文（空行分段）", "textarea", (lt.paragraphs || []).join("\n\n"), "", function(v){
+        lt.paragraphs = v.split(/\n\s*\n/).map(function(x){ return x.trim(); }).filter(Boolean);
+        lt.encryptedCipher = "";
+        lt.secretHash = "";
+        applyAll();
+      }).wrap);
+
+      var encBox = document.createElement("div");
+      encBox.className = "st-card";
+      encBox.innerHTML = '<div class="st-card-title">🔐 隐私加密状态：' + (lt.encryptedCipher ? "已加密（源码安全隐藏）" : "未加密（明文可读）") + '</div>' +
+        '<p style="font-size:.78rem;color:var(--ink-soft);">加密后，导出文件中只会保存密文与哈希，别人查看网页源码也看不到信的内容。</p>';
+      var encRow = document.createElement("div");
+      encRow.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;";
+
+      var encBtn = document.createElement("button");
+      encBtn.type = "button"; encBtn.className = "st-mini-btn"; encBtn.textContent = "🔐 用当前暗号加密信件";
+      encBtn.addEventListener("click", async function(){
+        if(!window.crypto || !window.crypto.subtle){
+          showToast("请在 https:// 或 http://127.0.0.1 下使用加密功能");
+          return;
+        }
+        var pass = LetterController.normalizeSecret(lt.secretCode);
+        if(!pass){ showToast("请先填写解锁暗号或日期"); return; }
+        var plain = "亲爱的 " + lt.loverName + "：\n\n" + (lt.paragraphs || []).join("\n\n");
+        lt.secretHash = await LetterController.sha256Hex(pass);
+        lt.encryptedCipher = await LetterController.encryptText(pass, plain);
+        applyAll();
+        renderBody();
+        showToast("🔐 信件已加密！导出时将自动隐藏正文与明文密码");
+      });
+
+      var decBtn = document.createElement("button");
+      decBtn.type = "button"; decBtn.className = "st-mini-btn danger"; decBtn.textContent = "清除加密恢复明文";
+      decBtn.addEventListener("click", function(){
+        lt.secretHash = "";
+        lt.encryptedCipher = "";
+        applyAll();
+        renderBody();
+      });
+
+      encRow.appendChild(encBtn);
+      if(lt.encryptedCipher){ encRow.appendChild(decBtn); }
+      encBox.appendChild(encRow);
+      bodyEl.appendChild(encBox);
+    }
+  }
+
+  function buildExportConfig(){
+    var copy = JSON.parse(JSON.stringify(CONFIG));
+    if(copy.letter && copy.letter.encryptedCipher){
+      copy.letter.secretCode = "";
+      copy.letter.paragraphs = [];
+    }
+    return copy;
+  }
+
+  function replaceConfigBlock(htmlText, cfgObj){
+    var startMark = "/* __CONFIG_START__ */";
+    var endMark = "/* __CONFIG_END__ */";
+    var sIdx = htmlText.indexOf(startMark);
+    var eIdx = htmlText.indexOf(endMark);
+    if(sIdx === -1 || eIdx === -1 || eIdx <= sIdx){
+      throw new Error("Config markers not found");
+    }
+    var replacement = startMark + "\nconst CONFIG = " + JSON.stringify(cfgObj, null, 2) + ";\n" + endMark;
+    return htmlText.slice(0, sIdx) + replacement + htmlText.slice(eIdx + endMark.length);
+  }
+
+  function buildCleanDomHtml(){
+    var clone = document.documentElement.cloneNode(true);
+    ["polaroidGrid","timelineList","wishGrid","milestoneGrid","playlistList","letterBody","letterSign","studioTabs","studioBody"].forEach(function(id){
+      var el = clone.querySelector("#" + id);
+      if(el) el.innerHTML = "";
+    });
+    var tw = clone.querySelector("#typewriter");
+    if(tw) tw.textContent = "";
+    var fabEl = clone.querySelector("#studioFab");
+    if(fabEl) fabEl.classList.remove("show");
+    var drwEl = clone.querySelector("#studioDrawer");
+    if(drwEl){ drwEl.classList.remove("show", "open"); drwEl.setAttribute("aria-hidden", "true"); }
+    var envEl = clone.querySelector("#letterEnvelope");
+    if(envEl) envEl.classList.remove("open");
+    var pnlEl = clone.querySelector("#playlistPanel");
+    if(pnlEl){ pnlEl.classList.remove("open"); pnlEl.setAttribute("aria-hidden", "true"); }
+    var lbEl = clone.querySelector("#lightbox");
+    if(lbEl){ lbEl.classList.remove("open"); lbEl.setAttribute("aria-hidden", "true"); }
+    var tst = clone.querySelector("#toast");
+    if(tst) tst.classList.remove("show");
+    var taps = clone.querySelectorAll(".tap-heart");
+    for(var i = 0; i < taps.length; i++){ taps[i].remove(); }
+    return "<!DOCTYPE html>\n" + clone.outerHTML;
+  }
+
+  downloadBtn.addEventListener("click", async function(){
+    var exportCfg = buildExportConfig();
+    var sourceHtml = "";
+    if(location.protocol === "http:" || location.protocol === "https:"){
+      try {
+        var res = await fetch(location.pathname || "/index.html", { cache: "no-store" });
+        if(res.ok){ sourceHtml = await res.text(); }
+      } catch(_){}
+    }
+    if(!sourceHtml || sourceHtml.indexOf("/* __CONFIG_START__ */") === -1){
+      sourceHtml = buildCleanDomHtml();
+    }
+    try {
+      var outHtml = replaceConfigBlock(sourceHtml, exportCfg);
+      var blob = new Blob([outHtml], { type: "text/html;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      showToast("✅ 已下载新版 index.html！覆盖项目根目录同名文件并运行同步发布即可");
+    } catch(err){
+      showToast("导出失败：" + err.message);
+    }
+  });
+
+  copyBtn.addEventListener("click", async function(){
+    var code = "const CONFIG = " + JSON.stringify(buildExportConfig(), null, 2) + ";";
+    try {
+      await navigator.clipboard.writeText(code);
+      showToast("✅ 已复制 CONFIG 配置代码到剪贴板");
+    } catch(_){
+      showToast("浏览器禁止自动复制，请使用「下载新版 index.html」");
+    }
+  });
+
+  resetBtn.addEventListener("click", function(){
+    try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch(_){}
+    var fresh = JSON.parse(JSON.stringify(DEFAULT_CONFIG_SNAPSHOT));
+    Object.keys(fresh).forEach(function(k){ CONFIG[k] = fresh[k]; });
+    applyAll();
+    renderBody();
+    showToast("↺ 已恢复为当前文件中的默认配置");
+  });
+
+  renderTabs();
+  renderBody();
+})();
 </script>
 
 </body>

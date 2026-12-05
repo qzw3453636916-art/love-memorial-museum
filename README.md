@@ -12,27 +12,24 @@
 - **银河星尘 + 打字机情话**：微光星空背景与渐进文字循环
 - **智能计时器 & 里程碑**：支持“准备中待开启 / 约定倒数 / 相爱正计时”，自动计算百天、周年与生日倒数
 - **拍立得胶片流 + 高清灯箱**：支持“留白胶片”预留位、3D 翻转手记、左上角放大灯箱预览
-- **未完待续时间轴 & 愿望清单**：支持序章/待解锁节点，可点击点亮“想和你一起做的事”
-- **黑胶唱片多曲播放器**：歌单面板、进度条拖拽、播放模式切换（顺序/单曲/随机）与暂停断点续播
-- **时光密码信件 & 火漆印章**：支持日期或暗号解锁、内置 `?encrypt=1` 本地加密助手、“开启第 1 天”互动与全屏爱心粒子
+- **未完待续时间轴 & 全端同步愿望清单**：支持序章/待解锁节点，通过 `functions/api/wishes.js` + Cloudflare KV 实现“想和你一起做的事”跨设备同步点亮
+- **黑胶唱片多曲播放器**：歌单面板、进度条拖拽（含无 Range 托管下的自动缓冲跳转）、播放模式切换（顺序/单曲/随机）与暂停断点续播
+- **时光密码信件 & 火漆印章**：支持日期或暗号解锁、本地暗号加密、“开启第 1 天”互动与全屏爱心粒子
+- **可视化自定义工作室（`?edit=1`）**：无需手改代码，在页面内可视化修改主题色、文案、照片、时间轴、愿望、歌单与加密信件，一键下载新版 `index.html`
+
+## 快捷自定义（推荐）
+
+- **本地一键打开编辑器**：双击根目录 `打开自定义编辑器.bat`（或在线访问 `https://our-galaxy-story.pages.dev/?edit=1`）
+- 左侧面板修改即时预览，满意后点击底部 **「⬇️ 下载新版 index.html」** 覆盖项目根目录的 `index.html`
+- 再双击 `同步并发布.bat`，即可同步 `docs/` 并推送更新到全网
+
+## 愿望清单全端同步（Cloudflare KV）
+
+项目内置了 Pages Function [functions/api/wishes.js](functions/api/wishes.js)，在 Cloudflare Pages 项目设置中绑定名为 `MUSEUM_KV` 的 KV Namespace 后，任意手机或电脑点亮愿望都会实时同步，GitHub Pages 备用站点也会同步读取该接口。
 
 ## 技术
 
-纯 HTML / CSS / JavaScript，所有样式与脚本内嵌，无任何外部 CDN 依赖。
-
-## 个性化设置
-
-在根目录 `index.html` 顶部 `<script>` 的 `CONFIG` 对象中集中配置全部内容（文字、计时、歌单、照片、时间轴、愿望清单、信件）：
-
-```js
-relationship: {
-  loveStart: "",        // 准备期留空 ""；正式在一起后填入如 "2026-12-20T20:00:00"
-  loverBirthday: "",    // 选填：如 "05-20"
-  confessionEnabled: true
-}
-```
-
-- **隐藏信件原文（防源码剧透）**：在浏览器中打开 `网址/?encrypt=1`，可用页面底部的“隐私暗号加密助手”在本地生成 `secretHash` 与 `encryptedCipher`，粘贴回 `CONFIG.letter` 即可。
+纯 HTML / CSS / JavaScript，所有样式与脚本内嵌，无任何外部 CDN 依赖；云端愿望同步依赖 Cloudflare Pages Functions + KV（离线时自动退回本地保存）。
 
 ## 目录同步与发布
 
@@ -52,5 +49,5 @@ relationship: {
 ## 添加歌曲
 
 1. 把 mp3 文件放进 `assets/music/`（注意 Cloudflare Pages 免费版单文件上限为 25 MiB）
-2. 在根目录 `index.html` 的 `CONFIG.playlist` 中添加一条：`{ title: "歌名", artist: "歌手", story: "副标题", src: "./assets/music/文件名.mp3" }`
+2. 在 `?edit=1` 自定义面板的「🎵 歌单」页或根目录 `index.html` 的 `CONFIG.playlist` 中添加歌曲
 3. 运行 `同步并发布.bat` 提交并推送，约 1~2 分钟自动更新。
