@@ -551,8 +551,8 @@ section{padding:72px 0;scroll-margin-top:64px;}
 }
 .studio-head h2{font-size:1rem;font-weight:800;color:var(--ink);}
 .studio-close{
-  border:none;background:rgba(236,111,160,0.12);color:var(--pink-deep);width:30px;height:30px;
-  border-radius:50%;cursor:pointer;font-weight:700;
+  border:none;background:rgba(236,111,160,0.12);color:var(--pink-deep);padding:5px 11px;
+  border-radius:999px;cursor:pointer;font-weight:700;font-size:.76rem;white-space:nowrap;
 }
 .studio-note{
   padding:8px 16px;font-size:.76rem;color:var(--ink-soft);background:#fbf4fc;border-bottom:1px solid #f0e3f4;
@@ -593,10 +593,15 @@ section{padding:72px 0;scroll-margin-top:64px;}
 .st-preset-btn.active{border-color:var(--pink-deep);background:#fff5fa;}
 .st-swatch{width:16px;height:16px;border-radius:50%;flex:0 0 auto;}
 .studio-foot{
-  padding:12px 14px;border-top:1px solid #efe4f2;background:#fff;display:flex;flex-wrap:wrap;gap:8px;
+  padding:10px 14px;border-top:1px solid #efe4f2;background:#fff;display:flex;flex-direction:column;gap:8px;
 }
-.studio-foot button{
-  flex:1 1 auto;padding:9px 12px;border-radius:999px;border:none;cursor:pointer;font-size:.82rem;font-weight:700;
+.studio-pin-row{display:flex;gap:8px;align-items:center;}
+.studio-pin-row input{
+  flex:1 1 auto;min-width:0;padding:8px 11px;border-radius:999px;border:1px solid #e4d4ea;font:inherit;font-size:.82rem;
+}
+.studio-foot-btns{display:flex;flex-wrap:wrap;gap:6px;}
+.studio-foot-btns button{
+  flex:1 1 auto;padding:9px 10px;border-radius:999px;border:none;cursor:pointer;font-size:.8rem;font-weight:700;
 }
 .st-btn-primary{color:#fff;background:linear-gradient(120deg,var(--pink),var(--violet));box-shadow:0 6px 16px rgba(216,80,160,0.28);}
 .st-btn-sec{background:#f4ecf8;color:var(--ink);}
@@ -645,6 +650,7 @@ footer .mini-heart{color:#e0337d;}
   .t-event.left .t-dot,.t-event.right .t-dot{left:10px;right:auto;}
   .t-card{max-width:100%;width:100%;}
   .secret-row input{min-width:100%;}
+  .st-field input[type="text"],.st-field input[type="datetime-local"],.st-field select,.st-field textarea,.studio-pin-row input{font-size:16px;}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto;}
@@ -906,19 +912,27 @@ footer .mini-heart{color:#e0337d;}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- 自定义工作室（仅 ?edit=1 或 ?admin=1 时启用） -->
-<button class="studio-fab" id="studioFab" type="button">🛠️ 自定义面板</button>
+<button class="studio-fab" id="studioFab" type="button">🛠️ 继续编辑</button>
 <aside class="studio-drawer" id="studioDrawer" aria-label="博物馆自定义工作室" aria-hidden="true">
   <div class="studio-head">
-    <h2>🛠️ 博物馆自定义工作室</h2>
-    <button class="studio-close" id="studioClose" type="button" aria-label="收起面板">✕</button>
+    <h2>🛠️ 手机/电脑自定义工作室</h2>
+    <button class="studio-close" id="studioClose" type="button" aria-label="收起看效果">👁️ 看效果</button>
   </div>
-  <div class="studio-note">修改会实时预览在右侧；完成后点底部「下载新版 index.html」替换本地文件再运行同步发布，即可全网生效。</div>
+  <div class="studio-note">支持手机直接传照片、改文案与换主题。改完点底部「☁️ 保存并全端同步」，所有人的手机和电脑都会立刻更新。</div>
   <div class="studio-tabs" id="studioTabs"></div>
   <div class="studio-body" id="studioBody"></div>
   <div class="studio-foot">
-    <button class="st-btn-primary" id="stDownloadBtn" type="button">⬇️ 下载新版 index.html</button>
-    <button class="st-btn-sec" id="stCopyBtn" type="button">📋 复制 CONFIG</button>
-    <button class="st-btn-sec" id="stResetBtn" type="button">↺ 恢复默认</button>
+    <div class="studio-pin-row">
+      <input id="stPinInput" type="password" placeholder="管理口令（首次同步自设，本机自动记住）" aria-label="管理口令">
+    </div>
+    <div class="studio-foot-btns">
+      <button class="st-btn-primary" id="stCloudSaveBtn" type="button">☁️ 保存并全端同步</button>
+    </div>
+    <div class="studio-foot-btns">
+      <button class="st-btn-sec" id="stDownloadBtn" type="button">⬇️ 导出备份</button>
+      <button class="st-btn-sec" id="stCopyBtn" type="button">📋 复制 CONFIG</button>
+      <button class="st-btn-sec" id="stResetBtn" type="button">↺ 恢复默认</button>
+    </div>
   </div>
 </aside>
 <script>
@@ -1757,7 +1771,7 @@ var WishController = (function initWishes(){
     if(document.visibilityState === "visible"){ pullFromCloud(); }
   });
 
-  return { refresh: function(){ render(true, true); } };
+  return { refresh: function(isPreview){ render(true, !!isPreview); } };
 })();
 
 /* ============================================================
@@ -2783,9 +2797,74 @@ window.addEventListener("resize", function(){
   var closeBtn = document.getElementById("studioClose");
   var tabsEl = document.getElementById("studioTabs");
   var bodyEl = document.getElementById("studioBody");
+  var pinInput = document.getElementById("stPinInput");
+  var cloudSaveBtn = document.getElementById("stCloudSaveBtn");
   var downloadBtn = document.getElementById("stDownloadBtn");
   var copyBtn = document.getElementById("stCopyBtn");
   var resetBtn = document.getElementById("stResetBtn");
+  var PIN_STORAGE_KEY = "our_story_admin_pin_v1";
+
+  try {
+    var cachedPin = localStorage.getItem(PIN_STORAGE_KEY);
+    if(cachedPin) pinInput.value = cachedPin;
+  } catch(_){}
+  pinInput.addEventListener("input", function(){
+    try { localStorage.setItem(PIN_STORAGE_KEY, pinInput.value); } catch(_){}
+  });
+
+  function getEndpoint(name){
+    if(location.hostname.endsWith(".pages.dev")) return "/api/" + name;
+    if(location.protocol === "https:") return "https://our-galaxy-story.pages.dev/api/" + name;
+    return "";
+  }
+
+  function ensurePinValue(){
+    var pin = pinInput.value.trim();
+    if(pin) return pin;
+    var entered = window.prompt("请输入管理口令（首次同步会将其设为你的专属管理口令）：", "");
+    if(entered && entered.trim()){
+      pin = entered.trim();
+      pinInput.value = pin;
+      try { localStorage.setItem(PIN_STORAGE_KEY, pin); } catch(_){}
+      return pin;
+    }
+    return "";
+  }
+
+  function compressImageFile(file){
+    return new Promise(function(resolve){
+      if(!file || file.type === "image/gif" || file.type === "image/svg+xml" || file.size < 220 * 1024){
+        resolve(file);
+        return;
+      }
+      var img = new Image();
+      var objUrl = URL.createObjectURL(file);
+      img.onload = function(){
+        URL.revokeObjectURL(objUrl);
+        var maxSide = 1440;
+        var w = img.naturalWidth || img.width;
+        var h = img.naturalHeight || img.height;
+        if(w > maxSide || h > maxSide){
+          if(w >= h){ h = Math.round(h * maxSide / w); w = maxSide; }
+          else { w = Math.round(w * maxSide / h); h = maxSide; }
+        }
+        var canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        canvas.toBlob(function(blob){
+          if(!blob || blob.size >= file.size){ resolve(file); return; }
+          resolve(new File([blob], (file.name || "photo").replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" }));
+        }, "image/jpeg", 0.84);
+      };
+      img.onerror = function(){
+        URL.revokeObjectURL(objUrl);
+        resolve(file);
+      };
+      img.src = objUrl;
+    });
+  }
 
   fab.classList.add("show");
   drawer.classList.add("show");
@@ -2820,7 +2899,7 @@ window.addEventListener("resize", function(){
     TimerController.refresh();
     PolaroidController.refresh();
     TimelineController.refresh();
-    WishController.refresh();
+    WishController.refresh(true);
     MusicController.refresh();
     LetterController.refresh();
     if(window.LiveController) LiveController.refresh();
@@ -3047,18 +3126,49 @@ window.addEventListener("resize", function(){
           card.appendChild(makeField("图片路径（建议放入 assets/images/）", "text", item.src, "assets/images/photo1.jpg", function(v){ item.src = v; applyAll(); }).wrap);
           var pickWrap = document.createElement("div");
           pickWrap.className = "st-field";
-          pickWrap.innerHTML = '<label>选本地照片即时预览（导出前请将图片复制到 assets/images/）</label>';
+          pickWrap.innerHTML = '<label>📱 从手机相册选图（自动压缩上传云端，或本地预览）</label>';
           var fileInp = document.createElement("input");
           fileInp.type = "file"; fileInp.accept = "image/*";
-          fileInp.addEventListener("change", function(){
+          fileInp.addEventListener("change", async function(){
             var f = fileInp.files && fileInp.files[0];
             if(!f) return;
-            var targetPath = "assets/images/" + f.name;
-            previewBlobMap[targetPath] = URL.createObjectURL(f);
-            item.src = targetPath;
+            var localPreviewUrl = URL.createObjectURL(f);
+            var tempPath = "assets/images/" + f.name;
+            previewBlobMap[tempPath] = localPreviewUrl;
+            item.src = tempPath;
             applyAll();
             renderBody();
-            showToast("已预览「" + f.name + "」，发布前请把它放入 assets/images/");
+
+            var photoApi = getEndpoint("photo");
+            if(!photoApi){
+              showToast("本地模式已预览「" + f.name + "」");
+              return;
+            }
+            var pin = ensurePinValue();
+            if(!pin){
+              showToast("未填管理口令，仅本地预览，未上传云端");
+              return;
+            }
+            showToast("⏳ 正在压缩并上传照片到云端...");
+            try {
+              var readyFile = await compressImageFile(f);
+              var fd = new FormData();
+              fd.append("pin", pin);
+              fd.append("file", readyFile);
+              var res = await fetch(photoApi, { method: "POST", body: fd });
+              var data = await res.json();
+              if(!res.ok || !data.ok || !data.url){
+                showToast("❌ 上传失败：" + ((data && data.error) || ("HTTP " + res.status)));
+                return;
+              }
+              previewBlobMap[data.url] = localPreviewUrl;
+              item.src = data.url;
+              applyAll();
+              renderBody();
+              showToast("✅ 照片已上传云端！改完记得点底部「☁️ 保存并全端同步」");
+            } catch(err){
+              showToast("❌ 上传出错：" + err.message);
+            }
           });
           pickWrap.appendChild(fileInp);
           card.appendChild(pickWrap);
@@ -3306,17 +3416,115 @@ window.addEventListener("resize", function(){
     }
   });
 
-  resetBtn.addEventListener("click", function(){
+  cloudSaveBtn.addEventListener("click", async function(){
+    var api = getEndpoint("config");
+    if(!api){
+      showToast("本地模式已存草稿；请在线上（pages.dev）使用全端同步，或点下方「导出备份」");
+      return;
+    }
+    var pin = ensurePinValue();
+    if(!pin){ showToast("请先输入管理口令"); return; }
+    cloudSaveBtn.disabled = true;
+    cloudSaveBtn.textContent = "⏳ 正在同步到全端...";
+    try {
+      var res = await fetch(api, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin: pin, config: buildExportConfig() })
+      });
+      var data = await res.json();
+      if(!res.ok || !data.ok){
+        showToast("❌ 同步失败：" + ((data && data.error) || ("HTTP " + res.status)));
+      } else {
+        try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch(_){}
+        showToast("✅ 已同步至云端！所有手机和电脑打开网站都会看到最新页面");
+      }
+    } catch(err){
+      showToast("❌ 同步出错：" + err.message);
+    } finally {
+      cloudSaveBtn.disabled = false;
+      cloudSaveBtn.textContent = "☁️ 保存并全端同步";
+    }
+  });
+
+  resetBtn.addEventListener("click", async function(){
     try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch(_){}
     var fresh = JSON.parse(JSON.stringify(DEFAULT_CONFIG_SNAPSHOT));
     Object.keys(fresh).forEach(function(k){ CONFIG[k] = fresh[k]; });
     applyAll();
     renderBody();
+    var api = getEndpoint("config");
+    if(api && pinInput.value.trim() && window.confirm("是否同时清空云端配置，恢复为代码默认初始版本？")){
+      try {
+        await fetch(api, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pin: pinInput.value.trim(), action: "reset" })
+        });
+      } catch(_){}
+    }
     showToast("↺ 已恢复为当前文件中的默认配置");
   });
 
   renderTabs();
   renderBody();
+})();
+
+/* ============================================================
+   11. 全端云配置同步加载器（打开即拉取手机端最新自定义配置）
+   ============================================================ */
+(function initCloudConfigSync(){
+  function getConfigUrl(){
+    if(location.hostname.endsWith(".pages.dev")) return "/api/config";
+    if(location.protocol === "https:") return "https://our-galaxy-story.pages.dev/api/config";
+    return "";
+  }
+  var lastCloudAt = 0;
+
+  function applyCloudConfig(cloudCfg){
+    if(!cloudCfg || typeof cloudCfg !== "object") return;
+    Object.keys(cloudCfg).forEach(function(k){
+      if(k in CONFIG){ CONFIG[k] = cloudCfg[k]; }
+    });
+    applyTheme(CONFIG.theme);
+    HeroController.refresh();
+    TimerController.refresh();
+    PolaroidController.refresh();
+    TimelineController.refresh();
+    WishController.refresh(false);
+    MusicController.refresh();
+    LetterController.refresh();
+    if(window.LiveController) LiveController.refresh();
+  }
+
+  function pullConfig(){
+    var url = getConfigUrl();
+    if(!url) return;
+    var hasLocalDraft = false;
+    if(isEditMode){
+      try { hasLocalDraft = !!localStorage.getItem(DRAFT_STORAGE_KEY); } catch(_){}
+      if(hasLocalDraft) return;
+    }
+    fetch(url, { cache: "no-store" }).then(function(res){
+      if(!res.ok) return null;
+      return res.json();
+    }).then(function(data){
+      if(data && data.ok && data.config && data.updatedAt > lastCloudAt){
+        lastCloudAt = data.updatedAt;
+        applyCloudConfig(data.config);
+      }
+    }).catch(function(){});
+  }
+
+  pullConfig();
+  if(!isEditMode){
+    setInterval(function(){
+      if(document.visibilityState === "visible"){ pullConfig(); }
+    }, 25000);
+    document.addEventListener("visibilitychange", function(){
+      if(document.visibilityState === "visible"){ pullConfig(); }
+    });
+  }
 })();
 </script>
 
