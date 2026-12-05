@@ -1,5 +1,12 @@
 const KV_KEY = "museum_live_v1";
+const CONFIG_KV_KEY = "museum_config_v1";
 const MAX_NOTES = 40;
+
+async function sha256Hex(text) {
+  const bytes = new TextEncoder().encode(String(text));
+  const buf = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 function corsHeaders() {
   return {
@@ -151,6 +158,52 @@ export async function onRequestPost(context) {
     }
     case "resetConfess": {
       state.confessedAt = "";
+      break;
+    }
+    case "adminSet": {
+      const pin = String(body.pin || "").trim();
+      const existingCfg = await kv.get(CONFIG_KV_KEY, "json");
+      if (existingCfg && existingCfg.pinHash) {
+        if (!pin || (await sha256Hex(pin)) !== existingCfg.pinHash) {
+          return jsonResp({ ok: false, error: "管理口令不正确" }, 403);
+        }
+      } else if (pin) {
+        await kv.put(CONFIG_KV_KEY, JSON.stringify({
+          pinHash: await sha256Hex(pin),
+          config: (existingCfg && existingCfg.config) || null,
+          updatedAt: now
+        }));
+      }
+
+      if (body.pulse && typeof body.pulse === "object") {
+        state.pulse.count = Math.max(0, Math.floor(Number(body.pulse.count) || 0));
+        state.pulse.lastFrom = String(body.pulse.lastFrom || "").trim().slice(0, 30);
+        state.pulse.lastAt = Math.max(0, Number(body.pulse.lastAt) || 0);
+      }
+      if (body.moods && typeof body.moods === "object") {
+        for (const slot of ["A", "B"]) {
+          if (body.moods[slot] && typeof body.moods[slot] === "object") {
+            state.moods[slot] = {
+              emoji: String(body.moods[slot].emoji || "✨").trim().slice(0, 8) || "✨",
+              text: String(body.moods[slot].text || "").trim().slice(0, 60),
+              updatedAt: Number(body.moods[slot].updatedAt) || now
+            };
+          }
+        }
+      }
+      if (Array.isArray(body.notes)) {
+        state.notes = body.notes.slice(0, MAX_NOTES).map((n) => ({
+          id: String(n.id || (now.toString(36) + "_" + Math.random().toString(36).slice(2, 6))).slice(0, 40),
+          author: String(n.author || "匿名").trim().slice(0, 24) || "匿名",
+          mood: String(n.mood || "💞").trim().slice(0, 8) || "💞",
+          text: String(n.text || "").trim().slice(0, 160),
+          likes: Math.max(0, Math.floor(Number(n.likes) || 0)),
+          createdAt: Number(n.createdAt) || now
+        })).filter((n) => n.text);
+      }
+      if (typeof body.confessedAt === "string") {
+        state.confessedAt = body.confessedAt.trim().slice(0, 40);
+      }
       break;
     }
     default:

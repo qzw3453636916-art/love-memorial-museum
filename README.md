@@ -48,6 +48,8 @@
 
 ## 添加歌曲
 
-1. 把 mp3 文件放进 `assets/music/`（注意 Cloudflare Pages 免费版单文件上限为 25 MiB）
-2. 在 `?edit=1` 自定义面板的「🎵 歌单」页或根目录 `index.html` 的 `CONFIG.playlist` 中添加歌曲
-3. 运行 `同步并发布.bat` 提交并推送，约 1~2 分钟自动更新。
+- **手机端直接传歌**：在 `https://our-galaxy-story.pages.dev/?edit=1` 的「🎵 歌单」标签页可直接打开手机文件夹选歌上传（支持 MP3/M4A/AAC/OGG/WAV，单首 <= 24 MiB，自动支持断点续播与进度条拖拽）。
+- **本地仓库加歌**：
+  1. 把 mp3 文件放进 `assets/music/`（注意 Cloudflare Pages 免费版单文件上限为 25 MiB）
+  2. 在 `index.html` 的 `CONFIG.playlist` 中添加一条
+  3. 运行 `同步并发布.bat` 提交并推送。

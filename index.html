@@ -785,8 +785,8 @@ footer .mini-heart{color:#e0337d;}
 <!-- ============ 实时全端互动：心动信号 / 此刻心情 / 星光便签墙 ============ -->
 <section id="live">
   <div class="wrap">
-    <h2 class="sec-title reveal">✨ 此刻的星光互动</h2>
-    <p class="sec-sub reveal" style="margin-bottom:32px;">把这一刻的心跳、心情和悄悄话，留给彼此看见</p>
+    <h2 class="sec-title reveal" id="liveTitle">✨ 此刻的星光互动</h2>
+    <p class="sec-sub reveal" id="liveSub" style="margin-bottom:32px;">把这一刻的心跳、心情和悄悄话，留给彼此看见</p>
 
     <div class="live-top-grid">
       <div class="live-card glass reveal">
@@ -1092,8 +1092,10 @@ const CONFIG = {
     { icon: "🎆", title: "跨年一起倒数", note: "在零点钟声响起的时候，成为彼此新一年第一个拥抱的人。", done: false }
   ],
 
-  // 6. 实时互动栏身份名称
+  // 6. 实时互动栏标题与身份名称
   live: {
+    title: "✨ 此刻的星光互动",
+    subtitle: "把这一刻的心跳、心情和悄悄话，留给彼此看见",
     slotALabel: "我",
     slotBLabel: "TA"
   },
@@ -1772,7 +1774,38 @@ var WishController = (function initWishes(){
     if(document.visibilityState === "visible"){ pullFromCloud(); }
   });
 
-  return { refresh: function(isPreview){ render(true, !!isPreview); } };
+  return {
+    refresh: function(isPreview){ render(true, !!isPreview); },
+    syncAllToCloud: function(nextMap){
+      var wishes = CONFIG.wishes || [];
+      var payload = {};
+      if(nextMap && typeof nextMap === "object"){
+        payload = nextMap;
+      } else {
+        wishes.forEach(function(w, idx){ payload[wishKey(w, idx)] = !!w.done; });
+      }
+      remoteMap = Object.assign({}, payload);
+      writeLocalMap(remoteMap);
+      syncCardsFromState();
+      var url = getApiUrl();
+      if(!url) return Promise.resolve(true);
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ wishes: payload })
+      }).then(function(res){
+        if(!res.ok) throw new Error("http " + res.status);
+        return res.json();
+      }).then(function(data){
+        if(data && data.ok && data.wishes){
+          remoteMap = data.wishes;
+          writeLocalMap(remoteMap);
+          syncCardsFromState();
+        }
+        return true;
+      });
+    }
+  };
 })();
 
 /* ============================================================
@@ -1824,7 +1857,9 @@ var MusicController = (function musicPlayer(){
   }
   function getTrackSrc(track){
     if(!track) return "";
-    return (blobCache[track.src] && blobCache[track.src].url) ? blobCache[track.src].url : track.src;
+    if(blobCache[track.src] && blobCache[track.src].url) return blobCache[track.src].url;
+    if(previewBlobMap[track.src]) return previewBlobMap[track.src];
+    return track.src;
   }
   function ensureBlob(track){
     var key = track.src;
@@ -2469,6 +2504,10 @@ var LiveController = (function initLive(){
 
   function render(){
     var cfg = CONFIG.live || { slotALabel: "我", slotBLabel: "TA" };
+    var lt = document.getElementById("liveTitle");
+    var ls = document.getElementById("liveSub");
+    if(lt && cfg.title) lt.textContent = cfg.title;
+    if(ls && cfg.subtitle) ls.textContent = cfg.subtitle;
     moodLabelA.textContent = cfg.slotALabel || "我";
     moodLabelB.textContent = cfg.slotBLabel || "TA";
 
@@ -2674,6 +2713,49 @@ var LiveController = (function initLive(){
 
   return {
     refresh: render,
+    getState: function(){
+      return JSON.parse(JSON.stringify(liveState));
+    },
+    adminUpdate: function(pin, nextState){
+      var payload = {
+        action: "adminSet",
+        pin: pin || "",
+        pulse: nextState.pulse,
+        moods: nextState.moods,
+        notes: nextState.notes,
+        confessedAt: typeof nextState.confessedAt === "string" ? nextState.confessedAt : ""
+      };
+      liveState = Object.assign({}, liveState, {
+        pulse: payload.pulse || liveState.pulse,
+        moods: payload.moods || liveState.moods,
+        notes: Array.isArray(payload.notes) ? payload.notes : liveState.notes,
+        confessedAt: payload.confessedAt
+      });
+      prevPulseCount = (liveState.pulse && liveState.pulse.count) || 0;
+      prevTopNoteId = (liveState.notes && liveState.notes[0] && liveState.notes[0].id) || "";
+      saveLocal();
+      render();
+      if(!liveState.confessedAt){ TimerController.refresh(); }
+      else if(!CONFIG.relationship.loveStart){ TimerController.setStartIso(liveState.confessedAt); }
+
+      var url = getApiUrl();
+      if(!url) return Promise.resolve({ ok: true, local: true });
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function(res){
+        return res.json().then(function(data){
+          if(!res.ok || !data.ok){ throw new Error((data && data.error) || ("HTTP " + res.status)); }
+          liveState = data.state;
+          prevPulseCount = (liveState.pulse && liveState.pulse.count) || 0;
+          prevTopNoteId = (liveState.notes && liveState.notes[0] && liveState.notes[0].id) || "";
+          saveLocal();
+          render();
+          return { ok: true };
+        });
+      });
+    },
     sendConfess: function(iso){
       liveState.confessedAt = iso;
       saveLocal();
@@ -2894,6 +2976,7 @@ window.addEventListener("resize", function(){
     { id: "polaroids", label: "📷 拍立得" },
     { id: "timeline", label: "🕰️ 时间轴" },
     { id: "wishes", label: "✨ 愿望" },
+    { id: "live", label: "💓 互动数据" },
     { id: "playlist", label: "🎵 歌单" },
     { id: "letter", label: "💌 信件加密" }
   ];
@@ -3070,25 +3153,6 @@ window.addEventListener("resize", function(){
       chkWrap.appendChild(chk);
       chkWrap.appendChild(document.createTextNode("解锁信件后显示「开启我们的第 1 天 ♡」按钮"));
       bodyEl.appendChild(chkWrap);
-
-      if(!CONFIG.live) CONFIG.live = { slotALabel: "我", slotBLabel: "TA" };
-      var mRow = document.createElement("div");
-      mRow.className = "st-row";
-      mRow.appendChild(makeField("心情槽位 A 称呼", "text", CONFIG.live.slotALabel, "我", function(v){ CONFIG.live.slotALabel = v; applyAll(); }).wrap);
-      mRow.appendChild(makeField("心情槽位 B 称呼", "text", CONFIG.live.slotBLabel, "TA", function(v){ CONFIG.live.slotBLabel = v; applyAll(); }).wrap);
-      bodyEl.appendChild(mRow);
-
-      var resetCloudBtn = document.createElement("button");
-      resetCloudBtn.type = "button"; resetCloudBtn.className = "st-mini-btn danger";
-      resetCloudBtn.textContent = "🔄 重置云端「第 1 天」开启状态（测试完用）";
-      resetCloudBtn.addEventListener("click", function(){
-        if(window.LiveController){
-          LiveController.resetConfess().then(function(){
-            showToast("已重置「第 1 天」互动状态，回到准备期");
-          });
-        }
-      });
-      bodyEl.appendChild(resetCloudBtn);
       return;
     }
 
@@ -3257,13 +3321,253 @@ window.addEventListener("resize", function(){
         card.appendChild(chkWrap);
         bodyEl.appendChild(card);
       });
+      var wishSyncRow = document.createElement("div");
+      wishSyncRow.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;";
+      var syncWBtn = document.createElement("button");
+      syncWBtn.type = "button"; syncWBtn.className = "st-mini-btn"; syncWBtn.textContent = "☁️ 同步当前勾选状态到云端";
+      syncWBtn.addEventListener("click", async function(){
+        try {
+          await WishController.syncAllToCloud();
+          showToast("✅ 云端愿望点亮状态已同步");
+        } catch(err){ showToast("❌ 同步失败：" + err.message); }
+      });
+      var clearWBtn = document.createElement("button");
+      clearWBtn.type = "button"; clearWBtn.className = "st-mini-btn danger"; clearWBtn.textContent = "🔄 云端愿望全部归零（待点亮）";
+      clearWBtn.addEventListener("click", async function(){
+        CONFIG.wishes.forEach(function(w){ w.done = false; });
+        applyAll();
+        renderBody();
+        try {
+          await WishController.syncAllToCloud();
+          showToast("✅ 所有愿望已重置为「待点亮」并同步云端");
+        } catch(err){ showToast("❌ 重置失败：" + err.message); }
+      });
+      wishSyncRow.appendChild(syncWBtn);
+      wishSyncRow.appendChild(clearWBtn);
+      bodyEl.appendChild(wishSyncRow);
+      return;
+    }
+
+    if(activeTab === "live"){
+      if(!CONFIG.live) CONFIG.live = { title: "✨ 此刻的星光互动", subtitle: "把这一刻的心跳、心情和悄悄话，留给彼此看见", slotALabel: "我", slotBLabel: "TA" };
+      var st = window.LiveController ? LiveController.getState() : { pulse: { count: 0, lastFrom: "" }, moods: { A: {}, B: {} }, notes: [], confessedAt: "" };
+
+      bodyEl.appendChild(makeField("互动区标题", "text", CONFIG.live.title, "", function(v){ CONFIG.live.title = v; applyAll(); }).wrap);
+      bodyEl.appendChild(makeField("互动区副标题", "text", CONFIG.live.subtitle, "", function(v){ CONFIG.live.subtitle = v; applyAll(); }).wrap);
+      var lblRow = document.createElement("div"); lblRow.className = "st-row";
+      lblRow.appendChild(makeField("槽位 A 称呼", "text", CONFIG.live.slotALabel, "我", function(v){ CONFIG.live.slotALabel = v; applyAll(); }).wrap);
+      lblRow.appendChild(makeField("槽位 B 称呼", "text", CONFIG.live.slotBLabel, "TA", function(v){ CONFIG.live.slotBLabel = v; applyAll(); }).wrap);
+      bodyEl.appendChild(lblRow);
+
+      var pulseCard = makeCard("💓 云端心动信号数据", null, 0, null);
+      var pRow = document.createElement("div"); pRow.className = "st-row";
+      var pCountInp = makeField("累计心动次数", "text", String((st.pulse && st.pulse.count) || 0), "0", function(v){
+        st.pulse.count = Math.max(0, parseInt(v || "0", 10) || 0);
+      });
+      var pFromInp = makeField("最近发送署名", "text", (st.pulse && st.pulse.lastFrom) || "", "", function(v){
+        st.pulse.lastFrom = v;
+      });
+      pRow.appendChild(pCountInp.wrap);
+      pRow.appendChild(pFromInp.wrap);
+      pulseCard.appendChild(pRow);
+      var pZeroBtn = document.createElement("button");
+      pZeroBtn.type = "button"; pZeroBtn.className = "st-mini-btn danger"; pZeroBtn.textContent = "一键清零心动次数";
+      pZeroBtn.addEventListener("click", function(){
+        st.pulse.count = 0; st.pulse.lastFrom = ""; st.pulse.lastAt = 0;
+        pCountInp.input.value = "0"; pFromInp.input.value = "";
+      });
+      pulseCard.appendChild(pZeroBtn);
+      bodyEl.appendChild(pulseCard);
+
+      var moodCard = makeCard("😊 云端双人心情状态", null, 0, null);
+      ["A","B"].forEach(function(slot){
+        var slotLabel = slot === "A" ? (CONFIG.live.slotALabel || "我") : (CONFIG.live.slotBLabel || "TA");
+        var mr = document.createElement("div"); mr.className = "st-row";
+        mr.appendChild(makeField(slotLabel + " 表情", "text", (st.moods[slot] && st.moods[slot].emoji) || "✨", "✨", function(v){ st.moods[slot].emoji = v; }).wrap);
+        mr.appendChild(makeField(slotLabel + " 状态文字", "text", (st.moods[slot] && st.moods[slot].text) || "", "", function(v){ st.moods[slot].text = v; }).wrap);
+        moodCard.appendChild(mr);
+      });
+      bodyEl.appendChild(moodCard);
+
+      var notesCard = makeCard("📝 云端便签墙管理（共 " + (st.notes || []).length + " 条）", null, 0, null);
+      var notesActRow = document.createElement("div"); notesActRow.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;";
+      var addNoteBtn = document.createElement("button");
+      addNoteBtn.type = "button"; addNoteBtn.className = "st-mini-btn"; addNoteBtn.textContent = "+ 预先写一条便签";
+      addNoteBtn.addEventListener("click", function(){
+        st.notes.unshift({ id: Date.now().toString(36) + "_adm", author: CONFIG.live.slotALabel || "我", mood: "💞", text: "欢迎来到我们的星光小馆 ✨", likes: 0, createdAt: Date.now() });
+        renderNotesEditor();
+      });
+      var clearNotesBtn = document.createElement("button");
+      clearNotesBtn.type = "button"; clearNotesBtn.className = "st-mini-btn danger"; clearNotesBtn.textContent = "清空全部便签";
+      clearNotesBtn.addEventListener("click", function(){ st.notes = []; renderNotesEditor(); });
+      notesActRow.appendChild(addNoteBtn);
+      notesActRow.appendChild(clearNotesBtn);
+      notesCard.appendChild(notesActRow);
+
+      var notesListBox = document.createElement("div");
+      notesListBox.style.cssText = "display:flex;flex-direction:column;gap:8px;margin-top:6px;";
+      function renderNotesEditor(){
+        notesListBox.innerHTML = "";
+        notesCard.querySelector(".st-card-title").textContent = "📝 云端便签墙管理（共 " + st.notes.length + " 条）";
+        if(!st.notes.length){
+          var emp = document.createElement("div"); emp.style.cssText = "font-size:.78rem;color:var(--ink-soft);"; emp.textContent = "当前暂无便签";
+          notesListBox.appendChild(emp);
+          return;
+        }
+        st.notes.forEach(function(n, nIdx){
+          var itemBox = document.createElement("div");
+          itemBox.style.cssText = "padding:8px;border:1px solid #eee2f2;border-radius:10px;display:flex;flex-direction:column;gap:6px;background:#fcf9fd;";
+          var topR = document.createElement("div"); topR.className = "st-row";
+          topR.appendChild(makeField("表情", "text", n.mood, "💞", function(v){ n.mood = v; }).wrap);
+          topR.appendChild(makeField("署名", "text", n.author, "", function(v){ n.author = v; }).wrap);
+          itemBox.appendChild(topR);
+          itemBox.appendChild(makeField("内容", "text", n.text, "", function(v){ n.text = v; }).wrap);
+          var botR = document.createElement("div"); botR.style.cssText = "display:flex;gap:8px;align-items:center;justify-content:space-between;";
+          var lk = makeField("点赞数", "text", String(n.likes || 0), "0", function(v){ n.likes = Math.max(0, parseInt(v || "0", 10) || 0); });
+          lk.wrap.style.flex = "1";
+          var delB = document.createElement("button"); delB.type = "button"; delB.className = "st-mini-btn danger"; delB.textContent = "删除此条";
+          delB.addEventListener("click", function(){ st.notes.splice(nIdx, 1); renderNotesEditor(); });
+          botR.appendChild(lk.wrap);
+          botR.appendChild(delB);
+          itemBox.appendChild(botR);
+          notesListBox.appendChild(itemBox);
+        });
+      }
+      renderNotesEditor();
+      notesCard.appendChild(notesListBox);
+      bodyEl.appendChild(notesCard);
+
+      var cfCard = makeCard("⏳ 第 1 天开启时间（云端）", null, 0, null);
+      var cfInp = makeField("开启时间戳（留空表示仍处于准备期）", "text", st.confessedAt || "", "留空或 2026-12-06T00:00:00", function(v){
+        st.confessedAt = v.trim();
+      });
+      cfCard.appendChild(cfInp.wrap);
+      var cfClr = document.createElement("button"); cfClr.type = "button"; cfClr.className = "st-mini-btn danger"; cfClr.textContent = "清空第 1 天时间（回到准备期）";
+      cfClr.addEventListener("click", function(){ st.confessedAt = ""; cfInp.input.value = ""; });
+      cfCard.appendChild(cfClr);
+      bodyEl.appendChild(cfCard);
+
+      var saveLiveBtn = document.createElement("button");
+      saveLiveBtn.type = "button"; saveLiveBtn.className = "st-btn-primary";
+      saveLiveBtn.style.cssText = "padding:10px 14px;border-radius:12px;border:none;cursor:pointer;font-weight:700;";
+      saveLiveBtn.textContent = "☁️ 保存互动数据到云端";
+      saveLiveBtn.addEventListener("click", async function(){
+        var api = getEndpoint("live");
+        var pin = api ? ensurePinValue() : "";
+        if(api && !pin){ showToast("请先输入管理口令"); return; }
+        saveLiveBtn.disabled = true;
+        saveLiveBtn.textContent = "⏳ 正在保存互动数据...";
+        try {
+          await LiveController.adminUpdate(pin, st);
+          showToast("✅ 云端互动数据已更新（心动/心情/便签/第1天均已生效）");
+        } catch(err){
+          showToast("❌ 保存失败：" + err.message);
+        } finally {
+          saveLiveBtn.disabled = false;
+          saveLiveBtn.textContent = "☁️ 保存互动数据到云端";
+        }
+      });
+      bodyEl.appendChild(saveLiveBtn);
       return;
     }
 
     if(activeTab === "playlist"){
+      function parseAudioFilename(name){
+        var base = String(name || "").replace(/\.[^.]+$/, "").trim();
+        var parts = base.split(/\s*-\s*/);
+        if(parts.length >= 2 && !/^\d+$/.test(parts[0])){
+          return { artist: parts[0].trim(), title: parts.slice(1).join(" - ").trim() };
+        }
+        if(parts.length >= 2 && /^\d+$/.test(parts[0])){
+          return { artist: "", title: parts.slice(1).join(" - ").trim() };
+        }
+        return { artist: "", title: base || "我的歌曲" };
+      }
+
+      async function handleAudioFile(file, existingTrack){
+        if(!file) return;
+        if(file.size > 24 * 1024 * 1024){
+          showToast("❌ 歌曲超过 24MB，建议先转为 MP3 后再上传");
+          return;
+        }
+        var localBlob = URL.createObjectURL(file);
+        var parsed = parseAudioFilename(file.name);
+        var targetTrack = existingTrack;
+        var tempPath = "./assets/music/" + file.name;
+        if(!targetTrack){
+          targetTrack = {
+            title: parsed.title,
+            artist: parsed.artist,
+            story: "来自手机上传",
+            src: tempPath
+          };
+          CONFIG.playlist.push(targetTrack);
+        } else {
+          targetTrack.src = tempPath;
+          if(!targetTrack.title || targetTrack.title === "新歌曲"){ targetTrack.title = parsed.title; }
+          if(!targetTrack.artist || targetTrack.artist === "歌手名"){ targetTrack.artist = parsed.artist; }
+        }
+        previewBlobMap[tempPath] = localBlob;
+        applyAll();
+        renderBody();
+
+        var musicApi = getEndpoint("music");
+        if(!musicApi){
+          showToast("✅ 已本地加载「" + targetTrack.title + "」，可直接试听");
+          return;
+        }
+        var pin = ensurePinValue();
+        if(!pin){
+          showToast("未填管理口令，仅本地试听，未上传云端");
+          return;
+        }
+        showToast("⏳ 正在上传歌曲「" + targetTrack.title + "」到云端...");
+        try {
+          var fd = new FormData();
+          fd.append("pin", pin);
+          fd.append("file", file);
+          var res = await fetch(musicApi, { method: "POST", body: fd });
+          var data = await res.json();
+          if(!res.ok || !data.ok || !data.url){
+            showToast("❌ 上传失败：" + ((data && data.error) || ("HTTP " + res.status)));
+            return;
+          }
+          previewBlobMap[data.url] = localBlob;
+          targetTrack.src = data.url;
+          applyAll();
+          renderBody();
+          showToast("✅ 歌曲已上传云端！记得点底部「☁️ 保存并全端同步」");
+        } catch(err){
+          showToast("❌ 上传出错：" + err.message);
+        }
+      }
+
+      function makeAudioPickerLabel(text, clsName, onFile){
+        var lb = document.createElement("label");
+        lb.className = clsName;
+        lb.style.cssText = "position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;" +
+          (clsName.indexOf("primary") !== -1 ? "padding:10px 14px;border-radius:12px;font-weight:700;width:100%;" : "");
+        lb.appendChild(document.createTextNode(text));
+        var inp = document.createElement("input");
+        inp.type = "file";
+        inp.accept = "audio/*,.mp3,.m4a,.aac,.ogg,.wav,.flac";
+        inp.style.cssText = "position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;";
+        inp.addEventListener("change", function(){
+          var f = inp.files && inp.files[0];
+          inp.value = "";
+          if(f) onFile(f);
+        });
+        lb.appendChild(inp);
+        return lb;
+      }
+
+      bodyEl.appendChild(makeAudioPickerLabel("+ 📱 打开手机文件夹选歌上传添加（<= 24MB）", "st-btn-primary", function(f){
+        handleAudioFile(f, null);
+      }));
+
       var addM = document.createElement("button");
-      addM.type = "button"; addM.className = "st-btn-primary"; addM.style.padding = "9px 14px"; addM.style.borderRadius = "12px"; addM.style.border = "none"; addM.style.cursor = "pointer"; addM.style.fontWeight = "700";
-      addM.textContent = "+ 添加一首歌曲";
+      addM.type = "button"; addM.className = "st-mini-btn";
+      addM.textContent = "+ 手动添加空白曲目（填路径用）";
       addM.addEventListener("click", function(){
         CONFIG.playlist.push({ title: "新歌曲", artist: "歌手名", story: "关于这首歌的故事", src: "./assets/music/song.mp3" });
         applyAll(); renderBody();
@@ -3279,7 +3583,10 @@ window.addEventListener("resize", function(){
         row.appendChild(makeField("歌手", "text", tr.artist, "", function(v){ tr.artist = v; applyAll(); }).wrap);
         card.appendChild(row);
         card.appendChild(makeField("故事副标题", "text", tr.story, "", function(v){ tr.story = v; applyAll(); }).wrap);
-        card.appendChild(makeField("音频路径（放入 assets/music/，单文件 <= 25MB）", "text", tr.src, "./assets/music/bgm.mp3", function(v){ tr.src = v; applyAll(); }).wrap);
+        card.appendChild(makeField("音频路径或云端链接", "text", tr.src, "./assets/music/bgm.mp3", function(v){ tr.src = v; applyAll(); }).wrap);
+        card.appendChild(makeAudioPickerLabel("📱 从手机文件替换这首歌", "st-mini-btn", function(f){
+          handleAudioFile(f, tr);
+        }));
         bodyEl.appendChild(card);
       });
       return;
