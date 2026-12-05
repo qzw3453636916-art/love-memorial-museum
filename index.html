@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="我们的银河 · 恋爱纪念数字博物馆">
+<title>我们的银河 · Our Story | 恋爱纪念数字博物馆</title>
+<style>
+:root{
+  --bg1:#fdf3f8;
+  --bg2:#efeaff;
+  --bg3:#fdf7ef;
+  --ink:#4b3a55;
+  --ink-soft:#7c6b86;
+  --pink:#ec6fa0;
+  --pink-deep:#d94f8b;
+  --violet:#8b6cf0;
+  --cream:#fffdf8;
+  --gold:#e8b46a;
+  --glass:rgba(255,255,255,0.55);
+  --glass-border:rgba(255,255,255,0.72);
+  --shadow:0 18px 45px rgba(120,80,140,0.18);
+  --shadow-sm:0 8px 22px rgba(120,80,140,0.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  line-height:1.65;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(236,111,160,0.20), transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(139,108,240,0.18), transparent 44%),
+    radial-gradient(circle at 20% 92%, rgba(232,180,106,0.16), transparent 42%),
+    radial-gradient(circle at 82% 88%, rgba(236,111,160,0.12), transparent 40%),
+    linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+  background-attachment:fixed;
+}
+::selection{background:#f6a5c8;color:#fff;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+
+/* 胶片颗粒覆盖层 */
+.grain{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;position:relative;z-index:2;}
+
+/* 磨砂玻璃卡片 */
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--shadow);
+  border-radius:24px;
+}
+
+/* 区块通用 */
+section{padding:70px 0;}
+.sec-title{
+  text-align:center;font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:.02em;
+  margin-bottom:10px;
+}
+.sec-sub{text-align:center;color:var(--ink-soft);margin-bottom:46px;font-size:1rem;}
+
+/* ============ Hero ============ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  position:relative;padding:90px 0 60px;
+}
+.hero-inner{max-width:860px;}
+.hero-badge{
+  display:inline-block;padding:8px 20px;border-radius:999px;font-size:.85rem;letter-spacing:.12em;
+  background:rgba(255,255,255,0.6);border:1px solid var(--glass-border);box-shadow:var(--shadow-sm);
+  color:var(--pink-deep);margin-bottom:26px;
+}
+.hero-title{line-height:1.18;margin-bottom:18px;}
+.hero-title .cn{
+  display:block;font-size:clamp(2.6rem,8vw,4.8rem);font-weight:900;letter-spacing:.06em;
+  background:linear-gradient(115deg,#ec6fa0 0%,#b16ff0 55%,#8b6cf0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-title .en{
+  display:block;margin-top:6px;font-size:clamp(1.1rem,3.4vw,1.7rem);font-weight:500;letter-spacing:.42em;
+  color:var(--ink-soft);text-transform:uppercase;
+}
+.hero-sub{color:var(--ink-soft);font-size:clamp(1rem,2.6vw,1.2rem);margin-bottom:28px;}
+.typewriter-line{
+  min-height:2.2em;font-size:clamp(1.05rem,3vw,1.4rem);color:var(--pink-deep);font-weight:500;
+  display:flex;align-items:center;justify-content:center;gap:2px;
+}
+.typewriter-line .heart{color:#e0337d;font-size:1.1em;}
+.cursor{display:inline-block;width:2px;height:1.2em;background:var(--pink-deep);animation:blink .8s steps(1) infinite;vertical-align:-0.2em;}
+@keyframes blink{50%{opacity:0;}}
+.scroll-down{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:var(--ink-soft);
+  width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+  animation:floaty 2.2s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,9px);}}
+
+/* ============ 计时器 ============ */
+.timer-card{
+  display:flex;flex-wrap:wrap;gap:clamp(10px,2.4vw,22px);justify-content:center;
+  padding:30px 22px;
+}
+.timer-block{text-align:center;min-width:96px;padding:14px 8px;border-radius:18px;background:rgba(255,255,255,0.45);}
+.timer-num{font-size:clamp(2rem,6.5vw,3.1rem);font-weight:800;color:var(--pink-deep);font-variant-numeric:tabular-nums;line-height:1.05;}
+.timer-label{font-size:.82rem;color:var(--ink-soft);letter-spacing:.1em;margin-top:6px;}
+
+/* ============ 拍立得照片流 ============ */
+.polaroid-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:46px 30px;
+  justify-items:center;perspective:1400px;
+}
+.polaroid{
+  width:100%;max-width:340px;background:var(--cream);padding:14px 14px 20px;
+  border-radius:6px;box-shadow:0 16px 36px rgba(120,80,140,0.22), 0 2px 6px rgba(0,0,0,0.06);
+  transform:rotate(var(--rot));transition:transform .35s ease, box-shadow .35s ease;
+  cursor:pointer;
+}
+.polaroid:hover{transform:rotate(var(--rot)) translateY(-12px);box-shadow:0 26px 50px rgba(120,80,140,0.30);}
+.polaroid-inner{position:relative;width:100%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1);}
+.polaroid-inner.flipped{transform:rotateY(180deg);}
+.face{-webkit-backface-visibility:hidden;backface-visibility:hidden;}
+.face-front{position:relative;transform:rotateY(0deg);}
+.face-back{
+  position:absolute;inset:0;transform:rotateY(180deg);background:#fffdf6;
+  background-image:repeating-linear-gradient(transparent,transparent 30px, rgba(180,150,180,0.14) 31px);
+  border-radius:4px;padding:22px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;
+}
+.photo{aspect-ratio:1/1;overflow:hidden;border-radius:3px;background:#eee;}
+.photo img{width:100%;height:100%;object-fit:cover;}
+.polaroid:hover .polaroid-inner:not(.flipped) .photo{animation:sway .7s ease;}
+@keyframes sway{0%,100%{transform:rotate(0);}25%{transform:rotate(1.6deg);}75%{transform:rotate(-1.6deg);}}
+.caption{
+  text-align:center;font-family:"STKaiti","KaiTi","Kaiti SC","楷体","Kaiti",cursive;
+  font-size:1.15rem;color:#6b5670;padding-top:14px;letter-spacing:.05em;
+}
+.caption::after{content:" ♡";color:#e0337d;}
+.note-head{
+  font-family:"STKaiti","KaiTi","Kaiti SC","楷体",cursive;font-size:1.3rem;font-weight:700;color:var(--pink-deep);
+  margin-bottom:12px;text-align:center;letter-spacing:.08em;
+}
+.note-meta{font-size:.88rem;color:var(--ink-soft);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.note-meta b{color:var(--ink);font-weight:700;}
+.note-text{
+  margin-top:10px;font-family:"STKaiti","KaiTi","Kaiti SC","楷体",cursive;font-size:1.02rem;
+  color:var(--ink);line-height:1.8;border-top:1px dashed #e4cfe0;padding-top:10px;
+}
+.flip-hint{position:absolute;right:10px;top:10px;font-size:.72rem;color:#fff;background:rgba(90,50,90,0.55);padding:3px 9px;border-radius:999px;opacity:.85;}
+
+/* ============ 时间轴 ============ */
+.timeline{position:relative;max-width:900px;margin:0 auto;padding:10px 0;}
+.timeline::before{
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%);
+  background:linear-gradient(#f6a5c8,#b69df0);border-radius:3px;
+}
+.t-event{position:relative;width:50%;padding:0 44px 52px;box-sizing:border-box;}
+.t-event.left{left:0;text-align:right;}
+.t-event.right{left:50%;text-align:left;}
+.t-dot{
+  position:absolute;top:8px;width:16px;height:16px;border-radius:50%;background:#fff;
+  border:4px solid var(--pink);box-shadow:0 0 0 4px rgba(236,111,160,0.22);
+}
+.t-event.left .t-dot{right:-8px;}
+.t-event.right .t-dot{left:-8px;}
+.t-card{
+  display:inline-block;max-width:360px;text-align:left;background:var(--cream);border:1px solid rgba(255,255,255,0.75);
+  border-radius:18px;padding:18px 22px;box-shadow:var(--shadow-sm);
+}
+.t-date{font-size:.8rem;letter-spacing:.12em;color:var(--pink-deep);font-weight:700;}
+.t-title{font-size:1.2rem;font-weight:800;margin:6px 0 8px;display:flex;align-items:center;gap:8px;}
+.t-desc{font-size:.95rem;color:var(--ink-soft);}
+
+/* ============ 信件 ============ */
+#letter .letter-card{padding:38px 26px;text-align:center;max-width:720px;margin:0 auto;}
+.secret-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 8px;}
+.secret-row input{
+  font:inherit;padding:12px 16px;border-radius:999px;border:1px solid #ecd3e4;outline:none;
+  background:rgba(255,255,255,0.8);color:var(--ink);min-width:240px;text-align:center;
+  transition:.25s;
+}
+.secret-row input:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(236,111,160,0.16);}
+.secret-row input.shake{animation:shake .45s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-8px);}40%,80%{transform:translateX(8px);}}
+.btn{
+  font:inherit;font-weight:700;padding:12px 26px;border-radius:999px;border:none;cursor:pointer;
+  color:#fff;background:linear-gradient(120deg,#ec6fa0,#b16ff0);box-shadow:0 10px 24px rgba(216,80,160,0.35);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(216,80,160,0.45);}
+.btn:active{transform:translateY(0);}
+.letter-hint{font-size:.82rem;color:var(--ink-soft);min-height:1.4em;}
+.letter-envelope{
+  margin:20px auto 0;max-width:600px;transform-origin:top;overflow:hidden;
+  max-height:0;opacity:0;transition:max-height 1s ease, opacity .8s ease, margin .4s ease;
+}
+.letter-envelope.open{max-height:2000px;opacity:1;margin-top:26px;}
+.letter-paper{
+  background:#fffdf6;border:1px solid #f0dfe9;border-radius:14px;padding:28px 30px;text-align:left;
+  font-family:"STKaiti","KaiTi","Kaiti SC","楷体",cursive;font-size:1.06rem;line-height:2;color:#4a3a52;
+  box-shadow:var(--shadow-sm);white-space:pre-line;
+}
+.letter-paper .sign{text-align:right;color:var(--pink-deep);font-weight:700;margin-top:8px;}
+
+/* ============ 黑胶唱片播放器 + 歌单 ============ */
+.music-widget{
+  position:fixed;top:18px;right:18px;z-index:80;
+  display:flex;align-items:center;gap:10px;
+}
+.vinyl-btn{
+  position:relative;width:68px;height:68px;border-radius:50%;flex:0 0 auto;
+  border:1px solid var(--glass-border);background:rgba(255,255,255,0.55);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 8px 22px rgba(120,80,140,0.28);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:transform .25s ease;
+}
+.vinyl-btn:hover{transform:scale(1.06);}
+.vinyl-btn:active{transform:scale(0.96);}
+.vinyl-disc{
+  width:52px;height:52px;border-radius:50%;position:relative;
+  background:repeating-radial-gradient(circle at 50% 50%, #101010 0 1.5px, #262626 1.5px 3.5px);
+}
+.vinyl-label{
+  position:absolute;top:50%;left:50%;width:21px;height:21px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #ff8ab5, #d94f8b);
+}
+.vinyl-hole{position:absolute;top:50%;left:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;}
+.vinyl-btn.playing .vinyl-disc{animation:spin 2.6s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.vinyl-note{
+  position:absolute;bottom:-4px;right:-4px;width:24px;height:24px;border-radius:50%;
+  background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.18);
+  color:var(--pink-deep);font-size:.8rem;
+}
+.now-playing{
+  display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+  max-width:250px;font-size:.78rem;color:var(--ink);white-space:nowrap;
+  background:rgba(255,255,255,0.66);border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:var(--shadow-sm);
+}
+.now-playing .np-label{color:var(--ink-soft);font-size:.7rem;flex:0 0 auto;}
+.now-playing .np-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px;font-weight:700;color:var(--pink-deep);}
+.np-dot{width:7px;height:7px;border-radius:50%;background:var(--pink-deep);opacity:.35;flex:0 0 auto;}
+.music-widget.playing .np-dot{opacity:1;animation:pulse 1.2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(236,111,160,.4);}50%{box-shadow:0 0 0 5px rgba(236,111,160,0);}}
+.playlist-toggle{
+  border:none;background:transparent;color:var(--pink-deep);cursor:pointer;
+  padding:0 1px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.playlist-panel{
+  position:fixed;top:98px;right:18px;z-index:80;width:300px;max-height:60vh;overflow-y:auto;
+  padding:14px;border-radius:20px;
+  opacity:0;pointer-events:none;transform:translateY(-8px) scale(.98);transform-origin:top right;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.playlist-panel.open{opacity:1;pointer-events:auto;transform:translateY(0) scale(1);}
+.playlist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.playlist-head h3{font-size:1rem;font-weight:800;color:var(--ink);}
+.playlist-actions{display:flex;align-items:center;gap:1px;}
+.playlist-actions button{
+  border:none;background:transparent;cursor:pointer;color:var(--ink-soft);
+  width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+}
+.playlist-actions button:hover{background:rgba(236,111,160,.12);color:var(--pink-deep);}
+.playlist-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;}
+.playlist-item{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;
+  cursor:pointer;transition:background .2s ease;
+}
+.playlist-item:hover{background:rgba(236,111,160,.1);}
+.playlist-item.active{background:rgba(236,111,160,.15);}
+.playlist-item.active .playlist-title{color:var(--pink-deep);}
+.playlist-item:focus-visible{outline:2px solid var(--pink);outline-offset:2px;}
+.playlist-index{width:18px;text-align:center;font-size:.72rem;color:var(--ink-soft);flex:0 0 auto;}
+.playlist-item.active .playlist-index{color:var(--pink-deep);font-weight:700;}
+.playlist-meta{min-width:0;display:flex;flex-direction:column;gap:1px;}
+.playlist-title{font-size:.86rem;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.playlist-artist{font-size:.7rem;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.playlist-empty{font-size:.8rem;color:var(--ink-soft);text-align:center;padding:14px 6px;}
+
+/* ============ Toast ============ */
+.toast{
+  position:fixed;left:50%;bottom:30px;z-index:90;transform:translate(-50%,20px);
+  background:rgba(60,40,60,0.92);color:#fff;padding:12px 22px;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.35s ease;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ============ 爱心粒子画布 ============ */
+#heartCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70;}
+
+/* ============ 页脚 ============ */
+footer{position:relative;z-index:2;text-align:center;color:var(--ink-soft);padding:50px 20px 70px;font-size:.88rem;}
+footer .mini-heart{color:#e0337d;}
+
+/* ============ 滚动显现 ============ */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease, transform .8s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.polaroid.reveal{transform:rotate(var(--rot)) translateY(30px);transition:opacity .8s ease, transform .8s ease, box-shadow .35s ease;}
+.polaroid.reveal.visible{transform:rotate(var(--rot));}
+.polaroid.reveal.visible:hover{transform:rotate(var(--rot)) translateY(-12px);}
+.polaroid:focus-visible{outline:3px solid var(--pink);outline-offset:5px;}
+
+/* ============ 响应式 ============ */
+@media (max-width:1000px){
+  .music-widget{top:12px;right:12px;display:block;}
+  .now-playing{
+    position:fixed;left:12px;right:12px;bottom:12px;max-width:none;
+    justify-content:center;padding:8px 12px;z-index:80;
+  }
+  .now-playing .np-title{max-width:240px;}
+  .playlist-panel{top:auto;bottom:76px;left:12px;right:12px;width:auto;max-height:55vh;transform-origin:bottom center;}
+  .toast{bottom:64px;}
+  footer{padding-bottom:96px;}
+}
+@media (max-width:760px){
+  section{padding:52px 0;}
+  .polaroid-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:42px 18px;}
+  .vinyl-btn{width:56px;height:56px;}
+  .vinyl-disc{width:44px;height:44px;}
+  .now-playing .np-title{max-width:180px;}
+  .timeline::before{left:18px;transform:none;}
+  .t-event,.t-event.left,.t-event.right{width:100%;left:0;text-align:left;padding:0 0 40px 54px;}
+  .t-event.left .t-dot,.t-event.right .t-dot{left:10px;right:auto;}
+  .t-card{max-width:100%;width:100%;}
+  .secret-row input{min-width:100%;}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+}
+</style>
+</head>
+<body>
+<audio id="audioPlayer" preload="metadata"></audio>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- 黑胶唱片播放器 + 当前歌曲名 -->
+<div class="music-widget" id="musicWidget">
+  <div class="now-playing" id="nowPlaying">
+    <span class="np-dot" aria-hidden="true"></span>
+    <span class="np-label" id="npLabel">已暂停</span>
+    <span class="np-title" id="npTitle">我们的歌</span>
+    <button class="playlist-toggle" id="playlistToggle" title="打开歌单" aria-label="打开歌单" aria-expanded="false" aria-controls="playlistPanel">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <button class="vinyl-btn" id="vinylBtn" title="播放我们的歌" aria-label="播放音乐">
+    <span class="vinyl-disc"><span class="vinyl-label"></span><span class="vinyl-hole"></span></span>
+    <span class="vinyl-note" aria-hidden="true">♪</span>
+  </button>
+</div>
+
+<!-- 歌单面板 -->
+<div class="playlist-panel glass" id="playlistPanel" aria-label="歌曲列表" aria-hidden="true">
+  <div class="playlist-head">
+    <h3>我们的歌单</h3>
+    <div class="playlist-actions">
+      <button id="prevBtn" title="上一首" aria-label="上一首">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg>
+      </button>
+      <button id="nextBtn" title="下一首" aria-label="下一首">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM14.5 12L6 18V6z"/></svg>
+      </button>
+      <button id="playlistClose" title="关闭歌单" aria-label="关闭歌单">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <ul class="playlist-list" id="playlistList"></ul>
+</div>
+
+<!-- 爱心粒子画布 -->
+<canvas id="heartCanvas" aria-hidden="true"></canvas>
+
+<!-- ============ Hero ============ -->
+<header class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-badge">💞 恋爱纪念数字博物馆</div>
+    <h1 class="hero-title">
+      <span class="cn">我们的银河</span>
+      <span class="en">Our Story</span>
+    </h1>
+    <p class="hero-sub">一座只属于我们两个人的 · 甜蜜珍藏馆</p>
+    <p class="typewriter-line"><span class="heart">❤</span><span id="typewriter"></span><span class="cursor"></span></p>
+  </div>
+  <a class="scroll-down" href="#timer" aria-label="向下滑动">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</header>
+
+<!-- ============ 恋爱计时器 ============ -->
+<section id="timer">
+  <div class="wrap">
+    <h2 class="sec-title">我们已经相爱了</h2>
+    <p class="sec-sub">从心动的那一刻起，每一秒都在爱你</p>
+    <div class="timer-card glass">
+      <div class="timer-block"><div class="timer-num" id="tDay">00</div><div class="timer-label">天</div></div>
+      <div class="timer-block"><div class="timer-num" id="tHour">00</div><div class="timer-label">小时</div></div>
+      <div class="timer-block"><div class="timer-num" id="tMin">00</div><div class="timer-label">分</div></div>
+      <div class="timer-block"><div class="timer-num" id="tSec">00</div><div class="timer-label">秒</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 拍立得照片流 ============ -->
+<section id="photos">
+  <div class="wrap">
+    <h2 class="sec-title">我们的拍立得</h2>
+    <p class="sec-sub">点击照片，翻到背面看看当时写下的手记</p>
+    <div class="polaroid-grid">
+
+      <div class="polaroid reveal" style="--rot:-4deg">
+        <div class="polaroid-inner">
+          <div class="face face-front">
+            <span class="flip-hint">点击翻转</span>
+            <div class="photo"><img src="assets/images/photo1.svg" alt="合照1"></div>
+            <div class="caption">合照 1</div>
+          </div>
+          <div class="face face-back">
+            <div class="note-head">我们的第一张合影</div>
+            <div class="note-meta"><b>📅</b> 2023-02-14</div>
+            <div class="note-meta"><b>📍</b> 街角的咖啡店</div>
+            <p class="note-text">第一次和你合影，快门按下那一刻，我的心跳漏了一拍。原来幸福可以这么具体。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="polaroid reveal" style="--rot:3deg">
+        <div class="polaroid-inner">
+          <div class="face face-front">
+            <span class="flip-hint">点击翻转</span>
+            <div class="photo"><img src="assets/images/photo2.svg" alt="旅行日记"></div>
+            <div class="caption">旅行日记</div>
+          </div>
+          <div class="face face-back">
+            <div class="note-head">一起去看过的海</div>
+            <div class="note-meta"><b>📅</b> 2023-10-01</div>
+            <div class="note-meta"><b>📍</b> 海边的小镇</div>
+            <p class="note-text">一起看了日出和日落，海风把你的发梢吹起来，特别好看。想和你去更多更远的地方。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="polaroid reveal" style="--rot:-2deg">
+        <div class="polaroid-inner">
+          <div class="face face-front">
+            <span class="flip-hint">点击翻转</span>
+            <div class="photo"><img src="assets/images/photo3.svg" alt="初遇"></div>
+            <div class="caption">初遇</div>
+          </div>
+          <div class="face face-back">
+            <div class="note-head">故事的开始</div>
+            <div class="note-meta"><b>📅</b> 2023-02-14</div>
+            <div class="note-meta"><b>📍</b> 街角的咖啡店</div>
+            <p class="note-text">那天你推门进来，我第一眼就知道，故事要开始了。原来心动真的不需要理由。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="polaroid reveal" style="--rot:5deg">
+        <div class="polaroid-inner">
+          <div class="face face-front">
+            <span class="flip-hint">点击翻转</span>
+            <div class="photo"><img src="assets/images/photo4.svg" alt="告白"></div>
+            <div class="caption">告白</div>
+          </div>
+          <div class="face face-back">
+            <div class="note-head">说出口的喜欢</div>
+            <div class="note-meta"><b>📅</b> 2023-05-20</div>
+            <div class="note-meta"><b>📍</b> 城市的天台</div>
+            <p class="note-text">我在满天星光下对你说喜欢，你点头的样子，我记了一辈子。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="polaroid reveal" style="--rot:-3deg">
+        <div class="polaroid-inner">
+          <div class="face face-front">
+            <span class="flip-hint">点击翻转</span>
+            <div class="photo"><img src="assets/images/photo5.svg" alt="重要节日"></div>
+            <div class="caption">重要节日</div>
+          </div>
+          <div class="face face-back">
+            <div class="note-head">属于我们的纪念日</div>
+            <div class="note-meta"><b>📅</b> 2024-02-14</div>
+            <div class="note-meta"><b>📍</b> 我们的纪念日</div>
+            <p class="note-text">收到你礼物的那一刻，我觉得自己是全世界最幸福的人。谢谢你，把每个日子都变成节日。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="polaroid reveal" style="--rot:2deg">
+        <div class="polaroid-inner">
+          <div class="face face-front">
+            <span class="flip-hint">点击翻转</span>
+            <div class="photo"><img src="assets/images/photo6.svg" alt="日常点滴"></div>
+            <div class="caption">日常点滴</div>
+          </div>
+          <div class="face face-back">
+            <div class="note-head">平凡日子里的糖</div>
+            <div class="note-meta"><b>📅</b> 2024-06-01</div>
+            <div class="note-meta"><b>📍</b> 我们的小厨房</div>
+            <p class="note-text">一起做了一顿饭，虽然卖相一般，却是我吃过最甜的味道。柴米油盐里，全是爱。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 甜蜜时间轴 ============ -->
+<section id="timeline">
+  <div class="wrap">
+    <h2 class="sec-title">甜蜜时间轴</h2>
+    <p class="sec-sub">记录我们一起走过的每一个重要瞬间</p>
+    <div class="timeline">
+      <div class="t-event left reveal">
+        <span class="t-dot"></span>
+        <div class="t-card">
+          <div class="t-date">2023-02-14</div>
+          <div class="t-title">🌸 初遇</div>
+          <p class="t-desc">街角的咖啡店，你穿白衬衫，阳光正好落在你肩上。从那一眼开始，我的世界就有了颜色。</p>
+        </div>
+      </div>
+      <div class="t-event right reveal">
+        <span class="t-dot"></span>
+        <div class="t-card">
+          <div class="t-date">2023-05-20</div>
+          <div class="t-title">💌 告白</div>
+          <p class="t-desc">城市天台，满天星光。我鼓起勇气说出那句喜欢，你笑着点头，那是我此生最好的答案。</p>
+        </div>
+      </div>
+      <div class="t-event left reveal">
+        <span class="t-dot"></span>
+        <div class="t-card">
+          <div class="t-date">2023-10-01</div>
+          <div class="t-title">✈️ 第一次旅行</div>
+          <p class="t-desc">海边小镇，日出日落。我们一起踩浪花、捡贝壳，海风把我们的笑声带得好远好远。</p>
+        </div>
+      </div>
+      <div class="t-event right reveal">
+        <span class="t-dot"></span>
+        <div class="t-card">
+          <div class="t-date">2024-02-14</div>
+          <div class="t-title">🎁 重要节日</div>
+          <p class="t-desc">纪念日里，我们交换礼物、互诉心意。每一份惊喜、每一句祝福，都写满了对彼此的爱。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 时光密码信件 ============ -->
+<section id="letter">
+  <div class="wrap">
+    <h2 class="sec-title">💌 时光密码信件</h2>
+    <p class="sec-sub">输入那个只属于我们的专属日期，打开这封写给你的信</p>
+    <div class="letter-card glass reveal">
+      <div class="secret-row">
+        <input id="secretInput" type="text" placeholder="例如 2023-02-14" aria-label="输入专属日期">
+        <button class="btn" id="unlockBtn">开启信封</button>
+      </div>
+      <div class="letter-hint" id="letterHint">支持 2023-02-14 / 2023/02/14 / 2023.02.14 / 2023年02月14日 / 20230214</div>
+      <div class="letter-envelope" id="letterEnvelope">
+        <div class="letter-paper" id="letterPaper"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer>
+  <p>我们的银河 <span class="mini-heart">♡</span> Our Story</p>
+  <p style="margin-top:6px;">把每一个平凡的日子，都过成属于我们的纪念日。</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ============================================================
+   ❤️ 恋爱纪念数字博物馆 · 个性化设置
+   请在这里修改属于你们的信息，改完保存即可生效。
+   ============================================================ */
+const CONFIG = {
+  // 你们相恋的起始时间（恋爱计时器的基准时间，请务必改成真实日期）
+  loveStart: "2023-02-14T00:00:00",
+
+  // 时光密码信件的专属日期（正确输入后才会打开信件）
+  secretDate: "2023-02-14",
+
+  // 你们的名字（用于信件的称呼与落款）
+  yourName: "你",
+  loverName: "TA"
+};
+
+var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+/* ============================================================
+   1. 打字机逐字情话
+   ============================================================ */
+(function typewriter(){
+  var lines = [
+    "你是我银河里最亮的那一颗星。",
+    "遇见你之后，四季都变得温柔。",
+    "想和你一起，把日子过成诗。",
+    "我的宇宙很小，装你刚刚好。",
+    "世界很大，而我只想绕着你转。"
+  ];
+  var el = document.getElementById("typewriter");
+  if(prefersReducedMotion){
+    el.textContent = lines[0];
+    return;
+  }
+  var li = 0, ci = 0, deleting = false;
+  function step(){
+    var cur = lines[li];
+    if(!deleting){
+      ci++;
+      el.textContent = cur.slice(0, ci);
+      if(ci === cur.length){
+        deleting = true;
+        setTimeout(step, 2400);
+        return;
+      }
+      setTimeout(step, 90 + Math.random() * 80);
+    }else{
+      ci--;
+      el.textContent = cur.slice(0, ci);
+      if(ci === 0){
+        deleting = false;
+        li = (li + 1) % lines.length;
+      }
+      setTimeout(step, 40);
+    }
+  }
+  step();
+})();
+
+/* ============================================================
+   2. 实时恋爱计时器
+   ============================================================ */
+(function loveTimer(){
+  var loveStartMs = new Date(CONFIG.loveStart).getTime();
+  if(isNaN(loveStartMs)){
+    document.getElementById("tDay").textContent = "--";
+    document.getElementById("tHour").textContent = "--";
+    document.getElementById("tMin").textContent = "--";
+    document.getElementById("tSec").textContent = "--";
+    return;
+  }
+  var elDay = document.getElementById("tDay");
+  var elHour = document.getElementById("tHour");
+  var elMin = document.getElementById("tMin");
+  var elSec = document.getElementById("tSec");
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function update(){
+    var diff = Math.max(0, Date.now() - loveStartMs);
+    var d = Math.floor(diff / 86400000); diff = diff % 86400000;
+    var h = Math.floor(diff / 3600000);  diff = diff % 3600000;
+    var m = Math.floor(diff / 60000);    diff = diff % 60000;
+    var s = Math.floor(diff / 1000);
+    elDay.textContent = pad(d);
+    elHour.textContent = pad(h);
+    elMin.textContent = pad(m);
+    elSec.textContent = pad(s);
+  }
+  update();
+  setInterval(update, 1000);
+})();
+
+/* ============================================================
+   3. 拍立得 3D 翻转
+   ============================================================ */
+(function polaroidFlip(){
+  var cards = document.querySelectorAll(".polaroid");
+  function toggleCard(card){
+    var inner = card.querySelector(".polaroid-inner");
+    if(inner){
+      var flipped = inner.classList.toggle("flipped");
+      card.setAttribute("aria-pressed", flipped ? "true" : "false");
+    }
+  }
+  for(var i = 0; i < cards.length; i++){
+    var card = cards[i];
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-pressed", "false");
+    card.setAttribute("aria-label", "查看这张照片背面的手记");
+    card.addEventListener("click", function(){ toggleCard(this); });
+    card.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        toggleCard(this);
+      }
+    });
+  }
+})();
+
+/* ============================================================
+   4. 黑胶唱片播放器 + 音乐
+   ============================================================ */
+(function musicPlayer(){
+  /* ============================================================
+     🎵 歌单配置：把歌曲放进 assets/music/，然后在这里添加一条
+     格式：{ title: "歌名", artist: "歌手", src: "./assets/music/文件名.mp3" }
+     ============================================================ */
+  var MUSIC_PLAYLIST = [
+    { title: "我们的歌", artist: "Our Story", src: "./assets/music/bgm.mp3" },
+    { title: "发如雪", artist: "周杰伦", src: "./assets/music/001 - 发如雪.mp3" },
+    { title: "晴天", artist: "周杰伦", src: "./assets/music/002 - 晴天.mp3" },
+    { title: "稻香", artist: "周杰伦", src: "./assets/music/003 - 稻香.mp3" }
+  ];
+
+  var audio = document.getElementById("audioPlayer");
+  var vinylBtn = document.getElementById("vinylBtn");
+  var musicWidget = document.getElementById("musicWidget");
+  var npLabel = document.getElementById("npLabel");
+  var npTitle = document.getElementById("npTitle");
+  var playlistToggle = document.getElementById("playlistToggle");
+  var playlistPanel = document.getElementById("playlistPanel");
+  var playlistList = document.getElementById("playlistList");
+  var playlistClose = document.getElementById("playlistClose");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var currentIndex = 0;
+  var warnedTracks = {};
+  var savedPosition = { index: -1, time: 0 };
+  var pendingSeekTime = null;
+  var playToken = 0;
+
+  audio.volume = 0.6;
+
+  function currentTrack(){
+    return MUSIC_PLAYLIST[currentIndex] || null;
+  }
+
+  function setPlaylistOpen(isOpen){
+    playlistPanel.classList.toggle("open", isOpen);
+    playlistPanel.setAttribute("aria-hidden", isOpen ? "false" : "true");
+    playlistToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  }
+
+  function renderPlaylist(){
+    playlistList.innerHTML = "";
+    if(!MUSIC_PLAYLIST.length){
+      var empty = document.createElement("li");
+      empty.className = "playlist-empty";
+      empty.textContent = "还没有添加歌曲，请把 mp3 放进 assets/music 文件夹";
+      playlistList.appendChild(empty);
+      return;
+    }
+    MUSIC_PLAYLIST.forEach(function(track, idx){
+      var li = document.createElement("li");
+      li.className = "playlist-item" + (idx === currentIndex ? " active" : "");
+      li.setAttribute("role", "button");
+      li.setAttribute("tabindex", "0");
+      li.dataset.index = idx;
+
+      var num = document.createElement("span");
+      num.className = "playlist-index";
+      num.textContent = String(idx + 1).padStart(2, "0");
+
+      var meta = document.createElement("span");
+      meta.className = "playlist-meta";
+
+      var title = document.createElement("span");
+      title.className = "playlist-title";
+      title.textContent = track.title || ("歌曲 " + (idx + 1));
+
+      var artist = document.createElement("span");
+      artist.className = "playlist-artist";
+      artist.textContent = track.artist || "";
+
+      meta.appendChild(title);
+      meta.appendChild(artist);
+      li.appendChild(num);
+      li.appendChild(meta);
+
+      li.addEventListener("click", function(){
+        if(idx === currentIndex){
+          if(audio.paused){ resumeOrPlayCurrent(); }
+          else { pauseCurrent(); }
+        } else {
+          playTrack(idx);
+        }
+      });
+      li.addEventListener("keydown", function(e){
+        if(e.key === "Enter" || e.key === " "){
+          e.preventDefault();
+          if(idx === currentIndex){
+            if(audio.paused){ resumeOrPlayCurrent(); }
+            else { pauseCurrent(); }
+          } else {
+            playTrack(idx);
+          }
+        }
+      });
+      playlistList.appendChild(li);
+    });
+  }
+
+  function updatePlayingUI(){
+    var track = currentTrack();
+    if(track){
+      npTitle.textContent = track.title || "我们的歌";
+      npTitle.title = track.artist ? (track.title + " · " + track.artist) : (track.title || "");
+    } else {
+      npTitle.textContent = "暂无歌曲";
+      npTitle.title = "";
+    }
+    var items = playlistList.querySelectorAll(".playlist-item");
+    for(var i = 0; i < items.length; i++){
+      items[i].classList.toggle("active", i === currentIndex);
+    }
+  }
+
+  function warnMissing(track){
+    if(!track) return;
+    var key = track.src;
+    if(warnedTracks[key]) return;
+    warnedTracks[key] = true;
+    showToast("还没有找到 " + track.title + " 的音乐文件，请检查 assets/music/");
+  }
+
+  function clampSeekTime(t){
+    if(isFinite(audio.duration) && audio.duration > 0){
+      return Math.min(t, Math.max(0, audio.duration - 0.1));
+    }
+    return Math.max(0, t);
+  }
+
+  function applyPendingSeek(){
+    if(pendingSeekTime === null) return;
+    if(audio.readyState < 1) return;
+    var t = clampSeekTime(pendingSeekTime);
+    pendingSeekTime = null;
+    try { audio.currentTime = t; } catch(_){}
+  }
+
+  function safePlay(){
+    var token = ++playToken;
+    var p = audio.play();
+    if(p && p.then){
+      p.then(function(){
+        if(token !== playToken) return;
+        if(savedPosition.index === currentIndex && savedPosition.time > 0.5 && audio.currentTime < 0.5){
+          try { audio.currentTime = clampSeekTime(savedPosition.time); } catch(_){}
+        }
+      }).catch(function(err){
+        if(token !== playToken) return;
+        if(err && err.name === "AbortError") return;
+        if(err && err.name === "NotAllowedError"){
+          showToast("浏览器限制了自动播放，请再点一次黑胶按钮播放");
+          return;
+        }
+        if(audio.error){ warnMissing(currentTrack()); }
+      });
+    }
+  }
+
+  function pauseCurrent(){
+    playToken++;
+    if(!audio.ended && isFinite(audio.currentTime) && audio.currentTime > 0){
+      savedPosition = { index: currentIndex, time: audio.currentTime };
+    }
+    audio.pause();
+  }
+
+  function resumeOrPlayCurrent(){
+    if(!audio.getAttribute("src")){
+      loadTrack(currentIndex, true);
+      return;
+    }
+    if(savedPosition.index === currentIndex && savedPosition.time > 0){
+      if(Math.abs(audio.currentTime - savedPosition.time) > 0.5){
+        if(audio.readyState >= 1){
+          try { audio.currentTime = clampSeekTime(savedPosition.time); } catch(_){}
+        } else {
+          pendingSeekTime = savedPosition.time;
+        }
+      }
+    }
+    safePlay();
+  }
+
+  function loadTrack(index, autoplay){
+    if(!MUSIC_PLAYLIST.length) return;
+    playToken++;
+    savedPosition = { index: -1, time: 0 };
+    pendingSeekTime = null;
+    currentIndex = (index + MUSIC_PLAYLIST.length) % MUSIC_PLAYLIST.length;
+    var track = currentTrack();
+    audio.src = track.src;
+    updatePlayingUI();
+    if(autoplay){ safePlay(); }
+  }
+
+  function playTrack(index){
+    loadTrack(index, true);
+  }
+
+  function nextTrack(){
+    loadTrack(currentIndex + 1, true);
+  }
+
+  function prevTrack(){
+    loadTrack(currentIndex - 1, true);
+  }
+
+  vinylBtn.addEventListener("click", function(){
+    if(!MUSIC_PLAYLIST.length){
+      showToast("请先在 assets/music 添加歌曲");
+      return;
+    }
+    if(audio.paused){ resumeOrPlayCurrent(); }
+    else { pauseCurrent(); }
+  });
+
+  audio.addEventListener("loadedmetadata", applyPendingSeek);
+  audio.addEventListener("canplay", applyPendingSeek);
+
+  audio.addEventListener("timeupdate", function(){
+    if(!audio.paused && !audio.ended && isFinite(audio.currentTime) && audio.currentTime > 0){
+      savedPosition = { index: currentIndex, time: audio.currentTime };
+    }
+  });
+
+  audio.addEventListener("play", function(){
+    vinylBtn.classList.add("playing");
+    musicWidget.classList.add("playing");
+    npLabel.textContent = "正在播放";
+    vinylBtn.setAttribute("aria-label", "暂停音乐");
+    vinylBtn.title = "暂停我们的歌";
+  });
+
+  audio.addEventListener("pause", function(){
+    if(!audio.ended && isFinite(audio.currentTime) && audio.currentTime > 0){
+      savedPosition = { index: currentIndex, time: audio.currentTime };
+    }
+    vinylBtn.classList.remove("playing");
+    musicWidget.classList.remove("playing");
+    npLabel.textContent = "已暂停";
+    vinylBtn.setAttribute("aria-label", "播放音乐");
+    vinylBtn.title = "播放我们的歌";
+  });
+
+  audio.addEventListener("ended", function(){
+    savedPosition = { index: -1, time: 0 };
+    pendingSeekTime = null;
+    nextTrack();
+  });
+  audio.addEventListener("error", function(){ warnMissing(currentTrack()); });
+
+  playlistToggle.addEventListener("click", function(){
+    setPlaylistOpen(!playlistPanel.classList.contains("open"));
+  });
+  playlistClose.addEventListener("click", function(){
+    setPlaylistOpen(false);
+  });
+  prevBtn.addEventListener("click", function(e){ e.stopPropagation(); prevTrack(); });
+  nextBtn.addEventListener("click", function(e){ e.stopPropagation(); nextTrack(); });
+
+  document.addEventListener("click", function(e){
+    if(playlistPanel.classList.contains("open") &&
+       !playlistPanel.contains(e.target) &&
+       !playlistToggle.contains(e.target)){
+      setPlaylistOpen(false);
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && playlistPanel.classList.contains("open")){
+      setPlaylistOpen(false);
+    }
+  });
+
+  renderPlaylist();
+  loadTrack(0, false);
+})();
+
+/* ============================================================
+   5. 提示 Toast
+   ============================================================ */
+var toastTimer = null;
+function showToast(msg){
+  var toast = document.getElementById("toast");
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3600);
+}
+
+/* ============================================================
+   6. 时光密码信件
+   ============================================================ */
+(function secretLetter(){
+  var input = document.getElementById("secretInput");
+  var btn = document.getElementById("unlockBtn");
+  var hint = document.getElementById("letterHint");
+  var envelope = document.getElementById("letterEnvelope");
+  var paper = document.getElementById("letterPaper");
+  var opened = false;
+
+  var letterText =
+    "亲爱的 " + CONFIG.loverName + "：\n\n" +
+    "见字如面。\n\n" +
+    "写下这些字的时候，我脑海里浮现的全是你的样子——你笑起来弯弯的眼睛，你认真时微微皱起的眉头，还有你轻轻喊我名字时温柔的声音。原来喜欢一个人，就是把这些细小的瞬间，一遍又一遍地在心里放映。\n\n" +
+    "我一直觉得，遇见你是我这辈子最幸运的事。世界那么大，人海那么汹涌，而我们偏偏在茫茫人海中找到了彼此。从那以后，平凡的日子开始有了光，每一个清晨和黄昏，都因为有你而变得值得期待。\n\n" +
+    "谢谢你包容我的小脾气，谢谢你在每一个疲惫的时刻给我拥抱。我想和你一起看更多的风景，一起经历四季的流转，一起把柴米油盐过成浪漫的诗歌。\n\n" +
+    "未来的路还很长，但只要有你在我身边，我就不怕任何风雨。愿我们岁岁年年，都如今日一般，相爱如初。\n\n" +
+    "—— 永远爱你的 " + CONFIG.yourName;
+
+  function normalizeDate(s){
+    s = String(s).trim();
+    if(/^\d{8}$/.test(s)){ return s.slice(0,4) + "-" + s.slice(4,6) + "-" + s.slice(6,8); }
+    s = s.replace(/[年月.\/]/g, "-").replace(/日/g, "").replace(/\s+/g, "");
+    var parts = s.split("-").filter(function(x){ return x.length > 0; });
+    if(parts.length !== 3) return s;
+    var y = parts[0].padStart(4, "0");
+    var m = parts[1].padStart(2, "0");
+    var d = parts[2].padStart(2, "0");
+    return y + "-" + m + "-" + d;
+  }
+
+  function tryUnlock(){
+    if(opened){
+      launchHearts(90);
+      return;
+    }
+    var val = normalizeDate(input.value.trim());
+    if(val === normalizeDate(CONFIG.secretDate)){
+      opened = true;
+      paper.textContent = letterText;
+      envelope.classList.add("open");
+      hint.textContent = "❤️ 密码正确！这是写给你的信。";
+      hint.style.color = "#d94f8b";
+      btn.textContent = "已开启";
+      launchHearts(90);
+    }else{
+      input.classList.remove("shake");
+      void input.offsetWidth;
+      input.classList.add("shake");
+      hint.textContent = "还差一点点～再想想那个属于我们的特别日子吧。";
+      hint.style.color = "#e8743b";
+    }
+  }
+
+  btn.addEventListener("click", tryUnlock);
+  input.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ tryUnlock(); }
+  });
+})();
+
+/* ============================================================
+   7. 全屏爱心粒子飘落特效
+   ============================================================ */
+var heartPath = new Path2D("M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z");
+var heartRafId = 0;
+
+function launchHearts(count){
+  if(prefersReducedMotion) return;
+  if(heartRafId){ cancelAnimationFrame(heartRafId); heartRafId = 0; }
+  var canvas = document.getElementById("heartCanvas");
+  var ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  var colors = ["#ff5f9e", "#ff8ab5", "#ffb3d1", "#e0337d", "#f79fc9", "#ffd6e8"];
+  var hearts = [];
+  for(var i = 0; i < count; i++){
+    hearts.push({
+      x: Math.random() * canvas.width,
+      y: -50 - Math.random() * canvas.height * 0.6,
+      size: 14 + Math.random() * 26,
+      vy: 1.4 + Math.random() * 3.2,
+      sway: 0.6 + Math.random() * 1.8,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.5 + Math.random() * 0.5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: (Math.random() - 0.5) * 0.6
+    });
+  }
+  function draw(){
+    var w = canvas.width;
+    var h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    var alive = false;
+    for(var i = 0; i < hearts.length; i++){
+      var p = hearts[i];
+      p.y += p.vy;
+      p.phase += 0.02;
+      var x = p.x + Math.sin(p.phase) * 22 * p.sway;
+      if(p.y < h + 80){ alive = true; }
+      ctx.save();
+      ctx.translate(x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(p.size / 24, p.size / 24);
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.fill(heartPath);
+      ctx.restore();
+    }
+    if(alive){ heartRafId = requestAnimationFrame(draw); }
+    else{ heartRafId = 0; ctx.clearRect(0, 0, w, h); }
+  }
+  draw();
+}
+
+/* ============================================================
+   8. 滚动显现动画
+   ============================================================ */
+(function revealOnScroll(){
+  if(!("IntersectionObserver" in window)){
+    var els = document.querySelectorAll(".reveal");
+    for(var i = 0; i < els.length; i++){ els[i].classList.add("visible"); }
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add("visible");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  var targets = document.querySelectorAll(".reveal");
+  for(var j = 0; j < targets.length; j++){ io.observe(targets[j]); }
+})();
+
+/* 窗口尺寸变化时，画布自适应 */
+window.addEventListener("resize", function(){
+  var canvas = document.getElementById("heartCanvas");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>

@@ -12,25 +12,31 @@ https://qzw3453636916-art.github.io/love-memorial-museum/
 - 实时恋爱计时器
 - 拍立得照片流 + 3D 翻转手记
 - 甜蜜时间轴
-- 黑胶唱片播放器
+- 黑胶唱片播放器 + 多曲歌单（支持暂停断点续播）
 - 时光密码信件 + 全屏爱心粒子
 
 ## 技术
 
 纯 HTML / CSS / JavaScript，所有样式与脚本内嵌，无任何外部 CDN 依赖。
 
-## GitHub Pages
+## 个性化设置
 
-本仓库使用 `main` 分支的 `/docs` 目录发布。
+在根目录 `index.html` 中找到 `CONFIG` 对象修改日期与称呼：
 
-## 更新方式
+```js
+const CONFIG = {
+  loveStart: "2023-02-14T00:00:00",
+  secretDate: "2023-02-14",
+  yourName: "你",
+  loverName: "TA"
+};
+```
 
-编辑 `docs/index.html` 与 `docs/assets/`，提交并推送到 `main` 分支后，GitHub Pages 会自动重新构建。
-## 根目录与 docs 同步
+## GitHub Pages 与目录同步
 
-GitHub Pages 发布的是 `docs/` 目录，编辑源在根目录的 `index.html` 与 `assets/`。
+本仓库使用 `main` 分支的 `docs/` 目录发布；**所有修改请直接编辑根目录的 `index.html` 与 `assets/`**（勿只改 `docs/`，否则同步时会被覆盖）。
 
-- **自动同步**：已配置 `.githooks/pre-commit`，每次 `git commit` 前会自动把根目录同步到 `docs/`。
+- **自动同步**：已配置 `.githooks/pre-commit`，每次 `git commit` 前会自动将根目录同步到 `docs/`。
 - **手动同步**：
   ```powershell
   powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/sync-docs.ps1
@@ -40,19 +46,19 @@ GitHub Pages 发布的是 `docs/` 目录，编辑源在根目录的 `index.html`
   ```powershell
   git config core.hooksPath .githooks
   ```
+
 ## 添加歌曲
 
 播放器支持多首歌单：
 
 1. 把 mp3 文件放进 `assets/music/`
-2. 在 `docs/index.html` 或根目录 `index.html` 中找到 `MUSIC_PLAYLIST`
+2. 在根目录 `index.html` 中找到 `MUSIC_PLAYLIST`
 3. 按下面的格式添加歌曲：
 
 ```js
 var MUSIC_PLAYLIST = [
   { title: "我们的歌", artist: "Our Story", src: "./assets/music/bgm.mp3" },
-  { title: "第二首歌", artist: "歌手名", src: "./assets/music/song2.mp3" },
-  { title: "第三首歌", artist: "歌手名", src: "./assets/music/song3.mp3" }
+  { title: "发如雪", artist: "周杰伦", src: "./assets/music/001 - 发如雪.mp3" }
 ];
 ```
 

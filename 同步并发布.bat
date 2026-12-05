@@ -14,8 +14,8 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
-echo [2/4] 暂存 docs ...
-git add docs
+echo [2/4] 暂存更改 ...
+git add -A
 echo.
 echo [3/4] 提交 ...
 git diff --cached --quiet
@@ -26,8 +26,13 @@ if errorlevel 1 (
 )
 echo.
 echo [4/4] 推送 ...
-set "HTTPS_PROXY=http://127.0.0.1:10808"
-set "HTTP_PROXY=http://127.0.0.1:10808"
+if "%HTTPS_PROXY%"=="" (
+  powershell.exe -NoProfile -Command "try{$c=[System.Net.Sockets.TcpClient]::new();if($c.ConnectAsync('127.0.0.1',10808).Wait(300) -and $c.Connected){$c.Close();exit 0};$c.Close();exit 1}catch{exit 1}"
+  if not errorlevel 1 (
+    set "HTTPS_PROXY=http://127.0.0.1:10808"
+    set "HTTP_PROXY=http://127.0.0.1:10808"
+  )
+)
 git push
 if errorlevel 1 (
   echo.

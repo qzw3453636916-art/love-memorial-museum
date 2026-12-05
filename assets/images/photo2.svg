@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfeafd"/>
+      <stop offset="0.55" stop-color="#9fd6fb"/>
+      <stop offset="1" stop-color="#7cc6f5"/>
+    </linearGradient>
+    <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="640" cy="170" r="70" fill="#ffe08a"/>
+  <circle cx="640" cy="170" r="100" fill="#ffe08a" opacity="0.35" filter="url(#blur)"/>
+  <g fill="#ffffff" opacity="0.92">
+    <ellipse cx="170" cy="200" rx="80" ry="30"/>
+    <ellipse cx="230" cy="176" rx="55" ry="24"/>
+    <ellipse cx="120" cy="180" rx="50" ry="22"/>
+    <ellipse cx="430" cy="140" rx="70" ry="26"/>
+    <ellipse cx="490" cy="120" rx="45" ry="20"/>
+  </g>
+  <path d="M0 600 L160 360 L330 600 Z" fill="#7fb6d9"/>
+  <path d="M210 600 L420 300 L640 600 Z" fill="#5e9ec7"/>
+  <path d="M480 600 L700 380 L800 480 L800 600 Z" fill="#4d86b0"/>
+  <path d="M160 360 L215 420 L110 420 Z" fill="#ffffff" opacity="0.95"/>
+  <path d="M420 300 L475 362 L368 362 Z" fill="#ffffff" opacity="0.95"/>
+  <path d="M0 600 L800 600 L800 800 L0 800 Z" fill="#c7e3f2" opacity="0.6"/>
+  <g transform="translate(400,660)">
+    <rect x="-240" y="-78" width="480" height="132" rx="26" fill="#ffffff" opacity="0.92"/>
+    <text x="0" y="-12" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="52" font-weight="bold" fill="#2f7fb8">旅行日记</text>
+    <text x="0" y="34" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="24" fill="#5b87a3">一起去过的远方，都有你</text>
+  </g>
+</svg>
