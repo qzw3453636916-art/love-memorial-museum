@@ -618,9 +618,9 @@ footer{position:relative;z-index:2;text-align:center;color:var(--ink-soft);paddi
 footer .mini-heart{color:#e0337d;}
 
 /* ============ 滚动显现 ============ */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease, transform .8s ease;}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.22,.61,.36,1), transform .65s cubic-bezier(.22,.61,.36,1);}
 .reveal.visible{opacity:1;transform:none;}
-.polaroid.reveal{transform:rotate(var(--rot)) translateY(30px);transition:opacity .8s ease, transform .8s ease, box-shadow .35s ease;}
+.polaroid.reveal{transform:rotate(var(--rot)) translateY(22px);transition:opacity .65s cubic-bezier(.22,.61,.36,1), transform .65s cubic-bezier(.22,.61,.36,1), box-shadow .35s ease;}
 .polaroid.reveal.visible{transform:rotate(var(--rot));}
 .polaroid.reveal.visible:hover{transform:rotate(var(--rot)) translateY(-12px);}
 .polaroid:focus-visible{outline:3px solid var(--pink);outline-offset:5px;}
@@ -739,9 +739,9 @@ footer .mini-heart{color:#e0337d;}
 <!-- ============ 恋爱计时器 & 里程碑 ============ -->
 <section id="timer">
   <div class="wrap">
-    <h2 class="sec-title" id="timerTitle">故事正在酝酿中</h2>
-    <p class="sec-sub" id="timerSub">留一盏星光，等待属于我们的第 1 秒开启</p>
-    <div class="timer-shell glass">
+    <h2 class="sec-title reveal" id="timerTitle">故事正在酝酿中</h2>
+    <p class="sec-sub reveal" id="timerSub">留一盏星光，等待属于我们的第 1 秒开启</p>
+    <div class="timer-shell glass reveal">
       <div class="timer-status-pill" id="timerBadge">✨ Chapter 00 · 待开启</div>
       <div class="timer-card">
         <div class="timer-block"><div class="timer-num" id="tDay">00</div><div class="timer-label">天</div></div>
@@ -757,8 +757,8 @@ footer .mini-heart{color:#e0337d;}
 <!-- ============ 拍立得胶片流 ============ -->
 <section id="photos">
   <div class="wrap">
-    <h2 class="sec-title">我们的胶片预留区</h2>
-    <p class="sec-sub">点击卡片翻转看背面的心情；点击左上角放大镜可查看高清大图</p>
+    <h2 class="sec-title reveal">我们的胶片预留区</h2>
+    <p class="sec-sub reveal">点击卡片翻转看背面的心情；点击左上角放大镜可查看高清大图</p>
     <div class="polaroid-grid" id="polaroidGrid"></div>
   </div>
 </section>
@@ -766,8 +766,8 @@ footer .mini-heart{color:#e0337d;}
 <!-- ============ 故事序章与时间轴 ============ -->
 <section id="timeline">
   <div class="wrap">
-    <h2 class="sec-title">未完待续的时间轴</h2>
-    <p class="sec-sub">先写好序章，把未来最重要的瞬间留给未来的我们去点亮</p>
+    <h2 class="sec-title reveal">未完待续的时间轴</h2>
+    <p class="sec-sub reveal">先写好序章，把未来最重要的瞬间留给未来的我们去点亮</p>
     <div class="timeline" id="timelineList"></div>
   </div>
 </section>
@@ -775,8 +775,8 @@ footer .mini-heart{color:#e0337d;}
 <!-- ============ 想和你一起做的事 ============ -->
 <section id="wishes">
   <div class="wrap">
-    <h2 class="sec-title">想和你一起做的事</h2>
-    <p class="sec-sub">点击卡片可以点亮这些未来小约定</p>
+    <h2 class="sec-title reveal">想和你一起做的事</h2>
+    <p class="sec-sub reveal">点击卡片可以点亮这些未来小约定</p>
     <div class="wish-head-meta" id="wishProgress">已点亮 0 / 6 个小约定</div>
     <div class="wish-grid" id="wishGrid"></div>
   </div>
@@ -785,8 +785,8 @@ footer .mini-heart{color:#e0337d;}
 <!-- ============ 实时全端互动：心动信号 / 此刻心情 / 星光便签墙 ============ -->
 <section id="live">
   <div class="wrap">
-    <h2 class="sec-title">✨ 此刻的星光互动</h2>
-    <p class="sec-sub">不用刷新，手机和电脑两端都能实时看见彼此的心动与留言</p>
+    <h2 class="sec-title reveal">✨ 此刻的星光互动</h2>
+    <p class="sec-sub reveal">不用刷新，手机和电脑两端都能实时看见彼此的心动与留言</p>
     <div class="live-sync-badge" id="liveSyncBadge">⏳ 正在连接星光同步...</div>
 
     <div class="live-top-grid">
@@ -851,8 +851,8 @@ footer .mini-heart{color:#e0337d;}
 <!-- ============ 时光密码信件 ============ -->
 <section id="letter">
   <div class="wrap">
-    <h2 class="sec-title">💌 时光密码信件</h2>
-    <p class="sec-sub">输入那个只属于我们的专属日期或暗号，拆开这封提前写好的信</p>
+    <h2 class="sec-title reveal">💌 时光密码信件</h2>
+    <p class="sec-sub reveal">输入那个只属于我们的专属日期或暗号，拆开这封提前写好的信</p>
     <div class="letter-card glass reveal">
       <div class="secret-row">
         <input id="secretInput" type="text" placeholder="输入那个专属日期或暗号" aria-label="输入专属日期或暗号">
@@ -1483,13 +1483,13 @@ var PolaroidController = (function initPolaroidsAndLightbox(){
     }
   }
 
-  function render(makeVisible){
+  function render(useObserve){
     grid.innerHTML = "";
     viewableList = [];
 
     (CONFIG.polaroids || []).forEach(function(item){
       var card = document.createElement("div");
-      card.className = "polaroid reveal" + (makeVisible ? " visible" : "");
+      card.className = "polaroid reveal";
       card.style.setProperty("--rot", item.rot || "0deg");
       card.setAttribute("tabindex", "0");
       card.setAttribute("role", "button");
@@ -1578,6 +1578,7 @@ var PolaroidController = (function initPolaroidsAndLightbox(){
 
       grid.appendChild(card);
     });
+    if(useObserve && window.observeReveals){ window.observeReveals(grid); }
   }
 
   render(false);
@@ -1603,11 +1604,11 @@ var PolaroidController = (function initPolaroidsAndLightbox(){
    ============================================================ */
 var TimelineController = (function initTimeline(){
   var container = document.getElementById("timelineList");
-  function render(makeVisible){
+  function render(useObserve){
     container.innerHTML = "";
     (CONFIG.timeline || []).forEach(function(ev, idx){
       var side = idx % 2 === 0 ? "left" : "right";
-      var cls = "t-event " + side + " reveal" + (ev.status === "upcoming" ? " upcoming" : "") + (makeVisible ? " visible" : "");
+      var cls = "t-event " + side + " reveal" + (ev.status === "upcoming" ? " upcoming" : "");
       var el = document.createElement("div");
       el.className = cls;
       el.innerHTML = '<span class="t-dot"></span><div class="t-card"><div class="t-date"></div><div class="t-title"></div><p class="t-desc"></p></div>';
@@ -1616,6 +1617,7 @@ var TimelineController = (function initTimeline(){
       el.querySelector(".t-desc").textContent = ev.desc || "";
       container.appendChild(el);
     });
+    if(useObserve && window.observeReveals){ window.observeReveals(container); }
   }
   render(false);
   return { refresh: function(){ render(true); } };
@@ -1727,7 +1729,7 @@ var WishController = (function initWishes(){
     });
   }
 
-  function render(makeVisible, ignoreStorage){
+  function render(useObserve, ignoreStorage){
     isRenderingEditPreview = !!ignoreStorage;
     grid.innerHTML = "";
     cardButtons = [];
@@ -1736,7 +1738,7 @@ var WishController = (function initWishes(){
     wishes.forEach(function(w, idx){
       var card = document.createElement("button");
       card.type = "button";
-      card.className = "wish-card reveal" + (makeVisible ? " visible" : "");
+      card.className = "wish-card reveal";
       card.innerHTML = '<div class="wish-top"><span class="wish-ico" aria-hidden="true"></span><span class="wish-stamp"></span></div>' +
         '<div class="wish-title"></div><div class="wish-note"></div>';
       card.querySelector(".wish-ico").textContent = w.icon || "✨";
@@ -1759,6 +1761,7 @@ var WishController = (function initWishes(){
       grid.appendChild(card);
     });
     syncCardsFromState();
+    if(useObserve && window.observeReveals){ window.observeReveals(grid); }
   }
 
   render(false, false);
@@ -2745,23 +2748,37 @@ function launchHearts(count){
 }
 
 /* ============================================================
-   9. 滚动显现动画与顶部导航高亮
+   9. 滚动显现动画（每次进入视口均触发渐变）与顶部导航高亮
    ============================================================ */
-(function scrollEffects(){
-  var reveals = document.querySelectorAll(".reveal");
-  if(!("IntersectionObserver" in window)){
-    for(var i = 0; i < reveals.length; i++){ reveals[i].classList.add("visible"); }
-  } else {
-    var io = new IntersectionObserver(function(entries){
+var revealIo = null;
+function observeReveals(root){
+  var els = (root || document).querySelectorAll(".reveal");
+  if(prefersReducedMotion || !("IntersectionObserver" in window)){
+    for(var i = 0; i < els.length; i++){ els[i].classList.add("visible"); }
+    return;
+  }
+  if(!revealIo){
+    revealIo = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if(entry.isIntersecting){
           entry.target.classList.add("visible");
-          io.unobserve(entry.target);
+        } else {
+          if(entry.target.classList.contains("letter-card")){
+            var env = document.getElementById("letterEnvelope");
+            if(env && env.classList.contains("open")) return;
+          }
+          entry.target.classList.remove("visible");
         }
       });
-    }, { threshold: 0.1 });
-    for(var j = 0; j < reveals.length; j++){ io.observe(reveals[j]); }
+    }, { threshold: 0.02, rootMargin: "20px 0px 20px 0px" });
   }
+  for(var j = 0; j < els.length; j++){
+    revealIo.observe(els[j]);
+  }
+}
+
+(function scrollEffects(){
+  observeReveals(document);
 
   var navLinks = document.querySelectorAll(".nav-pill");
   var sections = ["home","timer","photos","timeline","wishes","live","letter"].map(function(id){ return document.getElementById(id); }).filter(Boolean);
