@@ -4,7 +4,8 @@
 
 ## 在线访问
 
-https://qzw3453636916-art.github.io/love-memorial-museum/
+- 主站（Cloudflare Pages）：https://our-galaxy-story.pages.dev/
+- 备用（GitHub Pages）：https://qzw3453636916-art.github.io/love-memorial-museum/
 
 ## 功能
 

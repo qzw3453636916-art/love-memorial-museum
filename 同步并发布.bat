@@ -39,8 +39,9 @@ if errorlevel 1 (
   echo 推送失败，请检查网络或代理。
 ) else (
   echo.
-  echo 已推送。GitHub Pages 将在 1~2 分钟内更新：
-  echo https://qzw3453636916-art.github.io/love-memorial-museum/
+  echo 已推送。网站将在 1~2 分钟内自动更新：
+  echo https://our-galaxy-story.pages.dev/
+  echo 备用：https://qzw3453636916-art.github.io/love-memorial-museum/
 )
 echo.
 pause
